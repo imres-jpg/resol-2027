@@ -974,9 +974,16 @@ body#top :is(button,input,textarea,select) {font-family:"Bogart","Fraunces",Geor
     <!-- Right: Transfer Info + Bill Upload -->
     <div class="lg:col-span-7 flex flex-col justify-between gap-5">
       <div class="p-5 rounded-2xl bg-[#160b29] border border-pink-500/25 flex flex-col gap-3">
-        <div class="flex items-center justify-between border-b border-pink-500/15 pb-2.5">
-          <span class="text-xs uppercase tracking-wider text-pink-300/70 font-semibold">Số tiền cần thanh toán</span>
-          <span id="fee-amount-display" class="text-2xl font-extrabold text-yellow-300 tracking-tight">700.000 đ</span>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-pink-500/15 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase tracking-wider text-pink-300/70 font-semibold">Số tiền cần thanh toán</span>
+            <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm">-50%</span>
+          </div>
+          <div class="flex items-baseline sm:justify-end gap-2.5 flex-wrap">
+            <span id="fee-original-display" class="text-base font-semibold text-pink-300/55 line-through decoration-rose-400 decoration-2">700.000 đ</span>
+            <span class="text-pink-300/60 text-sm font-bold" aria-hidden="true">→</span>
+            <span id="fee-amount-display" class="text-2xl sm:text-3xl font-extrabold text-yellow-300 tracking-tight">350.000 đ</span>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div>
@@ -1108,7 +1115,8 @@ body#top :is(button,input,textarea,select) {font-family:"Bogart","Fraunces",Geor
     // Cấu hình Lệ phí & Tài khoản nhận tiền VietQR
     const FEE_CONFIG = {
       mode: "PER_BAND",        // "PER_BAND" (tính theo band) HOẶC "PER_MEMBER" (tính theo từng thành viên)
-      perBandAmount: 700000,   // Dùng khi mode = "PER_BAND"
+      originalPerBandAmount: 700000, // Giá gốc trước khi giảm 50%
+      perBandAmount: 350000,   // Đã giảm 50% còn 350.000 đ (Dùng khi mode = "PER_BAND")
       perMemberAmount: 150000, // Dùng khi mode = "PER_MEMBER"
       bankId: "BIDV",            // Mã ngân hàng VietQR (VD: MB, VCB, TCB, ACB, BIDV, VPB, TPB...)
       bankName: "BIDV",     // Tên ngân hàng hiển thị
@@ -1379,6 +1387,8 @@ body#top :is(button,input,textarea,select) {font-family:"Bogart","Fraunces",Geor
       const bandSlug = slugifyMemo(bandNameInput ? bandNameInput.value : "");
       const memo = `RESOL2027 ${bandSlug}`;
 
+      const feeOriginalDisplay = document.getElementById("fee-original-display");
+      if (feeOriginalDisplay && FEE_CONFIG.originalPerBandAmount) feeOriginalDisplay.textContent = formatVND(FEE_CONFIG.originalPerBandAmount);
       if (feeAmountDisplay) feeAmountDisplay.textContent = formatVND(amount);
       if (transferContentDisplay) transferContentDisplay.textContent = memo;
 
