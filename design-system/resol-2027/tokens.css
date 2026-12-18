@@ -1,0 +1,65 @@
+:root {
+  /* === LAYER 1: PRIMITIVE TOKENS === */
+  --p-stage-950: #11071b;
+  --p-stage-900: #1a0c29;
+  --p-stage-850: #211033;
+  --p-stage-800: #2a1640;
+  --p-stage-700: #3a1f56;
+
+  --p-ink: #2b1031;
+  --p-plum: #4b2055;
+  --p-paper: #fff1bb;
+  --p-paper-hover: #ffea94;
+  --p-rose: #f38bce;
+  --p-magenta: #e14ef6;
+  --p-gold: #f5d76e;
+  --p-emerald: #34d399;
+  --p-coral: #fb7185;
+
+  --p-chalk: #f7f0fc;
+  --p-chalk-secondary: #dfd0eb;
+  --p-chalk-muted: #c2add3;
+
+  /* === LAYER 2: SEMANTIC TOKENS === */
+  --bg-canvas: var(--p-stage-950);
+  --bg-surface: var(--p-stage-900);
+  --bg-surface-elevated: var(--p-stage-850);
+  --bg-surface-interactive: var(--p-stage-800);
+
+  --text-primary: var(--p-chalk);
+  --text-secondary: var(--p-chalk-secondary);
+  --text-muted: var(--p-chalk-muted);
+  --text-on-paper: var(--p-ink);
+
+  --accent-paper: var(--p-paper);
+  --accent-paper-hover: var(--p-paper-hover);
+  --accent-stage: var(--p-rose);
+  --accent-gold: var(--p-gold);
+  --accent-free: var(--p-emerald);
+  --accent-danger: var(--p-coral);
+
+  --border-subtle: rgba(255, 241, 187, 0.12);
+  --border-default: rgba(243, 139, 206, 0.24);
+  --border-strong: rgba(255, 241, 187, 0.34);
+  --focus-ring: var(--p-paper);
+
+  /* === LAYER 3: COMPONENT TOKENS === */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-poster: 14px;
+  --radius-panel: 18px;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+
+  --shadow-poster: 0 22px 54px rgba(8, 2, 16, 0.72), 0 0 0 1px rgba(255, 241, 187, 0.2);
+  --shadow-panel: 0 20px 48px rgba(8, 2, 16, 0.55);
+  --shadow-paper-cta: 0 10px 28px rgba(255, 241, 187, 0.22);
+
+  --motion-fast: 160ms;
+  --motion-base: 280ms;
+  --motion-slow: 560ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
