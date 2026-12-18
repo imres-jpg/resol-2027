@@ -45,8 +45,8 @@
 
   /* === LAYER 3: COMPONENT TOKENS === */
   --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Bogart", "Fraunces", Georgia, serif;
+  --font-mono: "Bogart", "Fraunces", Georgia, serif;
 
   --radius-poster: 14px;
   --radius-panel: 18px;
