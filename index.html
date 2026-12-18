@@ -111,14 +111,27 @@ body#top::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60
   position: sticky;
   top: var(--header-height, 76px);
   z-index: 25;
-  background: rgba(54, 23, 65, 0.96);
-  backdrop-filter: blur(12px);
-  padding: 12px 0 14px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(43, 17, 52, 0.96);
+  backdrop-filter: blur(14px);
+  margin: -20px -20px 32px;
+  padding: 16px 20px 16px;
+  border-bottom: 1px solid var(--border-default);
+  box-shadow: 0 10px 26px rgba(18, 5, 23, 0.36);
+}
+@media (min-width: 640px) {
+  #step-nav-bar {
+    margin: -36px -36px 36px;
+    padding: 18px 36px 18px;
+  }
+}
+@media (min-width: 768px) {
+  #step-nav-bar {
+    margin: -44px -44px 36px;
+    padding: 20px 44px 18px;
+  }
 }
 #registration-section [id^="form-step-"] {
-  scroll-margin-top: calc(var(--header-height, 76px) + var(--steps-height, 108px) + 16px);
+  scroll-margin-top: calc(var(--header-height, 76px) + var(--steps-height, 112px) + 16px);
 }
 .resol-input{width:100%;min-height:46px;border-radius:var(--radius-control);background:var(--bg-surface-recessed);border:1.5px solid rgba(255,241,187,0.22);color:var(--text-primary);font-family:var(--font-sans);font-size:15px;line-height:1.5;transition:border-color var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) var(--motion-ease),background-color var(--motion-fast) var(--motion-ease);}
 .resol-input::placeholder{color:rgba(207,181,220,0.58);}
@@ -768,32 +781,32 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     <div id="form-progress-fill" class="h-full bg-gradient-to-r from-[#f38bce] to-[#fff1bb] transition-all duration-300" style="width: 0%"></div>
   </div>
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="step-nav-grid">
-    <a href="#form-step-1" data-step="1" aria-current="step" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-all cursor-pointer">
+    <a href="#form-step-1" data-step="1" aria-current="step" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-colors cursor-pointer">
       <div class="step-badge font-mono-tech w-7 h-7 rounded-md bg-[#3c1949] text-[#ead9f2] flex items-center justify-center text-xs font-bold shrink-0">1</div>
       <div class="flex flex-col min-w-0">
         <span class="step-kicker font-mono-tech text-[10px] uppercase tracking-wider text-[#cfb5dc]">Phần 1</span>
-        <span class="step-title text-[13px] text-white font-semibold truncate">Ban Nhạc</span>
+        <span class="step-title text-[13px] text-[#ead9f2] font-semibold truncate">Ban Nhạc</span>
       </div>
     </a>
-    <a href="#form-step-2" data-step="2" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-all cursor-pointer">
+    <a href="#form-step-2" data-step="2" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-colors cursor-pointer">
       <div class="step-badge font-mono-tech w-7 h-7 rounded-md bg-[#3c1949] text-[#ead9f2] flex items-center justify-center text-xs font-bold shrink-0">2</div>
       <div class="flex flex-col min-w-0">
         <span class="step-kicker font-mono-tech text-[10px] uppercase tracking-wider text-[#cfb5dc]">Phần 2</span>
-        <span class="step-title text-[13px] text-[#ead9f2] font-medium truncate">Trưởng Nhóm</span>
+        <span class="step-title text-[13px] text-[#ead9f2] font-semibold truncate">Trưởng Nhóm</span>
       </div>
     </a>
-    <a href="#form-step-3" data-step="3" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-all cursor-pointer">
+    <a href="#form-step-3" data-step="3" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-colors cursor-pointer">
       <div class="step-badge font-mono-tech w-7 h-7 rounded-md bg-[#3c1949] text-[#ead9f2] flex items-center justify-center text-xs font-bold shrink-0">3</div>
       <div class="flex flex-col min-w-0">
         <span class="step-kicker font-mono-tech text-[10px] uppercase tracking-wider text-[#cfb5dc]">Phần 3</span>
-        <span class="step-title text-[13px] text-[#ead9f2] font-medium truncate">Thành Viên</span>
+        <span class="step-title text-[13px] text-[#ead9f2] font-semibold truncate">Thành Viên</span>
       </div>
     </a>
-    <a href="#form-step-4" data-step="4" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-all cursor-pointer">
+    <a href="#form-step-4" data-step="4" class="step-nav-item flex items-center gap-2.5 p-2.5 rounded-lg bg-[#271030] border border-[#fff1bb]/20 hover:border-[#fff1bb]/60 transition-colors cursor-pointer">
       <div class="step-badge font-mono-tech w-7 h-7 rounded-md bg-[#3c1949] text-[#ead9f2] flex items-center justify-center text-xs font-bold shrink-0">4</div>
       <div class="flex flex-col min-w-0">
         <span class="step-kicker font-mono-tech text-[10px] uppercase tracking-wider text-[#cfb5dc]">Phần 4</span>
-        <span class="step-title text-[13px] text-[#ead9f2] font-medium truncate">Video Live</span>
+        <span class="step-title text-[13px] text-[#ead9f2] font-semibold truncate">Video Live</span>
       </div>
     </a>
   </div>
@@ -810,7 +823,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 <!-- ============================================== -->
 <!-- PHẦN 1: THÔNG TIN CHUNG VỀ BAN NHẠC -->
 <!-- ============================================== -->
-<div class="flex flex-col gap-6 scroll-mt-28 pb-10 border-b border-[#fff1bb]/15" id="form-step-1">
+<div class="flex flex-col gap-6 pb-10 border-b border-[#fff1bb]/15" id="form-step-1">
 <div class="flex flex-wrap items-center gap-3">
 <span class="retro-stamp-pill whitespace-nowrap shrink-0 px-3 py-1 text-xs uppercase tracking-wider">MỤC 01</span>
 <h3 class="font-retro-groovy text-2xl md:text-3xl text-[#fff1bb]">Thông Tin Chung Về Ban Nhạc</h3>
@@ -822,7 +835,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Tên Ban Nhạc / Nghệ Danh <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">groups</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">groups</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="band-name" placeholder="Ví dụ: The Cassette, Bức Tường, Cá Hồi Hoang..." required="" type="text">
 </div>
 <span class="text-xs text-[#cfb5dc]">Tên hiển thị chính thức trên sân khấu và banner giải đấu.</span>
@@ -833,7 +846,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Năm Thành Lập <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">calendar_today</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">calendar_today</span>
 <input class="resol-input pl-11 pr-4 py-2.5 font-mono-tech" id="founded-year" max="2027" min="1990" required="" type="number" value="2022">
 </div>
 </div>
@@ -843,7 +856,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Tỉnh / Thành Phố Hoạt Động Chính <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">location_on</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">location_on</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="base-city" placeholder="Ví dụ: Hà Nội, TP. Hồ Chí Minh, Đà Nẵng..." required="" type="text">
 </div>
 </div>
@@ -853,7 +866,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Trang Mạng Xã Hội Chính (Fanpage / Instagram / TikTok)
                 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">link</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">link</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="social-link" placeholder="https://facebook.com/yourband hoặc https://instagram.com/yourband" type="url">
 </div>
 </div>
@@ -878,7 +891,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 <!-- ============================================== -->
 <!-- PHẦN 2: THÔNG TIN TRƯỞNG NHÓM (ĐẠI DIỆN HỢP PHÁP) -->
 <!-- ============================================== -->
-<div class="flex flex-col gap-6 scroll-mt-28 pb-10 border-b border-[#fff1bb]/15" id="form-step-2">
+<div class="flex flex-col gap-6 pb-10 border-b border-[#fff1bb]/15" id="form-step-2">
 <div class="flex flex-wrap items-center gap-3">
 <span class="retro-stamp-pill whitespace-nowrap shrink-0 px-3 py-1 text-xs uppercase tracking-wider">MỤC 02</span>
 <h3 class="font-retro-groovy text-2xl md:text-3xl text-[#fff1bb]">Thông Tin Trưởng Nhóm / Đại Diện</h3>
@@ -891,7 +904,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Họ và Tên Trưởng Nhóm <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">person</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">person</span>
 <input autocomplete="name" class="resol-input pl-11 pr-4 py-2.5" id="leader-name" placeholder="Nguyễn Văn A" required="" type="text">
 </div>
 </div>
@@ -901,7 +914,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Vai Trò Trong Ban Nhạc <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">badge</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">badge</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="leader-role" placeholder="Hát chính (Vocal) / Trưởng nhóm kiêm Lead Guitar" required="" type="text">
 </div>
 </div>
@@ -911,7 +924,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Số Điện Thoại Trực Tiếp <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">call</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">call</span>
 <input autocomplete="tel" class="resol-input pl-11 pr-4 py-2.5 font-mono-tech" id="leader-phone" placeholder="0901 234 567" required="" type="tel">
 </div>
 </div>
@@ -921,7 +934,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Email Liên Hệ Chính Thức <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">mail</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">mail</span>
 <input autocomplete="email" class="resol-input pl-11 pr-4 py-2.5" id="leader-email" placeholder="band.contact@domain.vn" required="" type="email">
 </div>
 </div>
@@ -931,7 +944,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Địa Chỉ Nhận Thông Báo &amp; Hợp Đồng
                 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">home_pin</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">home_pin</span>
 <input autocomplete="street-address" class="resol-input pl-11 pr-4 py-2.5" id="leader-address" placeholder="Số nhà, đường, quận/huyện, tỉnh thành..." type="text">
 </div>
 </div>
@@ -940,7 +953,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 <!-- ============================================== -->
 <!-- PHẦN 3: DANH SÁCH THÀNH VIÊN BAN NHẠC -->
 <!-- ============================================== -->
-<div class="flex flex-col gap-6 scroll-mt-28 pb-10 border-b border-[#fff1bb]/15" id="form-step-3">
+<div class="flex flex-col gap-6 pb-10 border-b border-[#fff1bb]/15" id="form-step-3">
 <div class="flex flex-wrap items-center justify-between gap-3">
 <div class="flex flex-wrap items-center gap-3">
 <span class="retro-stamp-pill whitespace-nowrap shrink-0 px-3 py-1 text-xs uppercase tracking-wider">MỤC 03</span>
@@ -952,6 +965,10 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 </div>
 </div>
 <!-- Dynamic Member Table Container -->
+<p class="lg:hidden text-xs text-[#cfb5dc] flex items-center gap-1.5 -mb-3">
+  <span class="material-symbols-outlined text-[16px] text-[#fff1bb]" aria-hidden="true">swipe</span>
+  <span>Kéo ngang bảng để nhập đầy đủ SĐT, Email và Địa chỉ thành viên.</span>
+</p>
 <div class="overflow-x-auto rounded-xl bg-[#271030] border border-[#fff1bb]/22 shadow-inner">
 <table class="w-full text-left text-sm min-w-[1040px]">
 <thead class="bg-[#1e0b24] text-[#fff1bb] font-mono-tech text-[11px] uppercase tracking-wider border-b border-[#fff1bb]/20">
@@ -980,7 +997,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 <!-- ============================================== -->
 <!-- PHẦN 4: SẢN PHẨM DEMO & TÀI LIỆU DỰ THI -->
 <!-- ============================================== -->
-<div class="flex flex-col gap-6 scroll-mt-28" id="form-step-4">
+<div class="flex flex-col gap-6" id="form-step-4">
 <div class="flex flex-wrap items-center gap-3">
 <span class="retro-stamp-pill whitespace-nowrap shrink-0 px-3 py-1 text-xs uppercase tracking-wider">MỤC 04</span>
 <h3 class="font-retro-groovy text-2xl md:text-3xl text-[#fff1bb]">Video Live Performance &amp; Tư Liệu</h3>
@@ -1003,7 +1020,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Tên Tác Phẩm Dự Thi Sơ Loại <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">audiotrack</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">audiotrack</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="demo-title" placeholder="Ví dụ: Hoàng Hôn Sau Bão (Original) hoặc Mặt Trời Bé Con (Cover)" required="" type="text">
 </div>
 </div>
@@ -1013,7 +1030,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Tác Giả Sáng Tác / Bản Quyền <span class="text-[#f38bce]" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">copyright</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">copyright</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="demo-composer" placeholder="Ban nhạc tự sáng tác HOẶC Cover (ghi rõ nhạc sĩ)" required="" type="text">
 </div>
 </div>
@@ -1024,7 +1041,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 <span class="text-[#f38bce] font-bold" aria-hidden="true">*</span>
 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#fff1bb] text-[20px] pointer-events-none" aria-hidden="true">cloud_upload</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#fff1bb] text-[20px] pointer-events-none" aria-hidden="true">cloud_upload</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="demo-drive" placeholder="https://drive.google.com/drive/folders/..." required="" type="url">
 </div>
 <span class="text-xs text-[#cfb5dc]">Hãy đảm bảo đã bật chia sẻ công khai không cần mật khẩu.</span>
@@ -1035,7 +1052,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Link YouTube (Video Live / Rehearsal / MV - nếu có)
                 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#f38bce] text-[20px] pointer-events-none" aria-hidden="true">smart_display</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#f38bce] text-[20px] pointer-events-none" aria-hidden="true">smart_display</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="demo-youtube" placeholder="https://youtube.com/watch?v=..." type="url">
 </div>
 </div>
@@ -1045,7 +1062,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                   Link Spotify / Soundcloud (Audio Streaming - nếu có)
                 </label>
 <div class="relative">
-<span class="material-symbols-outlined absolute left-3.5 top-3 text-[#f38bce] text-[20px] pointer-events-none" aria-hidden="true">headphones</span>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#f38bce] text-[20px] pointer-events-none" aria-hidden="true">headphones</span>
 <input class="resol-input pl-11 pr-4 py-2.5" id="demo-stream" placeholder="https://soundcloud.com/..." type="url">
 </div>
 </div>
@@ -1300,29 +1317,61 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     const stepLinks = document.querySelectorAll(".step-nav-item");
     const stepBar = document.getElementById("step-nav-bar");
     const header = document.querySelector("header");
-    const sections = Array.from(stepLinks, link => document.querySelector(link.hash));
+    const sections = Array.from(stepLinks, link => document.querySelector(link.hash)).filter(Boolean);
+    const STEP_SCROLL_GAP = 16;
+    const STEP_SPY_TOLERANCE = 48;
     let stepOffset = 0;
     let activeStep = 0;
+    let lockedStep = null;
+    let lockTimer = null;
+    let targetScrollY = null;
+
+    function clearStepLock() {
+      lockedStep = null;
+      targetScrollY = null;
+      if (lockTimer) {
+        clearTimeout(lockTimer);
+        lockTimer = null;
+      }
+    }
+
     function syncStep() {
+      if (lockedStep !== null) {
+        if (targetScrollY !== null && Math.abs(window.scrollY - targetScrollY) <= 4) {
+          clearStepLock();
+        } else {
+          return;
+        }
+      }
       let step = 1;
+      const triggerY = stepOffset + STEP_SPY_TOLERANCE;
       sections.forEach((section, index) => {
-        if (section.getBoundingClientRect().top <= stepOffset + 1) step = index + 1;
+        if (section.getBoundingClientRect().top <= triggerY) step = index + 1;
       });
+      const lastSection = sections[sections.length - 1];
+      if (lastSection) {
+        const nearPageBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (nearPageBottom && lastSection.getBoundingClientRect().top <= window.innerHeight * 0.65) {
+          step = sections.length;
+        }
+      }
       setActiveStep(step);
     }
+
     function measureNavigation() {
-      const headerHeight = header.offsetHeight;
-      const barHeight = stepBar.offsetHeight;
+      const headerHeight = header ? header.offsetHeight : 76;
+      const barHeight = stepBar ? stepBar.offsetHeight : 112;
       document.documentElement.style.setProperty("--header-height", headerHeight + "px");
       document.documentElement.style.setProperty("--steps-height", barHeight + "px");
-      stepOffset = headerHeight + barHeight + 12;
-      syncStep();
+      stepOffset = headerHeight + barHeight + STEP_SCROLL_GAP;
+      if (lockedStep === null) syncStep();
     }
+
     function setActiveStep(stepNum) {
       if (activeStep === stepNum) return;
       activeStep = stepNum;
       stepLinks.forEach((el) => {
-        const isActive = el.getAttribute("data-step") === String(stepNum);
+        const isActive = Number(el.getAttribute("data-step")) === stepNum;
         if (isActive) {
           el.setAttribute("aria-current", "step");
         } else {
@@ -1330,18 +1379,54 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         }
       });
     }
+
+    // Unlock programmatic scroll lock immediately if user manually scrolls
+    window.addEventListener("wheel", clearStepLock, { passive: true });
+    window.addEventListener("touchstart", clearStepLock, { passive: true });
+    window.addEventListener("keydown", (evt) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(evt.key)) {
+        clearStepLock();
+      }
+    });
+    if ("onscrollend" in window) {
+      window.addEventListener("scrollend", () => {
+        if (lockedStep !== null) {
+          clearStepLock();
+          syncStep();
+        }
+      });
+    }
+
     const navigationObserver = new ResizeObserver(measureNavigation);
-    navigationObserver.observe(header);
-    navigationObserver.observe(stepBar);
+    if (header) navigationObserver.observe(header);
+    if (stepBar) navigationObserver.observe(stepBar);
     measureNavigation();
+
     stepLinks.forEach((link) => {
       link.addEventListener("click", function(e) {
         e.preventDefault();
-        const stepNum = this.getAttribute("data-step");
+        const stepNum = Number(this.getAttribute("data-step"));
         const target = document.getElementById("form-step-" + stepNum);
-        setActiveStep(Number(stepNum));
+        clearStepLock();
+        setActiveStep(stepNum);
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          const headerHeight = header ? header.offsetHeight : 76;
+          const barHeight = stepBar ? stepBar.offsetHeight : 112;
+          stepOffset = headerHeight + barHeight + STEP_SCROLL_GAP;
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          targetScrollY = Math.min(
+            maxScroll,
+            Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - stepOffset))
+          );
+          lockedStep = stepNum;
+          lockTimer = setTimeout(() => {
+            clearStepLock();
+            syncStep();
+          }, prefersReducedMotion ? 100 : 1000);
+          window.scrollTo({
+            top: targetScrollY,
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+          });
         }
       });
     });
@@ -1391,22 +1476,22 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       tr.innerHTML = `
         <td class="py-3 px-4 text-center font-mono-tech text-[#fff1bb] font-bold member-index">01</td>
         <td class="py-2.5 px-3">
-          <input name="m_name" type="text" required aria-label="Họ và tên thành viên" placeholder="Họ và tên thành viên" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none font-medium placeholder:text-[#cfb5dc]/55">
+          <input name="m_name" type="text" required aria-label="Họ và tên thành viên" placeholder="Họ và tên thành viên" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent border border-transparent hover:border-[#fff1bb]/20 focus:border-[#fff1bb]/60 text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none font-medium placeholder:text-[#cfb5dc]/55 transition-colors">
         </td>
         <td class="py-2.5 px-3">
-          <input name="m_yob" type="number" min="1980" max="2015" aria-label="Năm sinh" placeholder="2005" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent font-mono-tech text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55">
+          <input name="m_yob" type="number" min="1980" max="2015" aria-label="Năm sinh" placeholder="2005" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent border border-transparent hover:border-[#fff1bb]/20 focus:border-[#fff1bb]/60 font-mono-tech text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55 transition-colors">
         </td>
         <td class="py-2.5 px-3">
-          <input name="m_role" type="text" required aria-label="Nhạc cụ hoặc vai trò" placeholder="VD: Vocal, Lead Guitar, Drums..." class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55">
+          <input name="m_role" type="text" required aria-label="Nhạc cụ hoặc vai trò" placeholder="VD: Vocal, Lead Guitar, Drums..." class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent border border-transparent hover:border-[#fff1bb]/20 focus:border-[#fff1bb]/60 text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55 transition-colors">
         </td>
         <td class="py-2.5 px-3">
-          <input name="m_phone" type="tel" required aria-label="Số điện thoại thành viên" placeholder="0901 234 567" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent font-mono-tech text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55">
+          <input name="m_phone" type="tel" required aria-label="Số điện thoại thành viên" placeholder="0901 234 567" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent border border-transparent hover:border-[#fff1bb]/20 focus:border-[#fff1bb]/60 font-mono-tech text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55 transition-colors">
         </td>
         <td class="py-2.5 px-3">
-          <input name="m_email" type="email" required aria-label="Email thành viên" placeholder="thanhvien@email.com" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55">
+          <input name="m_email" type="email" required aria-label="Email thành viên" placeholder="thanhvien@email.com" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent border border-transparent hover:border-[#fff1bb]/20 focus:border-[#fff1bb]/60 text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55 transition-colors">
         </td>
         <td class="py-2.5 px-3">
-          <input name="m_address" type="text" aria-label="Địa chỉ liên lạc" placeholder="Số nhà, đường, tỉnh thành…" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55">
+          <input name="m_address" type="text" aria-label="Địa chỉ liên lạc" placeholder="Số nhà, đường, tỉnh thành…" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-md bg-transparent border border-transparent hover:border-[#fff1bb]/20 focus:border-[#fff1bb]/60 text-[#fbf6fe] focus:bg-[#1e0b24] focus:outline-none placeholder:text-[#cfb5dc]/55 transition-colors">
         </td>
         <td class="py-2.5 px-3 text-right">
           <button type="button" class="btn-del-row inline-flex items-center justify-center w-9 h-9 rounded-md text-[#cfb5dc] hover:bg-rose-900/60 hover:text-rose-200 transition-colors" aria-label="Xóa thành viên này" title="Xóa thành viên">
