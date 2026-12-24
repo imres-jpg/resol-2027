@@ -1008,42 +1008,45 @@ body#top :is(button,input,textarea,select) {font-family:"Bogart","Fraunces",Geor
 </div>
 <div class="flex flex-col gap-1.5">
 <span class="font-headline-sm text-lg font-bold text-[#fff1bb]">Yêu cầu video Vòng loại (Blind Audition)</span>
-<p class="text-[14px] text-[#ead9f2] leading-relaxed">Các ban nhạc bắt buộc cung cấp 01 Video trình diễn trực tiếp (Live Performance) định dạng MP4/MOV, thời lượng từ 03:00 đến 04:30.</p>
+<p class="text-[14px] text-[#ead9f2] leading-relaxed">Các ban nhạc cần cung cấp 01 Video trình diễn trực tiếp (Live Performance) định dạng MP4/MOV, thời lượng từ 03:00 đến 04:30 để Ban Giám khảo thẩm định.</p>
 <ul class="list-disc pl-5 mt-1 space-y-1 text-[13.5px] text-[#fbf6fe]"><li><strong>Hình thức quay:</strong> Quay liền mạch (one-shot hoặc đa góc máy trong cùng một buổi diễn/tập).</li><li><strong>Âm thanh:</strong> Thu trực tiếp tại hiện trường (có thể sử dụng mixer/soundcard).</li><li><strong>Tính xác thực:</strong> Tuyệt đối không hát nhép hoặc ghép bản thu âm từ phòng thu.</li></ul><p class="text-[13.5px] text-[#fff1bb] mt-1">Lưu ý: Bật quyền Google Drive thành <strong>“Bất kỳ ai có liên kết đều có thể xem”</strong> để Hội đồng thẩm định mở được video.</p>
+<div class="mt-2 p-3.5 rounded-lg bg-[#3b1a47]/80 border border-[#fff1bb]/35 text-[13.5px] text-[#fbf6fe] leading-relaxed"><strong class="text-[#fff1bb]">Có thể đăng ký trước &amp; nộp bổ sung Video sau:</strong> Nếu chưa quay xong video, ban nhạc có thể để trống <em>Tên tác phẩm</em>, <em>Tác giả</em> và <em>Link Google Drive Video</em> để lưu thông tin hồ sơ trước, sau đó gửi bổ sung link video kèm <strong>Mã Hồ Sơ (RESOL-xxx)</strong> qua Email <strong class="text-[#fff1bb]">resol.imres@vnuis.edu.vn</strong> hoặc <strong>Fanpage RESOL 2027 / IMRES</strong> trước <strong>23:59 ngày 26/12/2026</strong>.</div>
 </div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 <!-- Song Title -->
 <div class="flex flex-col gap-2">
-<label class="text-[13.5px] font-semibold text-[#fbf6fe] flex items-center gap-1" for="demo-title">
-                  Tên Tác Phẩm Dự Thi Sơ Loại <span class="text-[#f38bce]" aria-hidden="true">*</span>
+<label class="text-[13.5px] font-semibold text-[#fbf6fe] flex flex-wrap items-center gap-1.5" for="demo-title">
+                  <span>Tên Tác Phẩm Dự Thi Sơ Loại</span>
+                  <span class="text-xs font-normal text-[#cfb5dc]">(Có thể nộp sau)</span>
 </label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">audiotrack</span>
-<input class="resol-input pl-11 pr-4 py-2.5" id="demo-title" placeholder="Ví dụ: Hoàng Hôn Sau Bão (Original) hoặc Mặt Trời Bé Con (Cover)" required="" type="text">
+<input class="resol-input pl-11 pr-4 py-2.5" id="demo-title" placeholder="Ví dụ: Hoàng Hôn Sau Bão (Original) hoặc để trống nộp sau" type="text">
 </div>
 </div>
 <!-- Song Author / Copyright -->
 <div class="flex flex-col gap-2">
-<label class="text-[13.5px] font-semibold text-[#fbf6fe] flex items-center gap-1" for="demo-composer">
-                  Tác Giả Sáng Tác / Bản Quyền <span class="text-[#f38bce]" aria-hidden="true">*</span>
+<label class="text-[13.5px] font-semibold text-[#fbf6fe] flex flex-wrap items-center gap-1.5" for="demo-composer">
+                  <span>Tác Giả Sáng Tác / Bản Quyền</span>
+                  <span class="text-xs font-normal text-[#cfb5dc]">(Có thể nộp sau)</span>
 </label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#cfb5dc] text-[20px] pointer-events-none" aria-hidden="true">copyright</span>
-<input class="resol-input pl-11 pr-4 py-2.5" id="demo-composer" placeholder="Ban nhạc tự sáng tác HOẶC Cover (ghi rõ nhạc sĩ)" required="" type="text">
+<input class="resol-input pl-11 pr-4 py-2.5" id="demo-composer" placeholder="Ban nhạc tự sáng tác HOẶC Cover (có thể để trống nộp sau)" type="text">
 </div>
 </div>
 <!-- Google Drive Link -->
 <div class="flex flex-col gap-2 md:col-span-2">
-<label class="text-[13.5px] font-semibold text-[#fbf6fe] flex items-center gap-1" for="demo-drive">
+<label class="text-[13.5px] font-semibold text-[#fbf6fe] flex flex-wrap items-center gap-1.5" for="demo-drive">
 <span>Link Google Drive — Video Live Performance (MP4 / MOV, 03:00 – 04:30)</span>
-<span class="text-[#f38bce] font-bold" aria-hidden="true">*</span>
+<span class="text-xs font-normal text-[#cfb5dc]">(Có thể nộp sau)</span>
 </label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#fff1bb] text-[20px] pointer-events-none" aria-hidden="true">cloud_upload</span>
-<input class="resol-input pl-11 pr-4 py-2.5" id="demo-drive" placeholder="https://drive.google.com/drive/folders/..." required="" type="url">
+<input class="resol-input pl-11 pr-4 py-2.5" id="demo-drive" placeholder="https://drive.google.com/drive/folders/... (có thể để trống và nộp bổ sung sau)" type="url">
 </div>
-<span class="text-xs text-[#cfb5dc]">Hãy đảm bảo đã bật chia sẻ công khai không cần mật khẩu.</span>
+<span class="text-xs text-[#cfb5dc]">Nếu nộp ngay, hãy bật chia sẻ công khai không cần mật khẩu. Nếu chưa có video, bạn có thể để trống và gửi bổ sung kèm Mã Hồ Sơ qua Email/Fanpage trước 23:59 ngày 26/12/2026.</span>
 </div>
 <!-- YouTube Link -->
 <div class="flex flex-col gap-2">
@@ -1146,12 +1149,12 @@ body#top :is(button,input,textarea,select) {font-family:"Bogart","Fraunces",Geor
       <span class="material-symbols-outlined text-4xl" aria-hidden="true">check_circle</span>
     </div>
     <h3 id="success-modal-title" class="font-headline-md text-2xl sm:text-3xl font-extrabold text-[#fff1bb] mb-2">ĐĂNG KÝ THÀNH CÔNG!</h3>
-    <p class="text-[14.5px] text-[#ead9f2] mb-5 leading-relaxed">Hồ sơ dự thi của ban nhạc đã được ghi nhận vào hệ thống thẩm định <strong class="text-white">RESOL 2027</strong> (Miễn phí 100% lệ phí dự thi).</p>
+    <p id="modal-success-summary" class="text-[14.5px] text-[#ead9f2] mb-5 leading-relaxed">Hồ sơ dự thi của ban nhạc đã được ghi nhận vào hệ thống thẩm định <strong class="text-white">RESOL 2027</strong> (Miễn phí 100% lệ phí dự thi).</p>
     <div class="p-4 rounded-xl bg-[#271030] border border-dashed border-[#fff1bb]/45 mb-6">
       <span class="font-mono-tech text-[11px] uppercase tracking-widest text-[#cfb5dc] block mb-1">Mã Hồ Sơ Của Bạn</span>
       <span id="modal-reg-code" class="font-mono-tech text-3xl font-bold tracking-widest text-[#fff1bb]">RESOL-001</span>
     </div>
-    <p class="text-[13px] text-[#ead9f2] mb-6 leading-relaxed">Email xác nhận kèm mã QR check-in đã được gửi tới hộp thư của Trưởng nhóm. Vui lòng kiểm tra cả mục Spam/Quảng cáo nếu chưa thấy. Liên hệ BTC IMRES: <strong class="text-white">0988 150 705 (Mr. Huy Hoàng)</strong>.</p>
+    <p id="modal-success-note" class="text-[13px] text-[#ead9f2] mb-6 leading-relaxed">Email xác nhận kèm mã QR check-in đã được gửi tới hộp thư của Trưởng nhóm. Vui lòng kiểm tra cả mục Spam/Quảng cáo nếu chưa thấy. Liên hệ BTC IMRES: <strong class="text-white">0988 150 705 (Mr. Huy Hoàng)</strong>.</p>
     <button id="btn-close-modal" type="button" class="w-full btn-paper-cta py-3.5 text-sm uppercase">
       Hoàn tất
     </button>
@@ -1712,15 +1715,19 @@ if (d.bandExperience && document.getElementById("band-experience")) document.get
       { id: "leader-name", label: "Họ và Tên Trưởng Nhóm" },
       { id: "leader-role", label: "Vai Trò Trong Ban Nhạc" },
       { id: "leader-phone", label: "Số Điện Thoại Trực Tiếp" },
-      { id: "leader-email", label: "Email Liên Hệ Chính Thức" },
-      { id: "demo-title", label: "Tên Tác Phẩm Dự Thi Sơ Loại" },
-      { id: "demo-composer", label: "Tác Giả Sáng Tác / Bản Quyền" },
-      { id: "demo-drive", label: "Link Google Drive Video Live" }
+      { id: "leader-email", label: "Email Liên Hệ Chính Thức" }
+    ];
+
+    const OPTIONAL_URL_FIELDS = [
+      { id: "social-link", label: "Link Fanpage / Mạng Xã Hội" },
+      { id: "demo-drive", label: "Link Google Drive Video Live" },
+      { id: "demo-youtube", label: "Link YouTube" },
+      { id: "demo-stream", label: "Link Spotify / Soundcloud" }
     ];
 
     function updateFormProgress() {
       if (!form) return;
-      let total = REQUIRED_FIELD_META.length + 2; // 10 fields + min 4 members + commitments
+      let total = REQUIRED_FIELD_META.length + 2; // 7 required fields + min 4 members + commitments
       let done = 0;
       REQUIRED_FIELD_META.forEach(({ id }) => {
         const el = document.getElementById(id);
@@ -1788,6 +1795,18 @@ if (d.bandExperience && document.getElementById("band-experience")) document.get
           }
         });
 
+        OPTIONAL_URL_FIELDS.forEach(({ id, label }) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.value = el.value.trim();
+          if (el.value.length > 0 && !el.checkValidity()) {
+            el.setAttribute("aria-invalid", "true");
+            issues.push({ id, msg: `${label}: vui lòng nhập đúng định dạng đường dẫn (bắt đầu bằng https://...).` });
+          } else {
+            el.removeAttribute("aria-invalid");
+          }
+        });
+
         const payload = collectFormData();
         const validMembers = payload.members.filter(m => m.name.length > 0);
         if (validMembers.length < MIN_MEMBERS || validMembers.length > MAX_MEMBERS) {
@@ -1832,8 +1851,20 @@ if (d.bandExperience && document.getElementById("band-experience")) document.get
 
           const result = await response.json();
           if (result.status === "success") {
+            const hasVideoLink = payload.demoDrive.length > 0;
+            const summaryEl = document.getElementById("modal-success-summary");
+            const noteEl = document.getElementById("modal-success-note");
             localStorage.removeItem(DRAFT_STORAGE_KEY);
             document.getElementById("modal-reg-code").textContent = result.regCode || "RESOL-OK";
+            if (summaryEl && noteEl) {
+              if (hasVideoLink) {
+                summaryEl.innerHTML = 'Hồ sơ dự thi của ban nhạc đã được ghi nhận vào hệ thống thẩm định <strong class="text-white">RESOL 2027</strong> (Miễn phí 100% lệ phí dự thi).';
+                noteEl.innerHTML = 'Email xác nhận kèm mã QR check-in đã được gửi tới hộp thư của Trưởng nhóm. Vui lòng kiểm tra cả mục Spam/Quảng cáo nếu chưa thấy. Liên hệ BTC IMRES: <strong class="text-white">0988 150 705 (Mr. Huy Hoàng)</strong>.';
+              } else {
+                summaryEl.innerHTML = 'Thông tin ban nhạc đã được lưu thành công trên hệ thống <strong class="text-white">RESOL 2027</strong> (chưa kèm Video Live — miễn phí 100% lệ phí dự thi).';
+                noteEl.innerHTML = 'Hãy giữ lại <strong class="text-[#fff1bb]">Mã Hồ Sơ</strong> phía trên để gửi bổ sung <strong>Link Google Drive Video Live</strong> (kèm Tên tác phẩm &amp; Tác giả) qua Email <strong class="text-white">resol.imres@vnuis.edu.vn</strong> hoặc <strong class="text-white">Fanpage RESOL 2027 / IMRES</strong> trước <strong class="text-[#fff1bb]">23:59 ngày 26/12/2026</strong>. Email xác nhận cũng đã được gửi tới hộp thư của Trưởng nhóm.';
+              }
+            }
             modal.classList.remove("hidden");
             modal.classList.add("flex");
             closeModalBtn?.focus();
