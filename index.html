@@ -1439,7 +1439,7 @@ body#top :is(button,input,textarea,select) {font-family:"Bogart","Fraunces",Geor
     const entryStatus = document.getElementById("entry-status");
     function updateCountdown() {
       const now = Date.now();
-      if (entryStatus) entryStatus.textContent = now < openingTime ? "Sắp mở" : now < targetTime ? "Đang mở" : "Đã đóng";
+      if (entryStatus) entryStatus.textContent = now < openingTime ? "Sắp mở" : "Đang mở";
       const diff = Math.max(0, targetTime - now);
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
