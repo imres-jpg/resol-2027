@@ -163,11 +163,80 @@ body#top::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60
 }
 .card-pop-stage{perspective:1400px;}
 .card-pop-enter{animation:card-pop-in 420ms cubic-bezier(0.22,1.28,0.36,1) both;transform-style:preserve-3d;}
-.flip-card-scene{perspective:1600px;width:100%;}
-.flip-card-inner{position:relative;width:100%;transform-style:preserve-3d;transition:transform 620ms cubic-bezier(0.22,1,0.36,1);}
-.flip-card-inner.is-flipped{transform:rotateY(180deg);}
-.flip-card-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;}
-.flip-card-back{position:absolute;inset:0;transform:rotateY(180deg);}
+/* Wax-Sealed RESOL Envelope & Pull-Out Greeting Letter */
+@keyframes wax-seal-pulse{
+  0%,100%{box-shadow:0 12px 26px rgba(10,2,14,0.75),0 0 0 0 rgba(243,139,206,0.42),inset 0 2px 6px rgba(255,214,228,0.46),inset 0 -5px 10px rgba(42,3,16,0.68),inset 0 0 0 6px rgba(120,16,48,0.52);}
+  50%{box-shadow:0 14px 30px rgba(10,2,14,0.82),0 0 0 11px rgba(243,139,206,0),inset 0 2px 6px rgba(255,214,228,0.54),inset 0 -5px 10px rgba(42,3,16,0.68),inset 0 0 0 6px rgba(120,16,48,0.52);}
+}
+@keyframes letter-emerge{
+  0%{opacity:0;transform:translateY(42px) scale(0.95);}
+  100%{opacity:1;transform:translateY(0) scale(1);}
+}
+@keyframes envelope-enter{
+  0%{opacity:0;transform:translateY(28px) scale(0.9);}
+  100%{opacity:1;transform:translateY(0) scale(1);}
+}
+.resol-env-root{position:relative;width:100%;min-height:332px;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1500px;}
+.resol-env-closed-stage{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:162px;padding-bottom:14px;transition:opacity 360ms ease,transform 420ms cubic-bezier(0.22,1,0.36,1);}
+.resol-env-root[data-env-state="sealed"] .resol-env-closed-stage{animation:envelope-enter 380ms cubic-bezier(0.22,1.2,0.36,1) both;}
+.resol-env-body{position:relative;width:min(100%,440px);height:276px;border-radius:10px 10px 14px 14px;background:linear-gradient(160deg,#47195a 0%,#2b0f37 56%,#1c0824 100%);border:1px solid rgba(255,241,187,0.36);box-shadow:0 28px 60px rgba(7,2,11,0.86),0 10px 0 -4px #16051d,inset 0 0 0 1px rgba(255,241,187,0.08);transform-style:preserve-3d;}
+.resol-env-back{position:absolute;inset:0;border-radius:10px 10px 14px 14px;background:linear-gradient(180deg,#230b2d 0%,#331240 55%,#1f0927 100%);z-index:1;overflow:hidden;}
+.resol-env-back::after{content:"";position:absolute;inset:8px;border-radius:7px;border:1px dashed rgba(255,241,187,0.16);pointer-events:none;}
+.resol-env-paper-slip{position:absolute;left:22px;right:22px;top:14px;height:236px;z-index:3;border-radius:8px;background:linear-gradient(180deg,#fffbf0 0%,#fff2cb 100%);border:1px solid rgba(125,34,92,0.34);box-shadow:0 12px 30px rgba(10,2,14,0.45);padding:18px 20px;display:flex;flex-direction:column;gap:8px;color:#2b1031;text-align:left;overflow:hidden;opacity:0;transform:translateY(26px);transition:transform 640ms cubic-bezier(0.22,1,0.36,1) 200ms,opacity 240ms ease 160ms;pointer-events:none;}
+.resol-env-paper-slip::before{content:"";position:absolute;inset:7px;border:1px solid rgba(125,34,92,0.2);border-radius:5px;pointer-events:none;}
+.resol-env-pocket{position:absolute;inset:0;z-index:4;border-radius:10px 10px 14px 14px;pointer-events:none;overflow:hidden;}
+.resol-env-pocket-folds{position:absolute;inset:0;background:linear-gradient(180deg,#3d164d 0%,#280c34 65%,#1c0724 100%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);}
+.resol-env-pocket-bottom{position:absolute;inset:0;background:linear-gradient(0deg,#4c1c5f 0%,#30103e 72%,rgba(48,16,62,0) 100%);clip-path:polygon(0 100%,50% 49%,100% 100%);opacity:0.96;}
+.resol-env-pocket svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.resol-env-flap{position:absolute;left:0;right:0;top:0;height:55%;z-index:5;transform-origin:top center;transform-style:preserve-3d;transform:rotateX(0deg);transition:transform 540ms cubic-bezier(0.22,1,0.36,1),z-index 0ms linear 220ms;pointer-events:none;}
+.resol-env-flap-shape{position:absolute;inset:0;background:linear-gradient(180deg,#521e66 0%,#371346 58%,#270b32 100%);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 8px 12px rgba(8,1,12,0.62));}
+.resol-env-flap svg{position:absolute;inset:0;width:100%;height:100%;}
+.resol-wax-seal{position:absolute;top:54%;left:50%;z-index:7;width:96px;height:96px;transform:translate(-50%,-50%) translateZ(20px);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:47% 53% 48% 52% / 52% 47% 53% 48%;background:radial-gradient(circle at 32% 28%,#df4670 0%,#b11e48 38%,#7c1132 76%,#4d081d 100%);box-shadow:0 12px 26px rgba(10,2,14,0.75),inset 0 2px 6px rgba(255,214,228,0.46),inset 0 -5px 10px rgba(42,3,16,0.68),inset 0 0 0 6px rgba(120,16,48,0.52);transition:transform 320ms cubic-bezier(0.22,1,0.36,1),opacity 260ms ease,filter 220ms ease;animation:wax-seal-pulse 2s ease-in-out infinite;}
+.resol-wax-seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(255,241,187,0.4);box-shadow:inset 0 1px 4px rgba(32,2,12,0.55);pointer-events:none;}
+.resol-wax-seal::after{content:"";position:absolute;top:12px;left:18px;width:24px;height:12px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,232,240,0.45),transparent 72%);transform:rotate(-24deg);pointer-events:none;}
+.resol-wax-seal:hover{transform:translate(-50%,-50%) scale(1.06);filter:brightness(1.06);}
+.resol-wax-seal:focus-visible{outline:2px solid var(--p-paper)!important;outline-offset:4px!important;}
+.resol-wax-seal img{width:64px;height:64px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 1px 0 rgba(255,241,187,0.5)) drop-shadow(0 2px 5px rgba(26,2,10,0.85));pointer-events:none;}
+.resol-env-hint{margin-top:16px;font-size:12.5px;color:#ead9f2;letter-spacing:0.01em;text-align:center;transition:opacity 240ms ease;}
+
+/* Opening: seal pops, flap swings up 180deg, paper slip glides straight out of pocket */
+.resol-env-root[data-env-state="opening"] .resol-wax-seal,
+.resol-env-root[data-env-state="open"] .resol-wax-seal{animation:none;opacity:0;transform:translate(-50%,-72%) scale(1.22) rotate(-10deg);pointer-events:none;}
+.resol-env-root[data-env-state="opening"] .resol-env-flap,
+.resol-env-root[data-env-state="open"] .resol-env-flap{transform:rotateX(180deg);z-index:1;}
+.resol-env-root[data-env-state="opening"] .resol-env-paper-slip{opacity:1;transform:translateY(-112px);}
+.resol-env-root[data-env-state="opening"] .resol-env-hint{opacity:0;}
+
+/* Open: full cream stationery letter pulled out of the velvet envelope */
+.resol-letter-sheet{display:none;width:100%;border-radius:14px;overflow:hidden;border:2px solid rgba(255,241,187,0.62);box-shadow:0 28px 64px rgba(8,2,12,0.86),6px 8px 0 #14051a;}
+.resol-letter-paper{position:relative;background:linear-gradient(175deg,#fffcf2 0%,#fff6d8 60%,#ffefc2 100%);color:#2b1031;padding:22px 24px 20px;}
+.resol-letter-paper::before{content:"";position:absolute;inset:9px;border:1px solid rgba(125,34,92,0.24);border-radius:9px;pointer-events:none;}
+.resol-wax-mini{width:54px;height:54px;border-radius:48% 52% 49% 51% / 51% 48% 52% 49%;background:radial-gradient(circle at 32% 28%,#df4670 0%,#b11e48 40%,#7c1132 78%,#4d081d 100%);box-shadow:0 6px 14px rgba(43,16,49,0.34),inset 0 1px 4px rgba(255,214,228,0.45),inset 0 -3px 6px rgba(42,3,16,0.6);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;}
+.resol-wax-mini::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(255,241,187,0.4);pointer-events:none;}
+.resol-wax-mini img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(26,2,10,0.8));}
+.resol-letter-sleeve{position:relative;height:34px;background:linear-gradient(180deg,#3d164d 0%,#260b31 100%);border-top:1.5px solid rgba(255,241,187,0.35);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;}
+.resol-letter-sleeve::before{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-100%);border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:8px solid rgba(255,241,187,0.28);pointer-events:none;}
+.resol-env-root[data-env-state="open"] .resol-env-closed-stage{display:none;}
+.resol-env-root[data-env-state="open"] .resol-letter-sheet{display:block;animation:letter-emerge 440ms cubic-bezier(0.22,1,0.36,1) both;}
+
+/* Official quote card / poster view */
+.resol-poster-view{display:none;width:100%;border-radius:16px;background:#1e0b24;border:2px solid rgba(243,139,206,0.62);box-shadow:0 24px 60px rgba(10,3,15,0.85),6px 8px 0 #14051a;padding:16px;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.resol-env-root[data-view="poster"] .resol-env-closed-stage,
+.resol-env-root[data-view="poster"] .resol-letter-sheet{display:none!important;}
+.resol-env-root[data-view="poster"] .resol-poster-view{display:flex;animation:letter-emerge 300ms ease both;}
+
+@media (max-width:639px){
+  .resol-env-root{min-height:290px;}
+  .resol-env-closed-stage{padding-top:138px;}
+  .resol-env-body{height:232px;}
+  .resol-env-paper-slip{left:14px;right:14px;height:198px;padding:14px 15px;}
+  .resol-env-root[data-env-state="opening"] .resol-env-paper-slip{transform:translateY(-94px);}
+  .resol-wax-seal{width:80px;height:80px;}
+  .resol-wax-seal img{width:54px;height:54px;}
+  .resol-letter-paper{padding:16px 16px 14px;}
+  .resol-wax-mini{width:44px;height:44px;}
+  .resol-wax-mini img{width:30px;height:30px;}
+}
 
 /* Compact Understated Partner Medallions */
 .partner-item{background:transparent;border:0;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;transition:transform 220ms var(--motion-ease),background-color 220ms var(--motion-ease);}
@@ -179,7 +248,7 @@ body#top::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60
 .partner-item:hover .sponsor-medallion{transform:scale(1.06);box-shadow:0 12px 28px rgba(14,4,19,0.68),0 0 0 2.5px var(--p-paper);}
 
 @media (prefers-reduced-motion: reduce) {
-  .jury-cutout-btn img,.jury-cutout-btn::before,.card-pop-enter,.flip-card-inner,.partner-item,.sponsor-medallion{transition:none!important;animation:none!important;transform:none!important;}
+  .jury-cutout-btn img,.jury-cutout-btn::before,.card-pop-enter,.resol-env-closed-stage,.resol-env-flap,.resol-env-paper-slip,.resol-wax-seal,.resol-letter-sheet,.resol-poster-view,.partner-item,.sponsor-medallion{transition:none!important;animation:none!important;transform:none!important;}
   html{scroll-behavior:auto!important;}
   .reveal{opacity:1!important;transform:none!important;transition:none!important;}
   .marquee-track{animation:none!important;flex-wrap:wrap;width:100%;justify-content:center;}
@@ -634,7 +703,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       <span class="retro-stamp-pill inline-block px-3 py-1 text-[11px] uppercase tracking-widest mb-3">Hội đồng nghệ thuật &amp; Khách mời</span>
       <h2 class="font-headline-lg text-3xl sm:text-4xl font-extrabold text-[#fff1bb]">Ban Giám Khảo &amp; <span class="italic text-[#f38bce]">Special Guest</span></h2>
     </div>
-    <p class="text-[14.5px] text-[#ead9f2] max-w-md leading-relaxed">Những nghệ sĩ, nhà sản xuất đồng hành thẩm định Vòng loại &amp; thăng hoa cùng Đêm Trao Giải RESOL 2027. Bấm vào từng nghệ sĩ để bật thiệp lời chúc gửi đến các ban nhạc.</p>
+    <p class="text-[14.5px] text-[#ead9f2] max-w-md leading-relaxed">Những nghệ sĩ, nhà sản xuất đồng hành thẩm định Vòng loại &amp; thăng hoa cùng Đêm Trao Giải RESOL 2027. Bấm vào từng nghệ sĩ để mở phong bì niêm phong sáp chứa lời chúc gửi đến các ban nhạc.</p>
   </div>
 
   <!-- 4 Horizontal Editorial Rows (Modeled on Tinh Thần RESOL 2027) -->
@@ -642,12 +711,12 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     <!-- Hùng Cường -->
     <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-12 border-b border-dashed border-[#fff1bb]/15">
       <div class="lg:col-span-5 flex flex-col items-center">
-        <button type="button" data-jury-open="hung-cuong" aria-label="Bật thiệp lời chúc của Giám khảo Hùng Cường" class="jury-cutout-btn group">
+        <button type="button" data-jury-open="hung-cuong" aria-label="Mở phong bì lời chúc của Giám khảo Hùng Cường" class="jury-cutout-btn group">
           <img src="assets/jury/hung-cuong-cutout.webp" alt="Giám khảo Hùng Cường - Leader/Drummer Màu Nước Band &amp; Picker Band" loading="lazy" width="960" height="958" class="w-full max-w-[340px] sm:max-w-[390px] h-auto object-contain mx-auto">
         </button>
         <span class="mt-1 inline-flex items-center gap-1.5 text-xs text-[#cfb5dc]">
           <span class="material-symbols-outlined text-[15px] text-[#f38bce]" aria-hidden="true">auto_awesome</span>
-          <span>Bấm vào hình để bật thiệp lời chúc</span>
+          <span>Bấm vào hình để mở phong bì lời chúc</span>
         </span>
       </div>
       <div class="lg:col-span-7 flex flex-col gap-4">
@@ -656,8 +725,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         <blockquote class="text-[15px] text-[#fbf6fe] leading-relaxed border-l-[3px] border-[#fff1bb] pl-4 italic bg-[#271030]/60 py-3.5 pr-4 rounded-r-lg">“Đánh đúng chưa chắc đã hay. Đánh hay thì chắc chắn đúng. Khi chơi trong ban nhạc, cái quan trọng là bạn chọn nốt nào để cả bài hay lên — hãy cố làm người mà những nhạc công giỏi khác luôn muốn được chơi cùng.”</blockquote>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button type="button" data-jury-open="hung-cuong" class="btn-paper-cta px-5 py-2.5 text-xs uppercase">
-            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">style</span>
-            <span>Bật thiệp lời chúc</span>
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">mail</span>
+            <span>Mở phong bì lời chúc</span>
           </button>
         </div>
       </div>
@@ -666,12 +735,12 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     <!-- Kent Trần -->
     <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-12 border-b border-dashed border-[#fff1bb]/15">
       <div class="lg:col-span-5 flex flex-col items-center">
-        <button type="button" data-jury-open="kent-tran" aria-label="Bật thiệp lời chúc của Giám khảo Kent Trần" class="jury-cutout-btn group">
+        <button type="button" data-jury-open="kent-tran" aria-label="Mở phong bì lời chúc của Giám khảo Kent Trần" class="jury-cutout-btn group">
           <img src="assets/jury/kent-tran-cutout.webp" alt="Giám khảo Kent Trần - Music Producer" loading="lazy" width="960" height="838" class="w-full max-w-[340px] sm:max-w-[390px] h-auto object-contain mx-auto">
         </button>
         <span class="mt-1 inline-flex items-center gap-1.5 text-xs text-[#cfb5dc]">
           <span class="material-symbols-outlined text-[15px] text-[#f38bce]" aria-hidden="true">auto_awesome</span>
-          <span>Bấm vào hình để bật thiệp lời chúc</span>
+          <span>Bấm vào hình để mở phong bì lời chúc</span>
         </span>
       </div>
       <div class="lg:col-span-7 flex flex-col gap-4">
@@ -680,8 +749,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         <blockquote class="text-[15px] text-[#fbf6fe] leading-relaxed border-l-[3px] border-[#fff1bb] pl-4 italic bg-[#271030]/60 py-3.5 pr-4 rounded-r-lg">“Những nguồn năng lượng nhiệt huyết của các bạn sinh viên mang đến cùng với âm nhạc sẽ là điều rất tuyệt vời. Tôi mong sẽ được đón nghe và xem thật nhiều tiết mục biểu diễn hay tại RESOL 2027.”</blockquote>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button type="button" data-jury-open="kent-tran" class="btn-paper-cta px-5 py-2.5 text-xs uppercase">
-            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">style</span>
-            <span>Bật thiệp lời chúc</span>
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">mail</span>
+            <span>Mở phong bì lời chúc</span>
           </button>
         </div>
       </div>
@@ -690,12 +759,12 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     <!-- Trianglory -->
     <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-12 border-b border-dashed border-[#fff1bb]/15">
       <div class="lg:col-span-5 flex flex-col items-center">
-        <button type="button" data-jury-open="trianglory" aria-label="Bật thiệp lời chúc của Giám khảo Trianglory" class="jury-cutout-btn group">
+        <button type="button" data-jury-open="trianglory" aria-label="Mở phong bì lời chúc của Giám khảo Trianglory" class="jury-cutout-btn group">
           <img src="assets/jury/trianglory-cutout.webp" alt="Giám khảo Trianglory - Music Producer, Musician, Singer and Guitarist" loading="lazy" width="960" height="868" class="w-full max-w-[340px] sm:max-w-[390px] h-auto object-contain mx-auto">
         </button>
         <span class="mt-1 inline-flex items-center gap-1.5 text-xs text-[#cfb5dc]">
           <span class="material-symbols-outlined text-[15px] text-[#f38bce]" aria-hidden="true">auto_awesome</span>
-          <span>Bấm vào hình để bật thiệp lời chúc</span>
+          <span>Bấm vào hình để mở phong bì lời chúc</span>
         </span>
       </div>
       <div class="lg:col-span-7 flex flex-col gap-4">
@@ -704,8 +773,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         <blockquote class="text-[15px] text-[#fbf6fe] leading-relaxed border-l-[3px] border-[#fff1bb] pl-4 italic bg-[#271030]/60 py-3.5 pr-4 rounded-r-lg">“Mình tin rằng mỗi ban nhạc đều có một câu chuyện riêng để kể và một màu sắc âm nhạc xứng đáng được lắng nghe. Hãy cứ chân thành với âm nhạc mình lựa chọn và tận hưởng từng khoảnh khắc được đứng trên sân khấu.”</blockquote>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button type="button" data-jury-open="trianglory" class="btn-paper-cta px-5 py-2.5 text-xs uppercase">
-            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">style</span>
-            <span>Bật thiệp lời chúc</span>
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">mail</span>
+            <span>Mở phong bì lời chúc</span>
           </button>
         </div>
       </div>
@@ -714,12 +783,12 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     <!-- Fuquan -->
     <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-4">
       <div class="lg:col-span-5 flex flex-col items-center">
-        <button type="button" data-jury-open="fuquan" aria-label="Bật thiệp khách mời đặc biệt Fuquan" class="jury-cutout-btn group">
+        <button type="button" data-jury-open="fuquan" aria-label="Mở phong bì khách mời đặc biệt Fuquan" class="jury-cutout-btn group">
           <img src="assets/jury/fuquan-cutout.webp" alt="Khách mời đặc biệt Fuquan - Special Guest RESOL 2027" loading="lazy" width="837" height="960" class="w-full max-w-[300px] sm:max-w-[340px] h-auto object-contain mx-auto">
         </button>
         <span class="mt-1 inline-flex items-center gap-1.5 text-xs text-[#cfb5dc]">
           <span class="material-symbols-outlined text-[15px] text-[#f38bce]" aria-hidden="true">auto_awesome</span>
-          <span>Bấm vào hình để bật thiệp khách mời</span>
+          <span>Bấm vào hình để mở phong bì khách mời</span>
         </span>
       </div>
       <div class="lg:col-span-7 flex flex-col gap-4">
@@ -728,8 +797,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         <blockquote class="text-[15px] text-[#fbf6fe] leading-relaxed border-l-[3px] border-[#f38bce] pl-4 italic bg-[#271030]/60 py-3.5 pr-4 rounded-r-lg">“Khách mời biểu diễn đặc biệt tại Đêm Trao Giải Cuộc Thi Ban Nhạc Độc Lập – RESOL 2027 (15–16/01/2027). Cùng đón chờ màn trình diễn bùng nổ mang đậm tinh thần ‘You don't have to be loud to be heard’ trên sân khấu live.”</blockquote>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button type="button" data-jury-open="fuquan" class="btn-paper-cta px-5 py-2.5 text-xs uppercase">
-            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">style</span>
-            <span>Bật thiệp khách mời</span>
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">mail</span>
+            <span>Mở phong bì khách mời</span>
           </button>
         </div>
       </div>
@@ -1285,59 +1354,121 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
   </div>
 </div>
 
-<!-- Jury & Special Guest 3D Playing-Card Greeting Modal (WCAG 2.2 AA) -->
-<div id="jury-modal" role="dialog" aria-modal="true" aria-labelledby="jury-modal-name" class="card-pop-stage fixed inset-0 z-[115] hidden items-center justify-center bg-[#120517]/88 backdrop-blur-md p-4">
-  <div id="jury-card-shell" class="relative w-full max-w-xl flex flex-col gap-3">
+<!-- Jury & Special Guest Wax-Sealed RESOL Envelope Modal (WCAG 2.2 AA) -->
+<div id="jury-modal" role="dialog" aria-modal="true" aria-labelledby="jury-modal-name" class="fixed inset-0 z-[115] hidden items-center justify-center bg-[#120517]/88 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
+  <div id="jury-card-shell" class="relative w-full max-w-xl flex flex-col gap-3 my-auto">
     <!-- Top Utility Bar -->
-    <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#240d2d]/95 border border-[#fff1bb]/30 shadow-[4px_5px_0_#14051a]">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="jury-modal-badge" class="px-2.5 py-0.5 rounded-[4px] bg-[#fff1bb] text-[#2b1031] text-[11px] font-bold uppercase tracking-wider shrink-0">GIÁM KHẢO</span>
+    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#240d2d]/95 border border-[#fff1bb]/30 shadow-[4px_5px_0_#14051a]">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="jury-modal-badge" class="px-2.5 py-0.5 rounded-[4px] bg-[#fff1bb] text-[#2b1031] text-[10.5px] font-bold uppercase tracking-wider shrink-0">GIÁM KHẢO</span>
         <span id="jury-modal-counter" class="text-xs font-semibold text-[#cfb5dc] font-mono-tech">01 / 04</span>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-jury-flip" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg bg-[#3b1a47] border border-[#f38bce]/50 text-[#fff1bb] hover:bg-[#f38bce] hover:text-[#2b1031] transition-colors text-xs font-semibold whitespace-nowrap">
-          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">flip</span>
-          <span id="jury-flip-label">Lật xem thiệp gốc</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-jury-replay" type="button" class="inline-flex items-center gap-1 min-h-[38px] px-2.5 sm:px-3 rounded-lg bg-[#3b1a47] border border-[#fff1bb]/35 text-[#fff1bb] hover:bg-[#fff1bb] hover:text-[#2b1031] transition-colors text-[11.5px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mark_email_unread</span>
+          <span class="hidden sm:inline">Mở lại phong bì</span>
+          <span class="sm:hidden">Mở lại</span>
         </button>
-        <button id="btn-jury-close" type="button" aria-label="Đóng thiệp" class="inline-flex items-center justify-center min-h-[40px] min-w-[40px] px-2.5 rounded-lg bg-[#3b1a47] border border-[#fff1bb]/35 text-[#fff1bb] hover:bg-[#fff1bb] hover:text-[#2b1031] transition-colors text-xs font-semibold">
+        <button id="btn-jury-flip" type="button" aria-pressed="false" class="inline-flex items-center gap-1 min-h-[38px] px-2.5 sm:px-3 rounded-lg bg-[#3b1a47] border border-[#f38bce]/50 text-[#fff1bb] hover:bg-[#f38bce] hover:text-[#2b1031] transition-colors text-[11.5px] font-semibold whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">image</span>
+          <span id="jury-flip-label">Xem ảnh thiệp gốc</span>
+        </button>
+        <button id="btn-jury-close" type="button" aria-label="Đóng phong bì" class="inline-flex items-center justify-center min-h-[38px] min-w-[38px] px-2 rounded-lg bg-[#3b1a47] border border-[#fff1bb]/35 text-[#fff1bb] hover:bg-[#fff1bb] hover:text-[#2b1031] transition-colors text-xs font-semibold">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </button>
       </div>
     </div>
 
-    <!-- 3D Flippable Two-Sided Playing Card -->
-    <div class="flip-card-scene">
-      <div id="jury-flip-inner" class="flip-card-inner">
-        <!-- Front Face: Thiệp lời chúc / Thiệp mời -->
-        <div class="flip-card-face flip-card-front rounded-2xl bg-gradient-to-b from-[#341540] via-[#271030] to-[#1e0b24] border-2 border-[#fff1bb]/60 shadow-[0_24px_60px_rgba(10,3,15,0.85),6px_8px_0_#14051a] p-5 sm:p-7 flex flex-col gap-4">
-          <div class="flex items-center gap-4 pb-4 border-b border-dashed border-[#fff1bb]/25">
-            <img id="jury-card-avatar" src="" alt="" class="h-24 w-24 object-contain shrink-0 drop-shadow-[0_8px_16px_rgba(0,0,0,0.65)]">
-            <div class="min-w-0">
-              <h3 id="jury-modal-name" class="font-headline-md text-2xl sm:text-3xl font-extrabold text-[#fff1bb] leading-tight"></h3>
-              <p id="jury-modal-role" class="mt-1 text-xs sm:text-sm font-semibold text-[#f38bce] leading-snug"></p>
+    <!-- Envelope Stage: Sealed -> Flap Open & Paper Slip Pull-Out -> Full Letter Sheet / Poster View -->
+    <div id="jury-envelope-root" class="resol-env-root" data-env-state="sealed" data-view="letter">
+      <!-- State 1 & 2: Velvet RESOL Envelope with Wax Seal & Rising Letter Slip -->
+      <div class="resol-env-closed-stage" aria-live="polite">
+        <div class="resol-env-body">
+          <div class="resol-env-back"></div>
+
+          <!-- Cream letter slip sliding up from inside the V-pocket -->
+          <div class="resol-env-paper-slip" aria-hidden="true">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-dashed border-[#7d225c]/30">
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7d225c]">Thư gửi các ban nhạc · RESOL 2027</span>
+              <span class="w-6 h-6 rounded-full bg-[#96193e] flex items-center justify-center shrink-0">
+                <img src="assets/jury/resol-wax-logo.webp" alt="" class="w-4 h-4 object-contain">
+              </span>
+            </div>
+            <p id="jury-slip-name" class="font-headline-sm text-lg font-extrabold text-[#2b1031] leading-tight"></p>
+            <p id="jury-slip-excerpt" class="text-[12.5px] leading-relaxed text-[#431c4c] italic line-clamp-4"></p>
+          </div>
+
+          <!-- Front V-pocket covering the lower portion of the rising slip -->
+          <div class="resol-env-pocket">
+            <div class="resol-env-pocket-folds"></div>
+            <div class="resol-env-pocket-bottom"></div>
+            <svg viewBox="0 0 440 276" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,0 220,154 440,0" fill="none" stroke="rgba(255,241,187,0.34)" stroke-width="1.5"/>
+              <polyline points="0,276 220,136 440,276" fill="none" stroke="rgba(255,241,187,0.22)" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <!-- Triangular top flap swinging open 180deg -->
+          <div class="resol-env-flap">
+            <div class="resol-env-flap-shape"></div>
+            <svg viewBox="0 0 440 152" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,0 220,150 440,0" fill="none" stroke="rgba(255,241,187,0.44)" stroke-width="1.6"/>
+            </svg>
+          </div>
+
+          <!-- Embossed crimson-berry wax seal bearing the official RESOL logo -->
+          <button id="btn-break-seal" type="button" class="resol-wax-seal" aria-label="Bóc dấu sáp RESOL để mở phong bì">
+            <img src="assets/jury/resol-wax-logo.webp" alt="Logo niêm phong sáp RESOL 2027" width="256" height="256">
+          </button>
+        </div>
+        <p class="resol-env-hint">Bấm vào dấu sáp <strong class="text-[#fff1bb]">RESOL</strong> để mở phong bì</p>
+      </div>
+
+      <!-- State 3: Full Pulled-Out Vintage Cream Letter Sheet -->
+      <article class="resol-letter-sheet" aria-label="Nội dung lá thư lời chúc">
+        <div class="resol-letter-paper">
+          <div class="relative z-10 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-dashed border-[#7d225c]/35">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <img id="jury-card-avatar" src="" alt="" class="h-20 w-20 sm:h-24 sm:w-24 object-contain shrink-0 drop-shadow-[0_6px_12px_rgba(43,16,49,0.28)]">
+                <div class="min-w-0">
+                  <p id="jury-modal-section-label" class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8d1f4b] mb-1">Thư lời chúc gửi đến các ban nhạc</p>
+                  <h3 id="jury-modal-name" class="font-headline-md text-2xl sm:text-3xl font-extrabold text-[#2b1031] leading-tight"></h3>
+                  <p id="jury-modal-role" class="mt-0.5 text-xs sm:text-[13px] font-semibold text-[#6b2652] leading-snug"></p>
+                </div>
+              </div>
+              <div class="resol-wax-mini" aria-hidden="true" title="Niêm phong RESOL 2027">
+                <img src="assets/jury/resol-wax-logo.webp" alt="" width="256" height="256">
+              </div>
+            </div>
+
+            <div class="max-h-[54vh] overflow-y-auto pr-1.5 pb-1">
+              <div id="jury-modal-message" class="space-y-3 text-[14.5px] sm:text-[15px] text-[#2b1031] leading-[1.72] font-medium"></div>
+              <p id="jury-modal-signature" class="mt-4 pt-3 border-t border-dashed border-[#7d225c]/25 text-right font-headline-sm text-lg font-bold italic text-[#7d225c]"></p>
             </div>
           </div>
-          <div class="p-4 sm:p-5 rounded-xl bg-[#1e0b24]/88 border border-[#fff1bb]/22 max-h-[46vh] overflow-y-auto">
-            <p id="jury-modal-section-label" class="text-xs font-bold uppercase tracking-wider text-[#fff1bb] mb-2.5">Thiệp lời chúc gửi đến các ban nhạc</p>
-            <div id="jury-modal-message" class="space-y-3 text-[14.5px] sm:text-[15px] text-[#fbf6fe] leading-relaxed"></div>
-          </div>
         </div>
+        <div class="resol-letter-sleeve">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#f38bce]"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#fff1bb]">RESOL 2027 · Beyond the Sound</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#f38bce]"></span>
+        </div>
+      </article>
 
-        <!-- Back Face: Ảnh thiệp gốc / Poster chính thức -->
-        <div class="flip-card-face flip-card-back rounded-2xl bg-[#1e0b24] border-2 border-[#f38bce]/65 shadow-[0_24px_60px_rgba(10,3,15,0.85),6px_8px_0_#14051a] p-4 sm:p-5 flex flex-col items-center justify-center gap-3">
-          <img id="jury-modal-img" src="" alt="" class="w-full max-h-[58vh] object-contain rounded-lg">
-          <span class="text-xs font-semibold text-[#cfb5dc]">Ảnh thiệp chính thức · RESOL 2027</span>
-        </div>
+      <!-- Official Quote Card / Poster View -->
+      <div class="resol-poster-view">
+        <img id="jury-modal-img" src="" alt="" class="w-full max-h-[58vh] object-contain rounded-lg">
+        <span class="text-xs font-semibold text-[#cfb5dc]">Ảnh thiệp chính thức · RESOL 2027</span>
       </div>
     </div>
 
     <!-- Bottom Prev / Next Bar -->
-    <div class="flex items-center justify-between gap-3 px-1 pt-1">
+    <div class="flex items-center justify-between gap-3 px-1 pt-0.5">
       <button id="btn-jury-prev" type="button" class="btn-stage-ghost px-4 py-2.5 text-xs">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
         <span>Trước</span>
       </button>
-      <span class="hidden sm:inline text-[11.5px] text-[#cfb5dc]">Bấm phím Space để lật · ← / → để chuyển</span>
+      <span class="hidden sm:inline text-[11.5px] text-[#cfb5dc]">← / → để chuyển · Esc để đóng</span>
       <button id="btn-jury-next" type="button" class="btn-paper-cta px-4 py-2.5 text-xs">
         <span>Tiếp</span>
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
@@ -1509,8 +1640,9 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     ];
 
     const juryModal = document.getElementById("jury-modal");
-    const juryCardShell = document.getElementById("jury-card-shell");
-    const juryFlipInner = document.getElementById("jury-flip-inner");
+    const juryEnvelopeRoot = document.getElementById("jury-envelope-root");
+    const juryBreakSealBtn = document.getElementById("btn-break-seal");
+    const juryReplayBtn = document.getElementById("btn-jury-replay");
     const juryFlipBtn = document.getElementById("btn-jury-flip");
     const juryFlipLabel = document.getElementById("jury-flip-label");
     const juryCloseBtn = document.getElementById("btn-jury-close");
@@ -1518,9 +1650,13 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     const juryNextBtn = document.getElementById("btn-jury-next");
     const juryAvatar = document.getElementById("jury-card-avatar");
     const juryImg = document.getElementById("jury-modal-img");
+    const jurySlipName = document.getElementById("jury-slip-name");
+    const jurySlipExcerpt = document.getElementById("jury-slip-excerpt");
+    const jurySignature = document.getElementById("jury-modal-signature");
     let currentJuryIndex = 0;
-    let isJuryFlipped = false;
+    let isJuryPosterView = false;
     let lastJuryOpener = null;
+    let envelopeTimers = [];
 
     function replayCardPop(el) {
       if (!el) return;
@@ -1529,18 +1665,62 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       el.classList.add("card-pop-enter");
     }
 
-    function setJuryFlip(flipped) {
-      isJuryFlipped = Boolean(flipped);
-      juryFlipInner?.classList.toggle("is-flipped", isJuryFlipped);
-      if (juryFlipBtn) juryFlipBtn.setAttribute("aria-pressed", String(isJuryFlipped));
-      if (juryFlipLabel) juryFlipLabel.textContent = isJuryFlipped ? "Xem lại lời chúc" : "Lật xem thiệp gốc";
+    function clearEnvelopeTimers() {
+      while (envelopeTimers.length > 0) {
+        clearTimeout(envelopeTimers.pop());
+      }
     }
 
-    function renderJuryModal(index) {
+    function isMotionReduced() {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function setJuryPosterView(showPoster) {
+      isJuryPosterView = Boolean(showPoster);
+      if (juryEnvelopeRoot) {
+        juryEnvelopeRoot.setAttribute("data-view", isJuryPosterView ? "poster" : "letter");
+      }
+      if (juryFlipBtn) juryFlipBtn.setAttribute("aria-pressed", String(isJuryPosterView));
+      if (juryFlipLabel) juryFlipLabel.textContent = isJuryPosterView ? "Quay lại lá thư" : "Xem ảnh thiệp gốc";
+    }
+
+    function triggerEnvelopeOpen() {
+      if (!juryEnvelopeRoot) return;
+      const curState = juryEnvelopeRoot.getAttribute("data-env-state");
+      if (curState === "opening" || curState === "open") return;
+      clearEnvelopeTimers();
+      if (isMotionReduced()) {
+        juryEnvelopeRoot.setAttribute("data-env-state", "open");
+        return;
+      }
+      juryEnvelopeRoot.setAttribute("data-env-state", "opening");
+      const openTimer = setTimeout(() => {
+        juryEnvelopeRoot?.setAttribute("data-env-state", "open");
+      }, 760);
+      envelopeTimers.push(openTimer);
+    }
+
+    function startEnvelopeSequence({ immediate = false } = {}) {
+      if (!juryEnvelopeRoot) return;
+      clearEnvelopeTimers();
+      setJuryPosterView(false);
+      if (immediate || isMotionReduced()) {
+        juryEnvelopeRoot.setAttribute("data-env-state", "open");
+        return;
+      }
+      // Force clean restart of CSS animations when replaying or switching judge
+      juryEnvelopeRoot.setAttribute("data-env-state", "sealed");
+      void juryEnvelopeRoot.offsetWidth;
+      const autoOpenTimer = setTimeout(() => {
+        triggerEnvelopeOpen();
+      }, 720);
+      envelopeTimers.push(autoOpenTimer);
+    }
+
+    function renderJuryModal(index, { immediate = false } = {}) {
       currentJuryIndex = (index + JURY_PROFILES.length) % JURY_PROFILES.length;
       const p = JURY_PROFILES[currentJuryIndex];
       if (!p) return;
-      setJuryFlip(false);
       const badgeEl = document.getElementById("jury-modal-badge");
       const nameEl = document.getElementById("jury-modal-name");
       const roleEl = document.getElementById("jury-modal-role");
@@ -1550,8 +1730,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       if (badgeEl) {
         badgeEl.textContent = p.badge;
         badgeEl.className = p.badgeTone === "rose"
-          ? "px-2.5 py-0.5 rounded-[4px] bg-[#f38bce] text-[#2b1031] text-[11px] font-bold uppercase tracking-wider shrink-0"
-          : "px-2.5 py-0.5 rounded-[4px] bg-[#fff1bb] text-[#2b1031] text-[11px] font-bold uppercase tracking-wider shrink-0";
+          ? "px-2.5 py-0.5 rounded-[4px] bg-[#f38bce] text-[#2b1031] text-[10.5px] font-bold uppercase tracking-wider shrink-0"
+          : "px-2.5 py-0.5 rounded-[4px] bg-[#fff1bb] text-[#2b1031] text-[10.5px] font-bold uppercase tracking-wider shrink-0";
       }
       if (juryAvatar) {
         juryAvatar.src = p.cutout;
@@ -1561,9 +1741,12 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         juryImg.src = p.cardBackImage;
         juryImg.alt = p.cardBackAlt;
       }
+      if (jurySlipName) jurySlipName.textContent = p.name;
+      if (jurySlipExcerpt) jurySlipExcerpt.textContent = "“" + (p.paragraphs[0] || "") + "”";
       if (nameEl) nameEl.textContent = p.name;
       if (roleEl) roleEl.textContent = p.role;
       if (labelEl) labelEl.textContent = p.sectionLabel;
+      if (jurySignature) jurySignature.textContent = "— " + p.name;
       if (msgEl) {
         msgEl.innerHTML = "";
         p.paragraphs.forEach((txt) => {
@@ -1575,6 +1758,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       if (counterEl) {
         counterEl.textContent = `${String(currentJuryIndex + 1).padStart(2, "0")} / ${String(JURY_PROFILES.length).padStart(2, "0")}`;
       }
+      startEnvelopeSequence({ immediate });
     }
 
     function openJuryModal(id, opener) {
@@ -1582,20 +1766,20 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       const idx = JURY_PROFILES.findIndex((x) => x.id === id);
       if (idx === -1) return;
       lastJuryOpener = opener || document.activeElement;
-      renderJuryModal(idx);
       juryModal.classList.remove("hidden");
       juryModal.classList.add("flex");
       document.body.style.overflow = "hidden";
-      replayCardPop(juryCardShell);
+      renderJuryModal(idx);
       juryCloseBtn?.focus();
     }
 
     function closeJuryModal() {
       if (!juryModal || juryModal.classList.contains("hidden")) return;
+      clearEnvelopeTimers();
       juryModal.classList.add("hidden");
       juryModal.classList.remove("flex");
       document.body.style.overflow = "";
-      setJuryFlip(false);
+      setJuryPosterView(false);
       if (lastJuryOpener && typeof lastJuryOpener.focus === "function") {
         lastJuryOpener.focus();
       }
@@ -1604,9 +1788,18 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     document.querySelectorAll("[data-jury-open]").forEach((btn) => {
       btn.addEventListener("click", () => openJuryModal(btn.getAttribute("data-jury-open"), btn));
     });
-    juryFlipBtn?.addEventListener("click", () => setJuryFlip(!isJuryFlipped));
-    juryPrevBtn?.addEventListener("click", () => { renderJuryModal(currentJuryIndex - 1); replayCardPop(juryCardShell); });
-    juryNextBtn?.addEventListener("click", () => { renderJuryModal(currentJuryIndex + 1); replayCardPop(juryCardShell); });
+    juryBreakSealBtn?.addEventListener("click", triggerEnvelopeOpen);
+    juryReplayBtn?.addEventListener("click", () => startEnvelopeSequence());
+    juryFlipBtn?.addEventListener("click", () => {
+      clearEnvelopeTimers();
+      const nextPoster = !isJuryPosterView;
+      setJuryPosterView(nextPoster);
+      if (!nextPoster && juryEnvelopeRoot) {
+        juryEnvelopeRoot.setAttribute("data-env-state", "open");
+      }
+    });
+    juryPrevBtn?.addEventListener("click", () => renderJuryModal(currentJuryIndex - 1));
+    juryNextBtn?.addEventListener("click", () => renderJuryModal(currentJuryIndex + 1));
     juryCloseBtn?.addEventListener("click", closeJuryModal);
     juryModal?.addEventListener("click", (evt) => {
       if (evt.target === juryModal) closeJuryModal();
@@ -1616,15 +1809,10 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       if (evt.key === "Escape") {
         evt.preventDefault();
         closeJuryModal();
-      } else if (evt.key === " " && document.activeElement?.tagName !== "BUTTON") {
-        evt.preventDefault();
-        setJuryFlip(!isJuryFlipped);
       } else if (evt.key === "ArrowLeft") {
         renderJuryModal(currentJuryIndex - 1);
-        replayCardPop(juryCardShell);
       } else if (evt.key === "ArrowRight") {
         renderJuryModal(currentJuryIndex + 1);
-        replayCardPop(juryCardShell);
       } else if (evt.key === "Tab") {
         const focusables = Array.from(juryModal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
         if (focusables.length === 0) return;
