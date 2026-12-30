@@ -9,6 +9,7 @@ const SHEET_BANDS = "HoSoBanNhac";
 const SHEET_MEMBERS = "ThanhVien";
 const PHOTO_FOLDER_NAME = "RESOL 2027 - Anh Ban Nhac";
 const SEND_CONFIRMATION_EMAIL = true;
+const REGISTRATION_OPEN = false; // Đã đóng cổng đăng ký ban nhạc, sẵn sàng cho bán Tour Merch
 
 const SENDER_NAME = "BTC RESOL 2027 - IMRES";
 const REPLY_TO_EMAIL = "resol.imres@vnuis.edu.vn";
@@ -20,11 +21,16 @@ const COL_MAIL_LOG = 27; // Cột AA: Lịch Sử Gửi Mail
 
 function doGet(e) {
   return ContentService.createTextOutput(
-    JSON.stringify({ status: "ok", message: "RESOL 2027 Registration API is live!" })
+    JSON.stringify({ status: "ok", message: "RESOL 2027 Registration API is live!", registrationOpen: REGISTRATION_OPEN })
   ).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
+  if (!REGISTRATION_OPEN) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: "error", message: "Cổng đăng ký ban nhạc RESOL 2027 đã chính thức đóng. Hẹn gặp bạn tại Đêm Trao Giải & đợt mở bán Tour Merch!" })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(30000);
