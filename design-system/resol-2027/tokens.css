@@ -45,8 +45,8 @@
 
   /* === LAYER 3: COMPONENT TOKENS === */
   --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Bogart", "Fraunces", Georgia, serif;
-  --font-mono: "Bogart", "Fraunces", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
 
   --radius-poster: 14px;
   --radius-panel: 18px;
