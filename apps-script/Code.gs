@@ -354,7 +354,7 @@ function sendQrEmailGas_(ss, sheet, rowIndex, r, actor, isResend) {
       return "- " + it.code + " " + it.name + " (Size " + it.size + ") x " + it.qty + " = " + fmtVndGas_(it.lineTotal);
     }).join("\n");
     const plainBody = "Chào " + r.buyerName + ",\n\nBan Tổ Chức RESOL 2027 xác nhận đã nhận thanh toán cho đơn Merch #" + r.orderCode + ".\n" +
-      "Mã QR đính kèm đồng thời là VÉ CHECK-IN THAM DỰ ĐÊM NHẠC & NHẬN MERCH trực tiếp tại Booth (16/01/2027). Chương trình không nhận ship.\n\n" +
+      "Mã QR đính kèm đồng thời là VÉ CHECK-IN THAM DỰ ĐÊM NHẠC & NHẬN MERCH trực tiếp tại Booth (16/01/2027).\n\n" +
       itemsText + "\nTổng đã xác nhận: " + fmtVndGas_(serialized.grandTotal) + "\n\nVui lòng không chia sẻ mã QR này cho người khác.";
     const htmlBody = "<!DOCTYPE html><html lang='vi'><body style='margin:0;padding:24px;background:#130E12;font-family:Arial,sans-serif;color:#130E12;'>" +
       "<div style='max-width:580px;margin:0 auto;background:#FAF6EE;border:2px solid #130E12;border-radius:16px;overflow:hidden;'>" +
@@ -363,7 +363,7 @@ function sendQrEmailGas_(ss, sheet, rowIndex, r, actor, isResend) {
       "<h1 style='margin:6px 0 0;font-size:24px;font-family:Georgia,serif;'>Vé QR Đêm Nhạc &amp; Nhận Merch</h1></div>" +
       "<div style='padding:24px 26px;'><p style='font-size:14px;line-height:1.6;'>Chào <strong>" + escHtmlGas_(r.buyerName) + "</strong>,<br>" +
       "Ban Tổ Chức xác nhận đã nhận thanh toán cho đơn <strong style='color:#4C042D;'>" + escHtmlGas_(r.orderCode) + "</strong>. " +
-      "Đến ngày <strong>16/01/2027</strong>, bạn chỉ cần xuất trình mã QR bên dưới tại quầy Booth để <strong>check-in Đêm nhạc và nhận trực tiếp bộ Merch</strong> (không nhận ship).</p>" +
+      "Đến ngày <strong>16/01/2027</strong>, bạn chỉ cần xuất trình mã QR bên dưới tại quầy Booth để <strong>check-in Đêm nhạc và nhận trực tiếp bộ Merch</strong>.</p>" +
       "<div style='margin:20px 0;padding:18px;background:#fff;border:2px solid #E19FC7;border-radius:12px;text-align:center;'>" +
       "<img src='cid:resolQr' alt='Mã QR Check-in RESOL 2027' width='240' height='240' style='border:1px solid #e4ddcb;padding:6px;'>" +
       "<div style='margin-top:10px;font-size:12px;color:#4C042D;font-weight:700;'>Mã đơn: " + escHtmlGas_(r.orderCode) + "</div></div>" +
@@ -702,7 +702,7 @@ function serializeOrder_(r, audience) {
     updatedAt: r.updatedAt,
     pricingTier: r.pricingTier,
     fulfillment: r.fulfillment,
-    fulfillmentLabel: r.fulfillment === "booth" ? "Nhận tại Booth & Check-in Đêm nhạc 16/01/2027 (Không nhận ship)" : "Đơn ship cũ (không áp dụng check-in booth)",
+    fulfillmentLabel: r.fulfillment === "booth" ? "Nhận trực tiếp tại Booth & Check-in Đêm nhạc 16/01/2027" : "Đơn ship cũ (không áp dụng check-in booth)",
     items: JSON.parse(r.itemsJson || "[]"),
     totalQty: Number(r.totalQty || 0),
     regularSubtotal: Number(r.regularSubtotal || 0),

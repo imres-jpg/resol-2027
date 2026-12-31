@@ -378,6 +378,8 @@ def run_all_tests() -> None:
         assert forbidden not in idx_html, f"Found forbidden shipping text in index.html: {forbidden}"
         assert forbidden not in btc_html, f"Found forbidden shipping text in btc-checkin.html: {forbidden}"
     assert 'value="ship"' not in btc_html
+    assert "không nhận ship" not in idx_html.lower(), "Found 'không nhận ship' in index.html"
+    assert "không nhận ship" not in btc_html.lower(), "Found 'không nhận ship' in btc-checkin.html"
     for fn, txt in [("index.html", idx_html), ("thiep.html", thp_html)]:
         assert 'href="assets/jury/thiep-motion.css"' in txt, f"Missing thiep-motion.css in {fn}"
         for jid in ["hung-cuong", "kent-tran", "trianglory", "nguyen-cuong", "fuquan"]:

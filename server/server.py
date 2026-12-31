@@ -198,7 +198,7 @@ class EmailDispatcher:
             f"Chào {buyer_name},\n\n"
             f"Ban Tổ Chức RESOL 2027 xác nhận đã nhận thanh toán cho đơn Merch #{code}.\n"
             f"Mã QR đính kèm ({png_filename}) đồng thời là VÉ CHECK-IN THAM DỰ ĐÊM NHẠC "
-            f"& NHẬN MERCH trực tiếp tại Booth (16/01/2027). RESOL 2027 không nhận ship.\n\n"
+            f"& NHẬN MERCH trực tiếp tại Booth (16/01/2027).\n\n"
             f"Thông tin đơn hàng:\n{items_text}\n"
             f"Tổng đã xác nhận: {fmt_vnd(int(order['grandTotal']))}\n\n"
             f"Lưu ý: Vui lòng không chia sẻ mã QR này cho người khác. "
@@ -219,7 +219,7 @@ class EmailDispatcher:
       <p style="margin:0 0 12px;font-size:14px;line-height:1.6;">
         Chào <strong>{html_lib.escape(buyer_name)}</strong>,<br>
         Ban Tổ Chức xác nhận đã nhận thanh toán cho đơn hàng <strong style="color:#4C042D;">{html_lib.escape(code)}</strong>.
-        Đến ngày <strong>16/01/2027</strong>, bạn chỉ cần xuất trình mã QR bên dưới tại quầy Booth để <strong>check-in tham dự Đêm nhạc và nhận trực tiếp bộ Merch</strong> (chương trình không nhận ship).
+        Đến ngày <strong>16/01/2027</strong>, bạn chỉ cần xuất trình mã QR bên dưới tại quầy Booth để <strong>check-in tham dự Đêm nhạc và nhận trực tiếp bộ Merch</strong>.
       </p>
       <div style="margin:20px 0;padding:18px;background:#FFFFFF;border:2px solid #E19FC7;border-radius:12px;text-align:center;">
         <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#4C042D;color:#FAF6EE;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">
@@ -1145,7 +1145,7 @@ class MerchBackend:
             "pricingTier": row["pricing_tier"],
             "fulfillment": row["fulfillment"],
             "fulfillmentLabel": (
-                "Nhận tại Booth & Check-in Đêm nhạc 16/01/2027 (Không nhận ship)"
+                "Nhận trực tiếp tại Booth & Check-in Đêm nhạc 16/01/2027"
                 if row["fulfillment"] == "booth"
                 else "Đơn ship cũ (không áp dụng check-in booth)"
             ),

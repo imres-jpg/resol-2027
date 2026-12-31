@@ -2271,7 +2271,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           <span class="v41-num text-[11px] font-bold text-[#4C042D] uppercase tracking-wider">Từ 09/01/2027</span>
         </div>
         <h4 class="v41-serif text-xl font-bold mb-1.5 leading-snug">Mở bán Merch chính thức</h4>
-        <p>Tự động áp dụng giá gốc sau Pre-order. Nhận trực tiếp tại Booth &amp; dùng QR check-in Đêm nhạc 16/01 (không nhận ship). <a href="#merch-section" class="font-bold text-[#4C042D] underline underline-offset-4 hover:text-[#B46595]">Xem bộ Merch →</a></p>
+        <p>Tự động áp dụng giá gốc sau Pre-order. Nhận trực tiếp tại Booth &amp; dùng QR check-in Đêm nhạc 16/01. <a href="#merch-section" class="font-bold text-[#4C042D] underline underline-offset-4 hover:text-[#B46595]">Xem bộ Merch →</a></p>
       </div>
 
       <div class="tl-item" data-cat="dang-ky">
@@ -2806,7 +2806,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         <!-- Booth-only policy: No shipping, Merch purchase = Music Night QR ticket -->
         <input type="hidden" name="mc-fulfillment" value="booth">
         <div class="p-3.5 rounded-xl bg-[#340417]/8 border-[1.5px] border-[#4C042D] text-xs leading-snug space-y-1">
-          <p class="font-extrabold text-[#4C042D] uppercase tracking-wider text-[10.5px]">Hình thức nhận hàng · Không nhận ship</p>
+          <p class="font-extrabold text-[#4C042D] uppercase tracking-wider text-[10.5px]">Hình thức nhận hàng</p>
           <p class="font-bold text-[#130E12]">Chỉ nhận trực tiếp tại Booth &amp; Tham dự Đêm nhạc RESOL 2027 (16/01/2027)</p>
           <p class="text-[#130E12]/80">Mua Merch để nhận vé tham dự Đêm nhạc. Sau khi thanh toán và BTC xác nhận, <strong>mã QR Check-in Đêm nhạc &amp; Nhận Merch sẽ tự động gửi về Email</strong> bạn đăng ký. Đến ngày chỉ cần xuất trình QR cho BTC quét.</p>
         </div>
@@ -2839,7 +2839,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             <strong id="mor-code" class="merch-num text-[#E19FC7] font-extrabold">RSL27-M-000000</strong>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-[#E4DDCB]/80">Hình thức nhận:</span>
+            <span class="text-[#E4DDCB]/80 shrink-0">Hình thức nhận:</span>
             <strong id="mor-fulfill" class="text-[#FAF6EE] text-right">Booth 16/01</strong>
           </div>
           <div class="flex justify-between gap-2">
@@ -4458,16 +4458,16 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             if (fsWinBox) fsWinBox.innerHTML = '<span class="merch-num block">PRE-ORDER: 01/01 – 08/01</span><span class="merch-num block text-[#4C042D]">TỪ 09/01 VỀ GIÁ GỐC</span>';
           }
         } else {
-          if (label) label.textContent = "Giá chính thức · Mua Merch để nhận QR tham dự Đêm nhạc 16/01 (không nhận ship)";
+          if (label) label.textContent = "Giá chính thức · Mua Merch để nhận QR tham dự Đêm nhạc 16/01";
           if (digits) digits.classList.add("hidden");
           if (noticePill) noticePill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">shopping_bag</span><span>Đang mở bán chính thức</span>';
-          if (cartNote) cartNote.textContent = "Giá chính thức · Nhận tại Booth & Check-in Đêm nhạc 16/01 (không nhận ship)";
+          if (cartNote) cartNote.textContent = "Giá chính thức · Nhận tại Booth & Check-in Đêm nhạc 16/01";
           if (fsObj) {
             if (fsSave) fsSave.classList.add("hidden");
             if (fsRegWrap) fsRegWrap.classList.add("hidden");
             if (fsPrice) fsPrice.textContent = fmtVND(fsObj.regularPrice);
             if (fsReg) fsReg.classList.add("hidden");
-            if (fsWinBox) fsWinBox.innerHTML = '<span class="block text-[#4C042D]">GIÁ CHÍNH THỨC · ĐANG MỞ BÁN</span><span class="block text-[11px] font-semibold">Mua Merch nhận QR dự Đêm nhạc 16/01 (không nhận ship)</span>';
+            if (fsWinBox) fsWinBox.innerHTML = '<span class="block text-[#4C042D]">GIÁ CHÍNH THỨC · ĐANG MỞ BÁN</span><span class="block text-[11px] font-semibold">Mua Merch nhận QR dự Đêm nhạc 16/01</span>';
           }
         }
 
@@ -4489,7 +4489,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           if (bentoKicker) bentoKicker.textContent = isPre ? "Pre-order ưu đãi" : "Mở bán chính thức";
           if (bentoBig) bentoBig.textContent = isPre ? "-10%" : "04";
           if (bentoSub) bentoSub.textContent = isPre ? "Trong 08 ngày đầu" : "Món phiên bản giới hạn";
-          if (bentoNote) bentoNote.textContent = isPre ? "01/01 – 08/01/2027 · Từ 09/01 tự động về giá gốc." : "Mua Merch để nhận QR tham dự Đêm nhạc 16/01 (không nhận ship).";
+          if (bentoNote) bentoNote.textContent = isPre ? "01/01 – 08/01/2027 · Từ 09/01 tự động về giá gốc." : "Mua Merch để nhận QR tham dự Đêm nhạc 16/01.";
           if (bentoFsPrice) bentoFsPrice.textContent = fmtVND(isPre ? fsObj.preorderPrice : fsObj.regularPrice);
           if (bentoFsMeta) bentoFsMeta.textContent = isPre ? "Tiết kiệm 62.000đ so với mua lẻ" : "Trọn bộ giá chính thức";
         }
@@ -5103,7 +5103,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             </div>
             <div class="text-xs text-[#E4DDCB]/90 space-y-0.5">
               <p>Người đặt: <strong class="text-[#FAF6EE]">${escHtml(order.buyerName)}</strong> (${escHtml(order.buyerPhoneMasked || "")})</p>
-              <p>Hình thức: <strong class="text-[#FAF6EE]">${escHtml(order.fulfillmentLabel)}</strong></p>
+              <p>Hình thức: <strong class="text-[#FAF6EE]">${escHtml(order.fulfillment === "booth" ? "Nhận trực tiếp tại Booth & Check-in Đêm nhạc 16/01/2027" : (order.fulfillmentLabel || ""))}</strong></p>
             </div>
             <div class="p-3 rounded-lg bg-[#130E12]/55 border border-[#E4DDCB]/25">
               ${itemsHtml}
@@ -5221,7 +5221,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             `Trạng thái: CHỜ XÁC NHẬN THANH TOÁN`,
             `Họ tên: ${order.buyerName}`,
             `SĐT: ${phone} | Email: ${email}`,
-            `Nhận hàng: ${order.fulfillmentLabel}`,
+            `Nhận hàng: ${order.fulfillment === "booth" ? "Nhận trực tiếp tại Booth & Check-in Đêm nhạc 16/01/2027" : (order.fulfillmentLabel || "")}`,
             order.note ? `Ghi chú: ${order.note}` : null,
             `Sản phẩm:`,
             ...lines,
@@ -5230,7 +5230,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           ].filter(Boolean).join("\n");
 
           document.getElementById("mor-code").textContent = order.orderCode;
-          document.getElementById("mor-fulfill").textContent = "Booth & Đêm nhạc 16/01 (Không nhận ship)";
+          document.getElementById("mor-fulfill").textContent = "Booth & Đêm nhạc 16/01";
           document.getElementById("mor-payment").innerHTML = window.ResolPayment.render(order);
           document.getElementById("mor-total").textContent = fmtVND(order.grandTotal);
           document.getElementById("mor-copy-feedback").classList.add("hidden");
