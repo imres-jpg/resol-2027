@@ -39,7 +39,7 @@ assert.match(ResolPayment.render(sample), /<svg .*VietQR/);
 for(const file of ["index.html","btc-checkin.html","thiep.html"]) {
   for(const m of read(file).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const src = m[1].match(/src="([^"]+)"/)?.[1];
-    if(src && !src.includes("://")) read(src);
+    if(src && !src.includes("://")) read(src.split("?")[0]);
     if (m[2].trim() && !m[1].includes("application/ld+json")) new vm.Script(m[2],{filename:file});
   }
 }
@@ -49,6 +49,12 @@ function config(hostname,url) {
   vm.runInNewContext(read("config.js").replace(/appsScriptUrl: "[^"]*"/,'appsScriptUrl: "' + url + '"'),{window,location});
   return window.RESOL_MERCH_CONFIG;
 }
+const location = {hostname:"resol.io.vn",protocol:"https:",origin:"https://resol.io.vn"};
+const production = {location};
+vm.runInNewContext(read("config.js"),{window:production,location});
+assert.equal(production.RESOL_MERCH_CONFIG.mode,"apps_script");
+assert(production.RESOL_MERCH_CONFIG.ready);
+assert(!read("index.html").includes('const APPS_SCRIPT_URL = "' + production.RESOL_MERCH_CONFIG.appsScriptUrl + '"'));
 assert(config("localhost","").ready);
 assert(!config("resol.io.vn","").ready);
 assert(config("resol.io.vn","https://script.google.com/macros/s/EXAMPLE/exec").ready);

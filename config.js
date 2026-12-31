@@ -11,7 +11,7 @@ window.RESOL_MERCH_CONFIG = Object.freeze({
   localApiBase: (window.location.protocol === "http:" || window.location.protocol === "https:")
     ? window.location.origin + "/api"
     : "http://127.0.0.1:8787/api",
-  appsScriptUrl: "", // Điền URL Web App Apps Script (.../exec) khi deploy thật
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwBiyE0RH-M1SsAsmv7RMI9-s-dfalsrzgO0VH0UCbFuIxpjAmciPiMPgX9L7ouxasecw/exec",
   get ready() { return this.mode === "local" || /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(this.appsScriptUrl); },
   eventName: "RESOL 2027 · Đêm Trao Giải 16/01/2027",
   boothLocation: "Quầy Merch BTC · Đêm Trao Giải RESOL 2027 (16/01/2027)",

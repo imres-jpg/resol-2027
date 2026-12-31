@@ -149,12 +149,12 @@
         <span class="badge b-admin" style="margin-bottom:10px;">Khu vực nội bộ BTC</span>
         <h1 class="serif" style="font-size:34px;margin:0 0 6px;">Đăng nhập Check-in</h1>
         <p style="font-size:13px;color:rgba(228,221,203,0.8);margin:0 0 18px;line-height:1.5;">
-          Phiên làm việc được xác thực phía máy chủ (PBKDF2 / HMAC). Tài khoản <strong style="color:#fff;">admin</strong> xác nhận thanh toán &amp; check-in; tài khoản <strong style="color:#fff;">checkin_staff</strong> chỉ quét QR và giao hàng tại booth.
+          Phiên làm việc được xác thực phía máy chủ. Tài khoản <strong style="color:#fff;">admin</strong> xác nhận thanh toán &amp; check-in; tài khoản <strong style="color:#fff;">checkin_staff</strong> chỉ quét QR và giao hàng tại booth.
         </p>
         <form id="btc-login-form" style="display:flex;flex-direction:column;gap:12px;">
           <div>
             <label for="login-user" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Tài khoản BTC</label>
-            <input type="text" id="login-user" required autocomplete="username" placeholder="btc_admin hoặc booth_01">
+            <input type="text" id="login-user" required autocomplete="username" placeholder="Tên tài khoản do BTC cấp">
           </div>
           <div>
             <label for="login-pin" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Mã PIN / Mật khẩu BTC</label>
@@ -297,7 +297,7 @@
     </div>
   </div>
 
-  <script src="config.js"></script>
+  <script src="config.js?v=merch-2027-01"></script>
   <script src="assets/js/jsQR.js"></script>
   <script src="assets/js/qrcode-min.js"></script>
   <script>
