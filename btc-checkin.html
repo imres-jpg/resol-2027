@@ -149,26 +149,50 @@
         <span class="badge b-admin" style="margin-bottom:10px;">Khu vực nội bộ BTC</span>
         <h1 class="serif" style="font-size:34px;margin:0 0 6px;">Đăng nhập Check-in</h1>
         <p style="font-size:13px;color:rgba(228,221,203,0.8);margin:0 0 18px;line-height:1.5;">
-          Phiên làm việc được xác thực phía máy chủ. Tài khoản <strong style="color:#fff;">admin</strong> xác nhận thanh toán &amp; check-in; tài khoản <strong style="color:#fff;">checkin_staff</strong> chỉ quét QR và giao hàng tại booth.
+          Quản trị viên xác nhận thanh toán và quản lý tài khoản. Nhân viên quầy kiểm tra vé và giao hàng.
         </p>
         <form id="btc-login-form" style="display:flex;flex-direction:column;gap:12px;">
           <div>
             <label for="login-user" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Tài khoản BTC</label>
-            <input type="text" id="login-user" required autocomplete="username" placeholder="Tên tài khoản do BTC cấp">
+            <input type="text" id="login-user" required autocomplete="username" placeholder="Tên đăng nhập">
           </div>
           <div>
             <label for="login-pin" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Mã PIN / Mật khẩu BTC</label>
-            <input type="password" id="login-pin" required autocomplete="current-password" placeholder="Nhập mã PIN được cấp">
+            <input type="password" id="login-pin" required autocomplete="current-password" placeholder="Nhập mật khẩu">
           </div>
           <p id="login-error" class="hidden" style="margin:0;padding:10px 12px;border-radius:8px;background:rgba(244,63,94,0.2);border:1px solid var(--err);color:#FECDD3;font-size:12.5px;font-weight:600;"></p>
           <button type="submit" id="btn-login" class="btn btn-primary" style="width:100%;">Đăng nhập hệ thống BTC</button>
         </form>
+        <div id="login-signup">
+      <details id="signup-box" class="card hidden" style="margin:14px 0">
+        <summary style="cursor:pointer;font-weight:750;color:var(--paper)">Tạo tài khoản BTC</summary>
+        <p id="signup-tip" style="font-size:13px;line-height:1.55">Tự đặt tên và mật khẩu. Chủ bảng sẽ đối chiếu mã và cấp quyền trong trang tính “Tài khoản BTC”.</p>
+        <form id="signup-form" style="display:grid;gap:12px;margin-top:14px">
+          <label>Tên đăng nhập
+            <input id="signup-user" type="text" autocapitalize="none" autocomplete="off" required maxlength="32" placeholder="Ví dụ: minh.nguyen">
+          </label>
+          <small>4–32 ký tự, bắt đầu bằng chữ cái. Dùng chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.</small>
+          <label>Mật khẩu
+            <input id="signup-pass" type="password" autocomplete="new-password" minlength="12" maxlength="128" required placeholder="Ít nhất 12 ký tự">
+          </label>
+          <label>Nhập lại mật khẩu
+            <input id="signup-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          </label>
+          <label id="signup-role-box" class="hidden">Quyền truy cập
+            <select id="signup-role"><option value="checkin_staff">Nhân viên quầy</option><option value="admin">Quản trị</option></select>
+          </label>
+          <button id="signup-submit" class="btn btn-primary" type="submit">Gửi yêu cầu tạo tài khoản</button>
+        </form>
+        <p id="signup-status" aria-live="polite" style="line-height:1.55;overflow-wrap:anywhere"></p>
+      </details>
+        </div>
         <p id="api-mode-note" style="margin:14px 0 0;font-size:11.5px;color:rgba(228,221,203,0.65);line-height:1.45;"></p>
       </div>
     </section>
 
     <!-- DASHBOARD VIEW -->
     <section id="app-view" class="hidden">
+      <div id="admin-signup"></div>
       <!-- KPI Strip -->
       <div class="kpi-grid">
         <div class="kpi"><div class="kpi-label">Tổng đơn</div><div id="kpi-total" class="kpi-val mono">0</div></div>
@@ -358,6 +382,58 @@
         return { ok: resp.ok && Boolean(data && data.ok), status: resp.status, data };
       }
 
+      const signup = document.getElementById("signup-box");
+      const signupForm = document.getElementById("signup-form");
+      const signupStatus = document.getElementById("signup-status");
+      const signupBtn = document.getElementById("signup-submit");
+      let canManageUsers = false;
+      function arrangeSignup(user) {
+        canManageUsers = user?.role === "admin";
+        signup.classList.toggle("hidden", cfg.mode !== "apps_script" || Boolean(user && !canManageUsers));
+        document.getElementById(canManageUsers ? "admin-signup" : "login-signup").append(signup);
+        signup.open = false;
+        signupForm.reset();
+        signupStatus.textContent = "";
+        document.getElementById("signup-role-box").classList.toggle("hidden", !canManageUsers);
+        signupBtn.textContent = canManageUsers ? "Tạo tài khoản" : "Gửi yêu cầu tạo tài khoản";
+        document.getElementById("signup-tip").textContent = canManageUsers ?
+          "Tài khoản được kích hoạt ngay. Chỉ cấp quyền quản trị cho người phụ trách thanh toán." :
+          "Tự đặt tên và mật khẩu. Chủ bảng đối chiếu mã và cấp quyền trong trang tính “Tài khoản BTC”.";
+      }
+      arrangeSignup(null);
+
+      async function accountKey(name, password) {
+        const encoder = new TextEncoder();
+        const source = await crypto.subtle.importKey("raw",encoder.encode(password),"PBKDF2",false,["deriveBits"]);
+        const bits = await crypto.subtle.deriveBits({name:"PBKDF2",salt:encoder.encode("RESOL-2027:btc:v1:"+name.toLowerCase()),hash:"SHA-256",iterations:600000},source,256);
+        return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,"0")).join("");
+      }
+      signupForm.addEventListener("submit",async e=>{
+        e.preventDefault();
+        const username = document.getElementById("signup-user").value.trim().toLowerCase();
+        const password = document.getElementById("signup-pass").value;
+        if (!/^[a-z][a-z0-9_.-]{3,31}$/.test(username)) {
+          signupStatus.textContent = "Tên đăng nhập không đúng định dạng."; return;
+        }
+        if (password.trim().length < 12 || password !== document.getElementById("signup-confirm").value) {
+          signupStatus.textContent = "Mật khẩu cần ít nhất 12 ký tự và hai lần nhập phải giống nhau."; return;
+        }
+        const direct = canManageUsers;
+        signupBtn.disabled = true;
+        signupStatus.textContent = "Đang xử lý…";
+        try {
+          const key = await accountKey(username,password);
+          const role = document.getElementById("signup-role").value;
+          const res = await apiCall(direct ? "btc_add_user" : "btc_register","POST","",{username,key,role});
+          if (!res.ok) { signupStatus.textContent = res.data.message || "Chưa tạo được tài khoản."; return; }
+          signupForm.reset();
+          signupStatus.textContent = direct ? "Đã tạo "+username+" · "+res.data.role :
+            "Mã đối chiếu "+res.data.id+" của "+username+". Hãy đối chiếu mã này với chủ bảng. Đăng nhập sau khi được duyệt.";
+          if (!direct) document.getElementById("login-user").value = username;
+        } catch { signupStatus.textContent = "Chưa nhận được xác nhận. Hãy kiểm tra kết nối và thử đăng nhập."; }
+        finally { signupBtn.disabled = false; }
+      });
+
       function saveSession(s) {
         session = s;
         if (s) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
@@ -367,6 +443,7 @@
       function logout(msg) {
         stopCamera();
         saveSession(null);
+        arrangeSignup(null);
         loginView.classList.remove("hidden");
         appView.classList.add("hidden");
         userPill.classList.add("hidden");
@@ -389,6 +466,7 @@
       async function enterApp() {
         const res = await apiCall("btc_me", "GET", "/btc/me");
         if (!res.ok) return logout();
+        arrangeSignup(res.data.user);
         loginView.classList.add("hidden");
         appView.classList.remove("hidden");
         userPill.classList.remove("hidden");
@@ -407,7 +485,9 @@
         const username = document.getElementById("login-user").value.trim();
         const pin = document.getElementById("login-pin").value;
         try {
-          const res = await apiCall("btc_login", "POST", "/btc/login", { username, pin });
+          const credentials = cfg.mode === "apps_script" && !["btc_admin","btc_booth"].includes(username.toLowerCase())
+            ? { username, key: await accountKey(username,pin) } : { username, pin };
+          const res = await apiCall("btc_login", "POST", "/btc/login", credentials);
           if (!res.ok) {
             err.textContent = (res.data && res.data.message) || "Đăng nhập thất bại.";
             err.classList.remove("hidden");
@@ -417,7 +497,7 @@
           document.getElementById("login-pin").value = "";
           await enterApp();
         } catch {
-          err.textContent = "Không kết nối được máy chủ BTC. Hãy kiểm tra `python server/server.py` đã chạy chưa.";
+          err.textContent = "Chưa đăng nhập được. Vui lòng kiểm tra kết nối rồi thử lại.";
           err.classList.remove("hidden");
         }
       });

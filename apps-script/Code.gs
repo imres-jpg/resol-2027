@@ -49,6 +49,109 @@ const LOGS_HEADERS = [
 ];
 
 /** Chạy hàm này 1 lần trong Apps Script Editor để khởi tạo 2 tab trống (0 đơn) và kiểm tra Script Properties. */
+// Run once in the standalone editor. Only the source tabs are used by the order API.
+function setupVietnameseSheets() {
+  const ss = getMerchSpreadsheet_();
+  const orders = ensureSheetWithHeaders_(ss,"Orders",ORDERS_HEADERS);
+  const logs = ensureSheetWithHeaders_(ss,"Audit_Logs",LOGS_HEADERS);
+  const props = PropertiesService.getScriptProperties();
+  const sheetFor = (name,index,key) => {
+    let sheet = ss.getSheetByName(name);
+    if (!sheet) {
+      if (props.getProperty(key)) throw Error("Kiểm tra lại tên trang "+name);
+      sheet = ss.insertSheet(name,index);
+      props.setProperty(key,String(sheet.getSheetId()));
+    }
+    if (props.getProperty(key) !== String(sheet.getSheetId())) throw Error("Trùng tên trang "+name);
+    return sheet;
+  };
+  const view = sheetFor("Đơn hàng",0,"VIEW_ORDERS_ID");
+  const journal = sheetFor("Nhật ký",1,"VIEW_LOGS_ID");
+  const roster = sheetFor(ROSTER,2,"VIEW_BTC_ID");
+  const protect = sh => {
+    const guard = sh.getProtections(SpreadsheetApp.ProtectionType.SHEET)[0] || sh.protect();
+    guard.setDescription("RESOL · Chỉ chủ sở hữu chỉnh sửa");
+    guard.setWarningOnly(false);
+    const editors = guard.getEditors();
+    if (editors.length) guard.removeEditors(editors);
+    if (guard.canDomainEdit()) guard.setDomainEdit(false);
+  };
+  protect(roster);
+  const header = (sh,title,subtitle,labels,widths,rows) => {
+    if (sh.getMaxRows() < rows) sh.insertRowsAfter(sh.getMaxRows(),rows-sh.getMaxRows());
+    sh.setHiddenGridlines(true);
+    sh.setFrozenRows(4);
+    sh.setTabColor("#711f45");
+    widths.forEach((w,i)=>sh.setColumnWidth(i+1,w));
+    const block = sh.getRange(1,1,rows,widths.length);
+    block.setFontFamily("Arial").setVerticalAlignment("middle").setFontSize(11).setFontColor("#33182a");
+    sh.setRowHeights(1,rows,36);
+    sh.setRowHeight(1,46);
+    sh.getRange(1,1,1,widths.length).setBackground("#420923");
+    sh.getRange(2,1,1,widths.length).setBackground("#f9e7ed");
+    sh.getRange(3,1,1,widths.length).setBackground("#fff6ed");
+    sh.getRange(1,1,1,4).merge().setValue("  RESOL   /   "+title).setFontSize(16).setFontWeight("bold").setFontColor("#fff4de");
+    sh.getRange(2,1,1,Math.min(widths.length,5)).merge().setValue("  "+subtitle).setFontSize(10).setWrap(true);
+    sh.getRange(4,1,1,widths.length).setValues([labels]).setBackground("#782849").setFontColor("#ffffff").setFontWeight("bold").setWrap(true);
+    sh.getRange(5,1,rows-4,widths.length).setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
+    sh.getRange(5,1,rows-4,1).setFontWeight("bold").setFontColor("#702044");
+    sh.setConditionalFormatRules([SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied("=ISEVEN(ROW())").setBackground("#faf3f6").setRanges([sh.getRange(5,1,rows-4,widths.length)]).build()]);
+  };
+  const tint = (sh,col,values) => {
+    const range=sh.getRange(col+"5:"+col);
+    const rules=Object.keys(values).map(label=>SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(label)
+      .setBackground(values[label][0]).setFontColor(values[label][1]).setBold(true).setRanges([range]).build());
+    sh.setConditionalFormatRules(rules.concat(sh.getConditionalFormatRules()));
+  };
+  const green=["#d6f4e6","#0d593d"], amber=["#fff0cc","#784300"],red=["#ffe1e1","#902230"];
+  header(roster,"TÀI KHOẢN BTC","Đối chiếu tên và mã với người yêu cầu, rồi chọn quyền ở cột C. Không nhập mật khẩu vào bảng.",
+    ["Tên đăng nhập","Mã đối chiếu","Quyền truy cập","Thời gian tạo","Người tạo"],[165,190,184,170,165],504);
+  roster.getRange("A3:E3").merge().setValue("  Quản trị: duyệt tiền và tạo tài khoản   •   Nhân viên quầy: kiểm vé và giao hàng   •   Khóa: ngừng truy cập").setFontSize(10).setWrap(true);
+  roster.getRange("C5:C504").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(["Chờ duyệt","Quản trị","Nhân viên quầy","Khóa"],true).setAllowInvalid(false).build());
+  roster.getRange("A5:B504").setNumberFormat("@");
+  tint(roster,"C",{"Chờ duyệt":amber,"Quản trị":green,"Nhân viên quầy":["#e4edff","#203d74"],"Khóa":red});
+  props.setProperty("MERCH_ROSTER_ID",String(roster.getSheetId()));
+  const orderRows=Math.max(2005,orders.getMaxRows()+4);
+  const logRows=Math.max(4005,logs.getMaxRows()+4);
+  header(view,"ĐƠN HÀNG MERCH","Đối soát theo mã đơn và nội dung chuyển khoản. Xác nhận tiền và giao hàng trên trang BTC.",
+    ["Mã đơn","Người mua","Điện thoại","Số tiền","Thanh toán","Nhận hàng","Vé qua email","Nội dung chuyển khoản","Sản phẩm • Cỡ • SL","Email","Đặt lúc","Thu tiền lúc","Người thu","Giao lúc","Người giao","Ghi chú"],
+    [163,200,135,132,147,137,129,188,385,255,176,176,146,176,150,270],orderRows);
+  header(journal,"NHẬT KÝ XỬ LÝ","Lịch sử cập nhật tự động theo giờ Việt Nam. Đối chiếu bằng mã đơn ở cột B.",
+    ["Thời gian","Mã đơn","Thao tác","Kết quả","Người thực hiện","Vai trò"],[175,162,215,195,177,160],logRows);
+  journal.getRange("A3:D3").merge().setValue("  Tìm nhanh mã đơn bằng Ctrl + F hoặc ⌘ + F.").setFontSize(10);
+  const set = (sh,formulas) => sh.getRange(5,1,1,formulas.length).setFormulas([formulas.map(x=>"=ARRAYFORMULA("+x+")")]);
+  const date = ref => 'IF('+ref+'="";"";MID('+ref+';9;2)&"/"&MID('+ref+';6;2)&"/"&LEFT('+ref+';4)&"  "&MID('+ref+';12;5))';
+  const translate=(ref,dict)=>Object.keys(dict).reverse().reduce((expr,k)=>'IF('+ref+'="'+k+'";"'+dict[k]+'";'+expr+')',ref);
+  const o = 'Orders!', a='Audit_Logs!';
+  const items = 'REGEXREPLACE(REGEXREPLACE(Orders!K2:K;"[^{}]*\\{[^{}]*?""name"":""([^""]+)"",""size"":""([^""]+)"",""qty"":([0-9]+)[^{}]*\\}";"$1 · $2 × $3"&CHAR(10));"\\]$";"")';
+  set(view,[o+"A2:A",o+"E2:E",o+"F2:F",o+"P2:P",'IF(Orders!R2:R="CANCELLED";"Đã hủy";'+translate(o+"S2:S",{PENDING_PAYMENT:"Chờ thanh toán",PAID:"Đã thu"})+')',
+    'IF(Orders!R2:R="CANCELLED";"Đã hủy";'+translate(o+"X2:X",{CHECKED_IN:"Đã giao",NOT_CHECKED_IN:"Chưa giao"})+')',
+    translate(o+"AC2:AC",{NOT_SENT:"Chưa gửi",SENT:"Đã gửi",FAILED:"Lỗi gửi",DISABLED:"Tắt gửi"}),o+"Q2:Q",items,o+"G2:G",date(o+"B2:B"),date(o+"T2:T"),o+"U2:U",date(o+"Y2:Y"),o+"Z2:Z",o+"J2:J"]);
+  view.getRange("I5:I").setWrap(true);
+  view.getRange("D5:D").setNumberFormat('#,##0" ₫"');
+  view.getRange("A3:D3").setFormulas([['="  Tổng đơn  ·  "&COUNTA(Orders!A2:A)','="  Chờ thu  ·  "&COUNTIF(E5:E;"Chờ thanh toán")','="  Đã giao  ·  "&COUNTIF(F5:F;"Đã giao")','=SUMIF(E5:E;"Đã thu";D5:D)']]).setFontWeight("bold").setFontSize(10);
+  view.getRange("D3").setNumberFormat('#,##0" ₫"').setNote("Doanh thu đã xác nhận, không gồm đơn hủy");
+  view.getRange("E3:F3").merge().setValue("  ← Doanh thu đã thu");
+  tint(view,"E",{"Đã thu":green,"Đã hủy":red,"Chờ thanh toán":amber});
+  tint(view,"F",{"Đã giao":green,"Chưa giao":amber});
+  tint(view,"G",{"Đã gửi":green,"Lỗi gửi":red});
+  set(journal,[date(a+"A2:A"),a+"C2:C",translate(a+"B2:B",{ORDER_CREATED:"Đặt hàng",PAYMENT_CONFIRMED:"Xác nhận thu tiền",QR_EMAIL_SENT:"Gửi vé",QR_EMAIL_RESENT:"Gửi lại vé",QR_EMAIL_FAILED:"Lỗi gửi vé",ORDER_CANCELLED:"Hủy đơn",CHECKIN_VERIFY:"Kiểm tra vé",CHECKIN_BLOCKED:"Chặn giao hàng",CHECKIN_CONFIRMED:"Vào cửa và nhận hàng"}),
+    translate(a+"F2:F",{OK:"Thành công",ELIGIBLE:"Đủ điều kiện",FAILED:"Thất bại",SENT:"Đã gửi",CHECKED_IN:"Đã giao",ALREADY_CHECKED_IN:"Đã giao trước đó",INVALID_CODE:"Sai mã",INVALID_QR:"QR không hợp lệ",UNPAID_ORDER:"Chưa thanh toán",ORDER_NOT_FOUND:"Không tìm thấy đơn",TAMPERED_QR:"Sai mã vé",ORDER_CANCELLED:"Đơn đã hủy"}),translate(a+"D2:D",{customer:"Khách hàng"}),translate(a+"E2:E",{admin:"Quản trị",checkin_staff:"Nhân viên quầy",customer:"Khách hàng"})]);
+  tint(journal,"D",{"Thành công":green,"Đã giao":green,"Đã gửi":green,"Thất bại":red,"Đã giao trước đó":red});
+  SpreadsheetApp.flush();
+  for(const sh of [view,journal]){
+    const cells=sh.getRange(3,1,3,sh.getLastColumn()).getDisplayValues().flat();
+    if(cells.some(v=>/^#(REF!|VALUE!|ERROR!|NAME\?|N\/A|NUM!)/.test(v))) throw Error("Kiểm tra công thức "+sh.getName());
+    protect(sh);
+  }
+  ss.setActiveSheet(view);
+  orders.hideSheet();
+  logs.hideSheet();
+  const empty=ss.getSheetByName("Trang tính1");
+  if(empty && !empty.getLastRow()) empty.hideSheet();
+  Logger.log("Đã kiểm tra giao diện. Đơn: "+(orders.getLastRow()-1)+", nhật ký: "+(logs.getLastRow()-1));
+}
+
 function initResolMerchSpreadsheet() {
   const ss = getMerchSpreadsheet_();
   ensureSheetWithHeaders_(ss, "Orders", ORDERS_HEADERS);
@@ -138,6 +241,7 @@ function doPost(e) {
 
     if (action === "create_order") return jsonResponse_(handleCreateOrder_(body));
     if (action === "lookup_order") return jsonResponse_(handleLookupBuyer_(body));
+    if (action === "btc_register") return jsonResponse_(registerBtc_(body, null));
     if (action === "btc_login") return jsonResponse_(handleBtcLogin_(body));
 
     // Các action dưới đây yêu cầu token BTC hợp lệ
@@ -146,6 +250,7 @@ function doPost(e) {
       return jsonResponse_({ ok: false, code: "UNAUTHORIZED", message: "Phiên đăng nhập BTC hết hạn hoặc không hợp lệ." });
     }
 
+    if (action === "btc_add_user") return jsonResponse_(registerBtc_(body, actor));
     if (action === "btc_me") return jsonResponse_({ ok: true, user: actor, stats: getDashboardStats_() });
     if (action === "btc_orders") return jsonResponse_({ ok: true, stats: getDashboardStats_(), orders: listOrdersBtc_(body.status || "all", body.q || "") });
     if (action === "btc_logs") return jsonResponse_({ ok: true, logs: listAuditLogs_(Number(body.limit || 80)) });
@@ -532,14 +637,68 @@ function signPickupQr_(orderCode, nonce) {
   return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, "").slice(0, 24);
 }
 
+// Only the protected roster can activate self-service requests. No passwords in Sheets.
+const ROSTER = "Tài khoản BTC";
+const ACCOUNT_PREFIX = "MERCH_USER:";
+function newAccountHash_(username, key) {
+  const sig = Utilities.computeHmacSha256Signature("account-v1|" + username + "|" + key, requireProperty_("SESSION_SECRET"), Utilities.Charset.UTF_8);
+  return Utilities.base64EncodeWebSafe(sig);
+}
+function findAccount_(username) {
+  const legacy = getBtcUsers_().find(u => u.username === username);
+  if (legacy) return legacy;
+  if (!/^[a-z][a-z0-9_.-]{3,31}$/.test(username)) return null;
+  const p = PropertiesService.getScriptProperties();
+  const data = p.getProperty(ACCOUNT_PREFIX + username);
+  if (!data) return null;
+  const rec = JSON.parse(data);
+  const sheet = getMerchSpreadsheet_().getSheetByName(ROSTER);
+  if (!sheet || String(sheet.getSheetId()) !== p.getProperty("MERCH_ROSTER_ID") || sheet.getLastRow() < 5) return null;
+  const rows = sheet.getRange(5,1,sheet.getLastRow()-4,3).getValues();
+  const matches = rows.filter(row => row[0] === username && row[1] === rec.id);
+  if (matches.length !== 1) return null;
+  const label = matches[0][2];
+  rec.role = label === "Quản trị" ? "admin" : label === "Nhân viên quầy" ? "checkin_staff" : "";
+  return rec;
+}
+function registerBtc_(body, actor) {
+  const name = String(body.username || "").trim().toLowerCase();
+  const key = String(body.key || "");
+  const fail = message => ({ok:false,message:message});
+  if (!/^[a-z][a-z0-9_.-]{3,31}$/.test(name) || !/^[a-f0-9]{64}$/.test(key)) return fail("Kiểm tra lại tên đăng nhập và mật khẩu.");
+  if (actor && actor.role !== "admin") return {ok:false,code:"FORBIDDEN",message:"Chỉ quản trị viên được phép tạo tài khoản trực tiếp."};
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const sheet = getMerchSpreadsheet_().getSheetByName(ROSTER);
+    if (!sheet || props.getProperty("MERCH_ROSTER_ID") !== String(sheet.getSheetId())) return fail("Chưa mở tạo tài khoản. Hãy liên hệ chủ bảng.");
+    if (props.getProperty(ACCOUNT_PREFIX + name) || getBtcUsers_().some(u => u.username === name)) return fail("Tên đã được sử dụng. Hãy đăng nhập hoặc chọn tên khác.");
+    const next = sheet.getLastRow() + 1;
+    if (next > 504) return fail("Đã đạt giới hạn tài khoản. Hãy liên hệ chủ bảng.");
+    if (!actor) {
+      const recent = next > 5 ? sheet.getRange(5,3,next-5,1).getValues().filter(row=>row[0]==="Chờ duyệt").length : 0;
+      if (recent >= 30) return fail("Đang có nhiều yêu cầu chờ duyệt. Hãy liên hệ quản trị viên.");
+    }
+    const id = "BTC-" + Utilities.getUuid().replace(/-/g,"").slice(0,12).toUpperCase();
+    const role = !actor ? "Chờ duyệt" : body.role === "admin" ? "Quản trị" : "Nhân viên quầy";
+    const record = {username:name,id:id,hash:newAccountHash_(name,key)};
+    sheet.getRange(next,1,1,5).setValues([[name,id,role,nowIso_().slice(0,16).replace("T"," "), actor ? actor.username : "Tự đăng ký"]]);
+    SpreadsheetApp.flush();
+    props.setProperty(ACCOUNT_PREFIX + name, JSON.stringify(record));
+    return {ok:true,username:name,id:id,role:role};
+  } finally { lock.releaseLock(); }
+}
+
 function handleBtcLogin_(body) {
-  const username = String(body.username || "").trim();
+  const username = String(body.username || "").trim().toLowerCase();
   const pin = String(body.pin || "");
-  const users = getBtcUsers_();
-  const rec = users.filter(function (u) { return u.username === username; })[0];
-  if (!rec || !constTimeEqual_(sha256Hex_(rec.salt + ":" + pin), rec.pinHash)) {
-    return { ok: false, code: "INVALID_CREDENTIALS", message: "Sai tài khoản hoặc mã PIN BTC." };
-  }
+  const rec = findAccount_(username);
+  const valid = rec && (rec.hash
+    ? /^[0-9a-f]{64}$/.test(body.key || "") && constTimeEqual_(newAccountHash_(username,body.key),rec.hash)
+    : constTimeEqual_(sha256Hex_(rec.salt + ":" + pin), rec.pinHash));
+  if (!valid) return { ok:false, code:"INVALID_CREDENTIALS", message:"Sai tài khoản hoặc mật khẩu BTC." };
+  if (!rec.role) return {ok:false,code:"INACTIVE",message:"Tài khoản chưa được cấp quyền hoặc đã khóa. Mã đối chiếu " + rec.id + "."};
   const exp = Math.floor(Date.now() / 1000) + RESOL_SESSION_TTL_SEC;
   const payloadStr = JSON.stringify({ u: rec.username, r: rec.role, exp: exp });
   const b64 = Utilities.base64EncodeWebSafe(Utilities.newBlob(payloadStr).getBytes()).replace(/=+$/, "");
@@ -557,8 +716,8 @@ function verifyBtcSession_(token) {
   try {
     const payload = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[1])).getDataAsString());
     if (Number(payload.exp || 0) < Math.floor(Date.now() / 1000)) return null;
-    const rec = getBtcUsers_().filter(function (u) { return u.username === payload.u; })[0];
-    return rec ? { username: rec.username, role: rec.role } : null;
+    const rec = findAccount_(payload.u);
+    return rec && rec.role && rec.role === payload.r ? { username: rec.username, role: rec.role } : null;
   } catch (e) {
     return null;
   }

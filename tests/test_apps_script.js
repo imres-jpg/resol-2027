@@ -23,7 +23,7 @@ const ss = {
   }
 };
 const api = {
-  PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k], setProperties:obj=>Object.assign(props,obj)})},
+  PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k], setProperty:(k,v)=>{props[k]=v;}, setProperties:obj=>Object.assign(props,obj)})},
   SpreadsheetApp:{getActiveSpreadsheet:()=>ss, openById:()=>ss, flush(){}, getUi:()=>({alert:s=>{loginInfo=s;}})},
   MailApp:{sendEmail:msg=>mail.push(msg)},
   LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
@@ -62,6 +62,40 @@ assert.equal(logs.length,1);
 assert(!logs[0].includes("btc_admin") && !logs[0].includes("btc_booth"));
 assert.equal(props.BTC_USERS_JSON,accounts);
 assert.equal(sheets.Orders.rows.length,1);
+// Registration is never a grant. Approval is read from the protected owner roster.
+const roster=ss.insertSheet("Tài khoản BTC");
+roster.getSheetId=()=>88;
+roster.rows.push([],[],[],["Tên","Mã","Quyền","Ngày","Người tạo"]);
+props.MERCH_ROSTER_ID="88";
+const user={username:"test.btc",key:crypto.randomBytes(32).toString("hex"),role:"admin"};
+assert(!post("btc_add_user",user).ok);
+assert.equal(post("btc_add_user",user,staff).code,"FORBIDDEN");
+assert(!post("btc_register",{...user, username:"=1+2"}).ok);
+assert(!post("btc_register",{...user,key:"1234"}).ok);
+const pendingAccount=post("btc_register",user);
+assert(pendingAccount.ok);
+assert.equal(roster.rows[4][2],"Chờ duyệt");
+assert(!JSON.stringify(roster.rows).includes(user.key));
+assert(!JSON.stringify(props).includes(user.key));
+assert(!post("btc_register",user).ok);
+assert.equal(post("btc_login",user).code,"INACTIVE");
+roster.rows[4][2]="Quản trị";
+assert(!post("btc_login",{...user,key:"0".repeat(64)}).ok);
+const active=post("btc_login",user);
+assert.equal(active.role,"admin");
+assert(post("btc_me",{},active.token).ok);
+const newStaff={...user, username:"nv_quay",role:"checkin_staff"};
+assert(post("btc_add_user",newStaff,active.token).ok);
+assert.equal(post("btc_login",newStaff).role,"checkin_staff");
+roster.rows[4][2]="Nhân viên quầy";
+assert(!post("btc_me",{},active.token).ok);
+const limited=post("btc_login",user);
+assert.equal(limited.role,"checkin_staff");
+roster.rows[4][2]="Khóa";
+assert(!post("btc_me",{},limited.token).ok);
+assert(!post("btc_login",user).ok);
+assert(post("btc_me",{},admin).ok);
+console.log("OK: account requests, role checks, approval, lock and session revocation");
 const buyer={name:"Test",phone:"0900000000",email:"test@example.invalid",fulfillment:"booth",items:[{id:"RS-02",qty:1}],note:"=1+2"};
 assert.equal(post("create_order",{...buyer,fulfillment:"ship"}).code,"SHIPPING_NOT_SUPPORTED");
 const created=post("create_order",buyer);

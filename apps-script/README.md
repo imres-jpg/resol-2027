@@ -11,4 +11,13 @@ Giữ nguyên dự án đăng ký ban nhạc trong RESOL2027_AppsScript_Final.js
 
 Với dự án Apps Script độc lập, đặt SPREADSHEET_ID và BTC_USERS_JSON đã băm trong Script Properties trước khi chạy setupResolMerch. Chỉ lưu bản ghi gồm username, role, salt và pinHash theo định dạng createHashedBtcUserRecord. Không đưa thông tin đăng nhập vào nhật ký hoặc mã triển khai.
 
+## Tài khoản và bảng điều hành tiếng Việt
+
+Sau khi chạy setupResolMerch, chủ bảng chạy setupVietnameseSheets trong trình biên tập của cùng dự án. Cập nhật phiên bản Web App hiện có để giữ URL /exec. Chức năng này dành cho trang BTC kết nối Apps Script qua HTTPS.
+
+- Người mới chọn **Tạo tài khoản BTC** trên trang đăng nhập. Chỉ chủ bảng được duyệt trong **Tài khoản BTC**. So khớp cả tên và mã BTC-… với người yêu cầu qua kênh đã biết, rồi đặt cột C thành **Quản trị** hoặc **Nhân viên quầy**. Không duyệt chỉ dựa vào tên và không nhập mật khẩu vào bảng.
+- Quản trị viên đã đăng nhập có thể tạo tài khoản dùng ngay. Chọn **Khóa** ở cột C để thu hồi quyền. Trạng thái và mã được kiểm tra lại mỗi yêu cầu. Hai tài khoản ban đầu do Script Properties quản lý vẫn hoạt động.
+- Không chia sẻ bảng đơn cho nhân viên chỉ cần quét vé. Hai tab **Đơn hàng** và **Nhật ký** hiển thị tự động từ Orders và Audit_Logs đang ẩn. Giữ nguyên tên và tiêu đề các tab nguồn, không sửa công thức hoặc sắp xếp riêng từng cột. Duyệt tiền và giao hàng từ web BTC.
+- Mỗi lần triển khai sau phải giữ nguyên các thuộc tính dự án, gồm khóa phiên, mã trang tính và bản ghi xác thực. Không đưa giá trị các thuộc tính này lên GitHub.
+
 VietQR dùng thông tin người nhận đã chốt trong mã nguồn. Khi thay tài khoản phải đồng bộ cả backend và assets/js/merch-payment.js. Nếu thông tin không khớp, trang khách sẽ ẩn mã thanh toán.
