@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESOL 2027 · BTC Check-in Merch &amp; Quản Lý Đơn</title>
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #130E12;
+      --surface: #250816;
+      --surface-2: #340417;
+      --plum: #4C042D;
+      --paper: #E4DDCB;
+      --paper-soft: #FAF6EE;
+      --rose: #E19FC7;
+      --ink: #130E12;
+      --border: rgba(228, 221, 203, 0.22);
+      --border-strong: rgba(225, 159, 199, 0.48);
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --err: #FB7185;
+      --info: #A78BFA;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--paper-soft); font-family: "Be Vietnam Pro", system-ui, sans-serif; min-height: 100dvh; }
+    body {
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(180, 101, 149, 0.16), transparent 42%),
+        radial-gradient(circle at 90% 100%, rgba(76, 4, 45, 0.35), transparent 48%);
+    }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .card { background: linear-gradient(180deg, rgba(52, 4, 23, 0.92), rgba(26, 8, 18, 0.96)); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); }
+    .hidden { display: none !important; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 9px 16px; border-radius: 10px; border: 1.5px solid transparent;
+      font: 700 13px/1.2 "Be Vietnam Pro", sans-serif; cursor: pointer; transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--paper); color: var(--ink); border-color: rgba(228,221,203,0.7); }
+    .btn-primary:hover:not(:disabled) { background: var(--paper-soft); }
+    .btn-success { background: #10B981; color: #052E16; border-color: #6EE7B7; }
+    .btn-success:hover:not(:disabled) { background: #34D399; }
+    .btn-ghost { background: rgba(76, 4, 45, 0.55); color: var(--paper-soft); border-color: var(--border-strong); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(76, 4, 45, 0.9); }
+    .btn-danger { background: rgba(159, 18, 57, 0.85); color: #FFE4E6; border-color: rgba(251, 113, 133, 0.6); }
+    .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    input[type="text"], input[type="password"], input[type="search"], select {
+      width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px;
+      background: #140810; color: var(--paper-soft); border: 1.5px solid var(--border);
+      font: 500 14px/1.3 "Be Vietnam Pro", sans-serif; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--rose); box-shadow: 0 0 0 2px rgba(225, 159, 199, 0.25); }
+
+    header.topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(19, 14, 18, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border); }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .b-admin { background: rgba(225, 159, 199, 0.2); border: 1px solid var(--rose); color: var(--rose); }
+    .b-staff { background: rgba(167, 139, 250, 0.2); border: 1px solid var(--info); color: #DDD6FE; }
+    .b-ok { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--ok); color: #A7F3D0; }
+    .b-warn { background: rgba(245, 158, 11, 0.22); border: 1px solid var(--warn); color: #FDE68A; }
+    .b-err { background: rgba(244, 63, 94, 0.22); border: 1px solid var(--err); color: #FECDD3; }
+    .b-info { background: rgba(139, 92, 246, 0.22); border: 1px solid var(--info); color: #DDD6FE; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { background: rgba(37, 8, 22, 0.9); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi-label { font-size: 11px; font-weight: 700; color: rgba(228, 221, 203, 0.72); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--paper-soft); margin-top: 4px; }
+    .kpi-val.accent { color: var(--rose); }
+    .kpi-val.ok { color: var(--ok); }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { background: rgba(37, 8, 22, 0.85); color: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font: 700 13px/1 "Be Vietnam Pro", sans-serif; cursor: pointer; }
+    .tab-btn.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+    .scan-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; align-items: start; }
+    @media (max-width: 860px) { .scan-grid { grid-template-columns: 1fr; } }
+
+    .video-box {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; background: #0B0508;
+      border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .video-box video { width: 100%; height: 100%; object-fit: cover; }
+    .scan-frame {
+      position: absolute; width: 58%; aspect-ratio: 1; border: 2.5px solid var(--rose);
+      border-radius: 14px; box-shadow: 0 0 0 9999px rgba(19, 14, 18, 0.48); pointer-events: none;
+    }
+
+    .status-banner { padding: 14px 16px; border-radius: 12px; border: 2px solid; margin-bottom: 14px; }
+    .st-eligible { background: rgba(6, 78, 59, 0.55); border-color: var(--ok); color: #ECFDF5; }
+    .st-already { background: rgba(120, 53, 15, 0.65); border-color: var(--warn); color: #FEF3C7; }
+    .st-error { background: rgba(136, 19, 55, 0.65); border-color: var(--err); color: #FFE4E6; }
+    .st-ship { background: rgba(76, 29, 149, 0.55); border-color: var(--info); color: #EDE9FE; }
+
+    .pack-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border-radius: 10px; background: rgba(19, 14, 18, 0.72); border: 1px solid var(--border);
+    }
+    .size-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 13px; }
+    .qty-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 8px; background: var(--plum); border: 1px solid var(--rose); color: #FFF; font-weight: 800; font-size: 15px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid rgba(228, 221, 203, 0.14); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rose); }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/brand/resol-logo-square.webp" alt="RESOL 2027">
+        <div>
+          <div class="serif" style="font-size:21px;font-weight:700;line-height:1.1;">RESOL 2027 <span style="color:var(--rose);font-style:italic;">BTC Check-in</span></div>
+          <div style="font-size:11px;color:rgba(228,221,203,0.72);">Quét QR Check-in Đêm nhạc &amp; Giao Merch · 16/01/2027 (Không nhận ship)</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="index.html#merch-section" class="btn btn-ghost btn-sm" style="text-decoration:none;">← Trang đặt Merch</a>
+        <div id="user-pill" class="hidden" style="display:flex;align-items:center;gap:8px;">
+          <span id="user-name-label" class="mono" style="font-size:12px;font-weight:700;"></span>
+          <span id="user-role-badge" class="badge b-staff">STAFF</span>
+          <button type="button" id="btn-logout" class="btn btn-ghost btn-sm">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN VIEW -->
+    <section id="login-view" style="max-width:440px;margin:48px auto;">
+      <div class="card">
+        <span class="badge b-admin" style="margin-bottom:10px;">Khu vực nội bộ BTC</span>
+        <h1 class="serif" style="font-size:34px;margin:0 0 6px;">Đăng nhập Check-in</h1>
+        <p style="font-size:13px;color:rgba(228,221,203,0.8);margin:0 0 18px;line-height:1.5;">
+          Phiên làm việc được xác thực phía máy chủ (PBKDF2 / HMAC). Tài khoản <strong style="color:#fff;">admin</strong> xác nhận thanh toán &amp; check-in; tài khoản <strong style="color:#fff;">checkin_staff</strong> chỉ quét QR và giao hàng tại booth.
+        </p>
+        <form id="btc-login-form" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="login-user" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Tài khoản BTC</label>
+            <input type="text" id="login-user" required autocomplete="username" placeholder="btc_admin hoặc booth_01">
+          </div>
+          <div>
+            <label for="login-pin" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Mã PIN / Mật khẩu BTC</label>
+            <input type="password" id="login-pin" required autocomplete="current-password" placeholder="Nhập mã PIN được cấp">
+          </div>
+          <p id="login-error" class="hidden" style="margin:0;padding:10px 12px;border-radius:8px;background:rgba(244,63,94,0.2);border:1px solid var(--err);color:#FECDD3;font-size:12.5px;font-weight:600;"></p>
+          <button type="submit" id="btn-login" class="btn btn-primary" style="width:100%;">Đăng nhập hệ thống BTC</button>
+        </form>
+        <p id="api-mode-note" style="margin:14px 0 0;font-size:11.5px;color:rgba(228,221,203,0.65);line-height:1.45;"></p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="app-view" class="hidden">
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Tổng đơn</div><div id="kpi-total" class="kpi-val mono">0</div></div>
+        <div class="kpi"><div class="kpi-label">Chờ thanh toán</div><div id="kpi-pending" class="kpi-val mono" style="color:var(--warn);">0</div></div>
+        <div class="kpi"><div class="kpi-label">Booth chờ nhận</div><div id="kpi-ready" class="kpi-val accent mono">0</div></div>
+        <div class="kpi"><div class="kpi-label">Đã giao tại Booth</div><div id="kpi-checked" class="kpi-val ok mono">0</div></div>
+        <div class="kpi"><div class="kpi-label">Doanh thu đã thu</div><div id="kpi-rev" class="kpi-val mono" style="font-size:20px;">0đ</div></div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="scan">1. Quét QR Check-in &amp; Giao Merch</button>
+        <button type="button" class="tab-btn" data-tab="orders">2. Danh sách đơn, Thanh toán &amp; Mail QR</button>
+        <button type="button" class="tab-btn" data-tab="logs">3. Nhật ký xử lý (Audit Log)</button>
+        <button type="button" id="btn-refresh-all" class="btn btn-ghost btn-sm" style="margin-left:auto;">↻ Làm mới số liệu</button>
+      </div>
+
+      <!-- TAB 1: QR SCANNER & HANDOVER -->
+      <div id="panel-scan" class="scan-grid">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+            <h2 class="serif" style="margin:0;font-size:26px;">Quét QR Đêm Nhạc &amp; Merch</h2>
+            <span id="cam-status-pill" class="badge b-info">Camera đang tắt</span>
+          </div>
+          <div class="video-box">
+            <video id="qr-video" playsinline muted class="hidden"></video>
+            <div id="scan-overlay" class="scan-frame hidden"></div>
+            <div id="cam-placeholder" style="text-align:center;padding:20px;color:rgba(228,221,203,0.75);font-size:13px;">
+              Bấm <strong>Bật camera quét QR</strong> trên điện thoại hoặc máy tính,<br>hoặc nhập mã đơn dự phòng ở khung bên dưới.
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" id="btn-start-cam" class="btn btn-primary" style="flex:1;">Bật camera quét QR</button>
+            <button type="button" id="btn-stop-cam" class="btn btn-ghost hidden">Tắt camera</button>
+          </div>
+          <p id="cam-note" style="font-size:11.5px;color:rgba(228,221,203,0.7);margin:10px 0 0;line-height:1.45;"></p>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;">
+
+          <form id="manual-verify-form" style="display:flex;flex-direction:column;gap:10px;">
+            <label for="manual-input" style="font-size:12px;font-weight:700;color:var(--rose);text-transform:uppercase;letter-spacing:0.05em;">Nhập mã đơn dự phòng hoặc dán chuỗi QR</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="manual-input" placeholder="RSL27-M-XXXXXX hoặc RSLQ1...." class="mono">
+              <button type="submit" id="btn-manual-verify" class="btn btn-primary" style="white-space:nowrap;">Kiểm tra</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+            <h2 class="serif" style="margin:0;font-size:26px;">Kết quả đối chiếu đơn</h2>
+            <button type="button" id="btn-clear-scan" class="btn btn-ghost btn-sm hidden">Quét mã tiếp theo</button>
+          </div>
+          <div id="scan-empty" style="padding:32px 16px;text-align:center;color:rgba(228,221,203,0.65);font-size:13.5px;border:1px dashed var(--border);border-radius:12px;">
+            Chưa có mã QR nào được quét. Hệ thống sẽ tự phân biệt rõ đơn hợp lệ, đơn đã giao trùng, đơn chưa thanh toán, đơn ship toàn quốc và mã QR thanh toán VietQR quét nhầm.
+          </div>
+          <div id="scan-result" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ORDERS & MANUAL PAYMENT CONFIRMATION -->
+      <div id="panel-orders" class="card hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:260px;">
+            <select id="orders-filter" style="max-width:240px;">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pending">Chờ xác nhận thanh toán</option>
+              <option value="booth_ready">Đã TT · Chờ check-in 16/01</option>
+              <option value="checked_in">Đã check-in &amp; giao Merch</option>
+              <option value="cancelled">Đơn đã hủy</option>
+            </select>
+            <input type="search" id="orders-search" placeholder="Tìm mã đơn, họ tên, SĐT, email..." style="max-width:320px;">
+            <button type="button" id="btn-search-orders" class="btn btn-ghost btn-sm">Lọc</button>
+          </div>
+          <button type="button" id="btn-export-csv" class="btn btn-ghost btn-sm">Xuất CSV đối soát</button>
+        </div>
+        <div id="orders-empty" class="hidden" style="padding:36px 16px;text-align:center;color:rgba(228,221,203,0.72);font-size:13.5px;border:1px dashed var(--border);border-radius:12px;">
+          Hệ thống đang ở trạng thái <strong>0 đơn hàng</strong>. Đơn sẽ tự xuất hiện khi khách đặt mới trên trang Merch.
+        </div>
+        <div id="orders-table-wrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn &amp; Thời gian</th>
+                <th>Khách hàng</th>
+                <th>Món · Size · SL</th>
+                <th>Tổng &amp; Trạng thái</th>
+                <th>Thao tác BTC</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: AUDIT LOGS -->
+      <div id="panel-logs" class="card hidden">
+        <h2 class="serif" style="margin:0 0 12px;font-size:24px;">Nhật ký xử lý máy chủ (Audit Log)</h2>
+        <div id="logs-empty" class="hidden" style="padding:28px;text-align:center;color:rgba(228,221,203,0.7);font-size:13px;">Chưa có sự kiện nào được ghi nhận.</div>
+        <div id="logs-table-wrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Sự kiện</th>
+                <th>Mã đơn</th>
+                <th>Người xử lý</th>
+                <th>Kết quả</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Authenticated Email Preview Modal (uses iframe srcdoc, no token in query string) -->
+  <div id="email-preview-modal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(10,2,14,0.84);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div style="width:min(700px,100%);height:min(88dvh,780px);background:#1A0812;border:1.5px solid var(--border-strong);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.6);">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#340417;border-bottom:1px solid var(--border);">
+        <strong id="email-preview-title" style="font-size:14px;color:var(--paper-soft);">Xem trước Email QR</strong>
+        <button type="button" id="btn-close-email-preview" class="btn btn-ghost btn-sm">Đóng</button>
+      </div>
+      <iframe id="email-preview-frame" title="Xem trước Email QR" sandbox="" style="flex:1;width:100%;border:0;background:#130E12;"></iframe>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/jsQR.js"></script>
+  <script src="assets/js/qrcode-min.js"></script>
+  <script>
+    (function initBtcCheckinApp() {
+      const SESSION_KEY = "resol2027_btc_session_v1";
+      const cfg = window.RESOL_MERCH_CONFIG || { mode: "local", localApiBase: "http://127.0.0.1:8787/api", appsScriptUrl: "" };
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const fmtVND = (n) => new Intl.NumberFormat("vi-VN").format(Number(n || 0)) + "đ";
+
+      let session = null;
+      try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch { session = null; }
+      let lastVerifiedPayload = null;
+      let lastOrdersCache = [];
+      let mediaStream = null;
+      let scanTimer = null;
+      let scanPaused = false;
+
+      const loginView = document.getElementById("login-view");
+      const appView = document.getElementById("app-view");
+      const userPill = document.getElementById("user-pill");
+      const apiNote = document.getElementById("api-mode-note");
+      if (apiNote) {
+        apiNote.textContent = cfg.mode === "apps_script" && cfg.appsScriptUrl
+          ? "Chế độ API: Google Apps Script Web App."
+          : "Chế độ API cục bộ: " + cfg.localApiBase + " (chạy `python server/server.py` trong thư mục 44-checkin/).";
+      }
+
+      if (!cfg.ready) {
+        document.getElementById("btc-login-form").hidden = true;
+        document.getElementById("btc-login-form").style.display = "none";
+        apiNote.textContent = "Trang BTC đang chờ kết nối hệ thống đơn hàng. Chưa thể đăng nhập hoặc quét vé.";
+        return;
+      }
+
+      async function apiCall(action, method, path, bodyObj) {
+        const headers = {};
+        if (session && session.token) headers["Authorization"] = "Bearer " + session.token;
+        if (cfg.mode === "apps_script" && cfg.appsScriptUrl) {
+          const resp = await fetch(cfg.appsScriptUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(Object.assign({ action, authToken: session ? session.token : "" }, bodyObj || {}))
+          });
+          const data = await resp.json();
+          return { ok: Boolean(data && data.ok), status: resp.status, data };
+        }
+        const url = cfg.localApiBase.replace(/\/$/, "") + path;
+        const init = { method, headers };
+        if (method === "POST") {
+          headers["Content-Type"] = "application/json";
+          init.body = JSON.stringify(bodyObj || {});
+        }
+        const resp = await fetch(url, init);
+        const data = await resp.json().catch(() => ({ ok: false, message: "Phản hồi máy chủ không hợp lệ." }));
+        if (resp.status === 401 && action !== "btc_login") {
+          logout("Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.");
+        }
+        return { ok: resp.ok && Boolean(data && data.ok), status: resp.status, data };
+      }
+
+      function saveSession(s) {
+        session = s;
+        if (s) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+        else sessionStorage.removeItem(SESSION_KEY);
+      }
+
+      function logout(msg) {
+        stopCamera();
+        saveSession(null);
+        loginView.classList.remove("hidden");
+        appView.classList.add("hidden");
+        userPill.classList.add("hidden");
+        if (msg) {
+          const err = document.getElementById("login-error");
+          err.textContent = msg;
+          err.classList.remove("hidden");
+        }
+      }
+
+      function renderStats(stats) {
+        if (!stats) return;
+        document.getElementById("kpi-total").textContent = String(stats.total_orders ?? 0);
+        document.getElementById("kpi-pending").textContent = String(stats.pending_payment ?? 0);
+        document.getElementById("kpi-ready").textContent = String(stats.booth_ready ?? 0);
+        document.getElementById("kpi-checked").textContent = String(stats.booth_checked_in ?? 0);
+        document.getElementById("kpi-rev").textContent = fmtVND(stats.paid_revenue ?? 0);
+      }
+
+      async function enterApp() {
+        const res = await apiCall("btc_me", "GET", "/btc/me");
+        if (!res.ok) return logout();
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        userPill.classList.remove("hidden");
+        document.getElementById("user-name-label").textContent = res.data.user.username;
+        const rb = document.getElementById("user-role-badge");
+        rb.textContent = res.data.user.role === "admin" ? "ADMIN BTC" : "STAFF BOOTH";
+        rb.className = "badge " + (res.data.user.role === "admin" ? "b-admin" : "b-staff");
+        renderStats(res.data.stats);
+        await loadOrders();
+      }
+
+      document.getElementById("btc-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("login-error");
+        err.classList.add("hidden");
+        const username = document.getElementById("login-user").value.trim();
+        const pin = document.getElementById("login-pin").value;
+        try {
+          const res = await apiCall("btc_login", "POST", "/btc/login", { username, pin });
+          if (!res.ok) {
+            err.textContent = (res.data && res.data.message) || "Đăng nhập thất bại.";
+            err.classList.remove("hidden");
+            return;
+          }
+          saveSession({ token: res.data.token, username: res.data.username, role: res.data.role });
+          document.getElementById("login-pin").value = "";
+          await enterApp();
+        } catch {
+          err.textContent = "Không kết nối được máy chủ BTC. Hãy kiểm tra `python server/server.py` đã chạy chưa.";
+          err.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", () => logout());
+      document.getElementById("btn-refresh-all").addEventListener("click", async () => {
+        await loadOrders();
+        if (!document.getElementById("panel-logs").classList.contains("hidden")) await loadLogs();
+      });
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.getElementById("panel-scan").classList.toggle("hidden", target !== "scan");
+          document.getElementById("panel-orders").classList.toggle("hidden", target !== "orders");
+          document.getElementById("panel-logs").classList.toggle("hidden", target !== "logs");
+          if (target !== "scan") stopCamera();
+          if (target === "orders") await loadOrders();
+          if (target === "logs") await loadLogs();
+        });
+      });
+
+      // ---- CAMERA QR SCANNER (native detector or local jsQR) ----
+      const videoEl = document.getElementById("qr-video");
+      const overlayEl = document.getElementById("scan-overlay");
+      const placeholderEl = document.getElementById("cam-placeholder");
+      const camPill = document.getElementById("cam-status-pill");
+      const camNote = document.getElementById("cam-note");
+      const btnStartCam = document.getElementById("btn-start-cam");
+      const btnStopCam = document.getElementById("btn-stop-cam");
+
+      let cameraGeneration = 0;
+      function stopCamera() {
+        cameraGeneration++;
+        btnStartCam.disabled = false;
+        if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        videoEl.srcObject = null;
+        videoEl.classList.add("hidden");
+        overlayEl.classList.add("hidden");
+        placeholderEl.classList.remove("hidden");
+        btnStartCam.classList.remove("hidden");
+        btnStopCam.classList.add("hidden");
+        camPill.textContent = "Camera đang tắt";
+        camPill.className = "badge b-info";
+      }
+
+      async function startCamera() {
+        camNote.textContent = "";
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          camNote.textContent = "Trình duyệt hoặc môi trường hiện tại không hỗ trợ truy cập camera (cần HTTPS hoặc localhost). Hãy dùng khung nhập mã dự phòng bên dưới.";
+          return;
+        }
+        let detector = null;
+        if (window.BarcodeDetector) {
+          try { detector = new window.BarcodeDetector({ formats: ["qr_code"] }); } catch {}
+        }
+        if (!detector && !window.jsQR) {
+          camNote.textContent = "Không tải được bộ đọc QR. Hãy nhập mã đơn bên dưới.";
+          return;
+        }
+        const run = ++cameraGeneration;
+        btnStartCam.disabled = true;
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+          if (run !== cameraGeneration) { stream.getTracks().forEach(t => t.stop()); return; }
+          mediaStream = stream;
+          videoEl.srcObject = mediaStream;
+          await videoEl.play();
+          if (run !== cameraGeneration) return;
+          videoEl.classList.remove("hidden");
+          overlayEl.classList.remove("hidden");
+          placeholderEl.classList.add("hidden");
+          btnStartCam.classList.add("hidden");
+          btnStopCam.classList.remove("hidden");
+          camPill.textContent = "Đang quét QR...";
+          camPill.className = "badge b-ok";
+          scanPaused = false;
+
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d", {willReadFrequently:true});
+          let busy = false;
+          scanTimer = setInterval(async () => {
+            if (busy || scanPaused || videoEl.readyState < 2 || run !== cameraGeneration) return;
+            busy = true;
+            try {
+              let value;
+              if (detector) {
+                try { value = (await detector.detect(videoEl))[0]?.rawValue; }
+                catch { detector = null; }
+              }
+              if (!detector && run === cameraGeneration) {
+                const w = videoEl.videoWidth, h = videoEl.videoHeight;
+                if (!w || !h) return;
+                const scale = Math.min(1, 900 / Math.max(w,h));
+                canvas.width = Math.round(w * scale);
+                canvas.height = Math.round(h * scale);
+                ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+                const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                value = window.jsQR(frame.data, frame.width, frame.height, {inversionAttempts:"dontInvert"})?.data;
+              }
+              if (value && !scanPaused && run === cameraGeneration) {
+                scanPaused = true;
+                camPill.textContent = "Đã bắt được mã QR";
+                camPill.className = "badge b-warn";
+                await verifyScan({ qrPayload: value });
+              }
+            } catch {
+              if (run === cameraGeneration) {
+                stopCamera();
+                camNote.textContent = "Không đọc được QR. Hãy thử lại hoặc nhập mã đơn bên dưới.";
+              }
+            } finally { busy = false; }
+          }, 280);
+        } catch (err) {
+          if (run !== cameraGeneration) return;
+          stopCamera();
+          camNote.textContent = "Không mở được camera (chưa cấp quyền hoặc không có camera). Vẫn có thể nhập mã dự phòng bên dưới.";
+        }
+      }
+
+      btnStartCam.addEventListener("click", startCamera);
+      btnStopCam.addEventListener("click", stopCamera);
+      window.addEventListener("pagehide", stopCamera);
+
+      // ---- VERIFY & CONFIRM HANDOVER ----
+      function renderScanResult(data, requestPayload) {
+        const emptyEl = document.getElementById("scan-empty");
+        const box = document.getElementById("scan-result");
+        const clearBtn = document.getElementById("btn-clear-scan");
+        emptyEl.classList.add("hidden");
+        box.classList.remove("hidden");
+        clearBtn.classList.remove("hidden");
+
+        const st = data.status || "ERROR";
+        const order = data.order || null;
+        let bannerClass = "st-error";
+        let title = "KHÔNG HỢP LỆ";
+        if (st === "ELIGIBLE") { bannerClass = "st-eligible"; title = "✓ HỢP LỆ VÀO ĐÊM NHẠC & NHẬN MERCH"; }
+        else if (st === "CHECKED_IN") { bannerClass = "st-eligible"; title = "✓ ĐÃ CHECK-IN ĐÊM NHẠC & GIAO MERCH THÀNH CÔNG"; }
+        else if (st === "ALREADY_CHECKED_IN") { bannerClass = "st-already"; title = "⚠ CẢNH BÁO: ĐƠN ĐÃ ĐƯỢC GIAO TRƯỚC ĐÓ"; }
+        else if (st === "SHIPPING_ORDER") { bannerClass = "st-ship"; title = "⛔ ĐƠN GIAO TOÀN QUỐC (SHIP) · KHÔNG GIAO TẠI BOOTH"; }
+        else if (st === "UNPAID_ORDER") { bannerClass = "st-error"; title = "⛔ ĐƠN CHƯA XÁC NHẬN THANH TOÁN"; }
+        else if (st === "PAYMENT_QR_MISTAKEN") { bannerClass = "st-error"; title = "⛔ QUÉT NHẦM MÃ QR THANH TOÁN (VIETQR)"; }
+        else if (st === "TAMPERED_QR") { bannerClass = "st-error"; title = "⛔ CHỮ KÝ QR KHÔNG HỢP LỆ / GIẢ MẠO"; }
+        else if (st === "ORDER_CANCELLED") { bannerClass = "st-error"; title = "⛔ ĐƠN HÀNG ĐÃ BỊ HỦY"; }
+
+        let orderHtml = "";
+        if (order) {
+          const itemsHtml = (order.items || []).map((it) => `
+            <div class="pack-item">
+              <div>
+                <div style="font-weight:800;font-size:15px;color:#fff;">${esc(it.name)}</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;">
+                  <span class="mono" style="font-size:12px;color:var(--rose);font-weight:700;">${esc(it.code)}</span>
+                  <span class="size-pill">SIZE: ${esc(it.size)}</span>
+                </div>
+              </div>
+              <span class="qty-pill mono">× ${it.qty}</span>
+            </div>
+          `).join("");
+
+          const handoverMeta = order.checkinStatus === "CHECKED_IN"
+            ? `<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.16);border:1px solid var(--ok);font-size:12.5px;">
+                <strong>Đã giao lúc:</strong> <span class="mono">${esc(order.checkedInAt || "")}</span> · <strong>Người xử lý:</strong> <span class="mono">${esc(order.checkedInBy || "")}</span>${order.checkinNote ? " · Ghi chú: " + esc(order.checkinNote) : ""}
+              </div>`
+            : "";
+
+          const confirmControls = st === "ELIGIBLE"
+            ? `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;">
+                <input type="text" id="checkin-note-input" placeholder="Ghi chú check-in (không bắt buộc, vd: đã vào cổng & kiểm đủ món)">
+                <button type="button" id="btn-confirm-handover" class="btn btn-success" style="width:100%;min-height:48px;font-size:15px;">✓ XÁC NHẬN CHECK-IN ĐÊM NHẠC &amp; GIAO MERCH</button>
+              </div>`
+            : "";
+
+          orderHtml = `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <div>
+                <div style="font-size:11px;text-transform:uppercase;color:rgba(228,221,203,0.7);">Mã đơn hàng</div>
+                <div class="mono" style="font-size:20px;font-weight:800;color:var(--rose);">${esc(order.orderCode)}</div>
+              </div>
+              <div style="text-align:right;font-size:12.5px;">
+                <div><strong>${esc(order.buyerName)}</strong></div>
+                <div class="mono" style="color:var(--paper);">${esc(order.buyerPhone || "")}</div>
+                <div style="color:rgba(228,221,203,0.72);font-size:11.5px;">${esc(order.fulfillmentLabel)}</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--paper);">Danh sách món cần soạn &amp; giao (Tổng SL: ${order.totalQty} · ${fmtVND(order.grandTotal)})</div>
+              ${itemsHtml}
+            </div>
+            ${order.shippingAddress ? `<div style="margin-top:10px;font-size:12px;color:#DDD6FE;"><strong>Địa chỉ ship:</strong> ${esc(order.shippingAddress)}</div>` : ""}
+            ${order.note ? `<div style="margin-top:8px;font-size:12px;color:var(--paper);"><strong>Ghi chú khách:</strong> ${esc(order.note)}</div>` : ""}
+            ${handoverMeta}
+            ${confirmControls}
+          `;
+        }
+
+        box.innerHTML = `
+          <div class="status-banner ${bannerClass}">
+            <div style="font-weight:800;font-size:14px;margin-bottom:4px;">${title}</div>
+            <div style="font-size:13px;line-height:1.45;">${esc(data.message || "")}</div>
+          </div>
+          ${orderHtml}
+        `;
+
+        document.getElementById("btn-confirm-handover")?.addEventListener("click", async (ev) => {
+          const btn = ev.currentTarget;
+          btn.disabled = true;
+          btn.textContent = "Đang ghi nhận giao hàng (khóa chống trùng)...";
+          const note = (document.getElementById("checkin-note-input")?.value || "").trim();
+          const confirmRes = await apiCall("btc_checkin_confirm", "POST", "/btc/checkin/confirm", Object.assign({}, requestPayload, { note }));
+          renderScanResult(confirmRes.data, requestPayload);
+          await loadOrders();
+        });
+      }
+
+      async function verifyScan(payload) {
+        lastVerifiedPayload = payload;
+        const res = await apiCall("btc_checkin_verify", "POST", "/btc/checkin/verify", payload);
+        renderScanResult(res.data, payload);
+      }
+
+      document.getElementById("manual-verify-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const raw = document.getElementById("manual-input").value.trim();
+        if (!raw) return;
+        scanPaused = true;
+        const payload = (raw.startsWith("RSLQ1.") || raw.startsWith("000201"))
+          ? { qrPayload: raw }
+          : { orderCode: raw.toUpperCase() };
+        await verifyScan(payload);
+      });
+
+      document.getElementById("btn-clear-scan").addEventListener("click", () => {
+        document.getElementById("scan-empty").classList.remove("hidden");
+        document.getElementById("scan-result").classList.add("hidden");
+        document.getElementById("btn-clear-scan").classList.add("hidden");
+        document.getElementById("manual-input").value = "";
+        scanPaused = false;
+        if (mediaStream) {
+          camPill.textContent = "Đang quét QR...";
+          camPill.className = "badge b-ok";
+        }
+      });
+
+      // ---- ORDERS LIST & MANUAL PAYMENT CONFIRMATION ----
+      async function loadOrders() {
+        const sf = document.getElementById("orders-filter").value;
+        const q = document.getElementById("orders-search").value.trim();
+        const path = "/btc/orders?status=" + encodeURIComponent(sf) + "&q=" + encodeURIComponent(q);
+        const res = await apiCall("btc_orders", "GET", path, { status: sf, q });
+        if (!res.ok) return;
+        renderStats(res.data.stats);
+        const orders = res.data.orders || [];
+        lastOrdersCache = orders;
+        const emptyEl = document.getElementById("orders-empty");
+        const wrap = document.getElementById("orders-table-wrap");
+        const tbody = document.getElementById("orders-tbody");
+
+        if (!orders.length) {
+          emptyEl.classList.remove("hidden");
+          wrap.classList.add("hidden");
+          return;
+        }
+        emptyEl.classList.add("hidden");
+        wrap.classList.remove("hidden");
+        const isAdmin = session && session.role === "admin";
+
+        tbody.innerHTML = orders.map((o) => {
+          const itemsTxt = (o.items || []).map((it) => `<div><strong>${esc(it.code)}</strong> (${esc(it.size)}) × ${it.qty}</div>`).join("");
+          const stBadges = [];
+          if (o.orderStatus === "CANCELLED") stBadges.push('<span class="badge b-err">Đã hủy</span>');
+          else {
+            stBadges.push(o.paymentStatus === "PAID" ? '<span class="badge b-ok">Đã thu tiền</span>' : '<span class="badge b-warn">Chờ thanh toán</span>');
+            if (o.fulfillment === "booth") {
+              stBadges.push(o.checkinStatus === "CHECKED_IN" ? '<span class="badge b-ok">Đã check-in &amp; giao</span>' : '<span class="badge b-info">Chờ check-in 16/01</span>');
+            } else {
+              stBadges.push('<span class="badge b-warn">Đơn ship cũ</span>');
+            }
+            if (o.paymentStatus === "PAID") {
+              if (o.emailStatus === "SENT_OUTBOX") stBadges.push('<span class="badge b-ok">Đã gửi mail QR (outbox)</span>');
+              else if (o.emailStatus === "SENT_SMTP" || o.emailStatus === "SENT") stBadges.push('<span class="badge b-ok">Đã gửi mail QR</span>');
+              else if (o.emailStatus === "FAILED") stBadges.push('<span class="badge b-err">Lỗi gửi mail QR</span>');
+              else if (o.emailStatus === "READY_NOT_ENABLED") stBadges.push('<span class="badge b-warn">Chờ bật mail tự động</span>');
+            }
+          }
+          const actions = [];
+          if (isAdmin && o.orderStatus === "ACTIVE" && o.paymentStatus === "PENDING_PAYMENT") {
+            actions.push(`<button type="button" class="btn btn-success btn-sm" data-confirm-pay="${esc(o.orderCode)}">Xác nhận TT &amp; Gửi QR</button>`);
+          }
+          if (o.orderStatus === "ACTIVE" && o.fulfillment === "booth" && o.paymentStatus === "PAID" && o.checkinStatus === "NOT_CHECKED_IN") {
+            actions.push(`<button type="button" class="btn btn-primary btn-sm" data-open-scan="${esc(o.orderCode)}">Mở Check-in</button>`);
+          }
+          if (isAdmin && o.orderStatus === "ACTIVE" && o.paymentStatus === "PAID" && o.fulfillment === "booth") {
+            actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-resend-email="${esc(o.orderCode)}">Gửi lại mail QR</button>`);
+          }
+          if (o.emailPreviewAvailable) {
+            actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-preview-email="${esc(o.orderCode)}">Xem mail QR</button>`);
+          }
+          if (isAdmin && o.orderStatus === "ACTIVE" && o.checkinStatus !== "CHECKED_IN") {
+            actions.push(`<button type="button" class="btn btn-danger btn-sm" data-cancel-order="${esc(o.orderCode)}">Hủy</button>`);
+          }
+          return `
+            <tr>
+              <td>
+                <div class="mono" style="font-weight:800;color:var(--rose);">${esc(o.orderCode)}</div>
+                <div class="mono" style="font-size:11px;color:rgba(228,221,203,0.65);">${esc(o.createdAt)}</div>
+              </td>
+              <td>
+                <div><strong>${esc(o.buyerName)}</strong></div>
+                <div class="mono" style="font-size:12px;">${esc(o.buyerPhone)}</div>
+                <div style="font-size:11px;color:rgba(228,221,203,0.7);">${esc(o.buyerEmail)}</div>
+              </td>
+              <td style="font-size:12px;">${itemsTxt}</td>
+              <td>
+                <div class="mono" style="font-weight:800;margin-bottom:5px;">${fmtVND(o.grandTotal)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">${stBadges.join("")}</div>
+                ${o.checkedInAt ? `<div style="font-size:11px;color:var(--ok);margin-top:4px;">Giao: ${esc(o.checkedInAt)} (${esc(o.checkedInBy)})</div>` : ""}
+              </td>
+              <td><div style="display:flex;flex-direction:column;gap:6px;">${actions.join("") || '<span style="font-size:11.5px;color:rgba(228,221,203,0.5);">—</span>'}</div></td>
+            </tr>`;
+        }).join("");
+      }
+
+      document.getElementById("orders-tbody").addEventListener("click", async (e) => {
+        const payBtn = e.target.closest("[data-confirm-pay]");
+        const scanBtn = e.target.closest("[data-open-scan]");
+        const resendBtn = e.target.closest("[data-resend-email]");
+        const previewBtn = e.target.closest("[data-preview-email]");
+        const cancelBtn = e.target.closest("[data-cancel-order]");
+        if (payBtn) {
+          const code = payBtn.getAttribute("data-confirm-pay");
+          const ref = window.prompt("Xác nhận đã thu tiền & tự động gửi QR qua email cho đơn " + code + ".\nMã giao dịch ngân hàng (có thể để trống):", "") ?? null;
+          if (ref === null) return;
+          payBtn.disabled = true;
+          const res = await apiCall("btc_confirm_payment", "POST", "/btc/orders/" + encodeURIComponent(code) + "/confirm-payment", { orderCode: code, paymentRef: ref });
+          if (!res.ok) window.alert((res.data && res.data.message) || "Không thể xác nhận thanh toán.");
+          else if (res.data.emailStatus === "FAILED") window.alert("Đã xác nhận thanh toán nhưng gửi mail QR thất bại: " + (res.data.order?.emailError || ""));
+          await loadOrders();
+        } else if (resendBtn) {
+          const code = resendBtn.getAttribute("data-resend-email");
+          resendBtn.disabled = true;
+          const res = await apiCall("btc_resend_email", "POST", "/btc/orders/" + encodeURIComponent(code) + "/resend-email", { orderCode: code });
+          if (!res.ok) window.alert((res.data && res.data.message) || "Không thể gửi lại email QR.");
+          else window.alert("Trạng thái gửi lại mail QR cho đơn " + code + ": " + res.data.emailStatus);
+          await loadOrders();
+        } else if (previewBtn) {
+          const code = previewBtn.getAttribute("data-preview-email");
+          try {
+            const url = cfg.localApiBase.replace(/\/$/, "") + "/btc/orders/" + encodeURIComponent(code) + "/email-preview";
+            const resp = await fetch(url, { headers: session && session.token ? { "Authorization": "Bearer " + session.token } : {} });
+            if (!resp.ok) { window.alert("Không mở được bản xem trước email QR."); return; }
+            const htmlTxt = await resp.text();
+            const frame = document.getElementById("email-preview-frame");
+            const modal = document.getElementById("email-preview-modal");
+            const title = document.getElementById("email-preview-title");
+            if (title) title.textContent = "Xem trước Email QR · " + code;
+            if (frame) frame.srcdoc = htmlTxt;
+            if (modal) modal.classList.remove("hidden");
+          } catch {
+            window.alert("Lỗi kết nối khi tải bản xem trước email.");
+          }
+        } else if (scanBtn) {
+          const code = scanBtn.getAttribute("data-open-scan");
+          document.querySelector('.tab-btn[data-tab="scan"]').click();
+          document.getElementById("manual-input").value = code;
+          await verifyScan({ orderCode: code });
+        } else if (cancelBtn) {
+          const code = cancelBtn.getAttribute("data-cancel-order");
+          const reason = window.prompt("Lý do hủy đơn " + code + ":", "Khách yêu cầu hủy") ?? null;
+          if (reason === null) return;
+          const res = await apiCall("btc_cancel_order", "POST", "/btc/orders/" + encodeURIComponent(code) + "/cancel", { orderCode: code, reason });
+          if (!res.ok) window.alert((res.data && res.data.message) || "Không thể hủy đơn.");
+          await loadOrders();
+        }
+      });
+
+      document.getElementById("btn-close-email-preview")?.addEventListener("click", () => {
+        const modal = document.getElementById("email-preview-modal");
+        const frame = document.getElementById("email-preview-frame");
+        if (modal) modal.classList.add("hidden");
+        if (frame) frame.srcdoc = "";
+      });
+
+      document.getElementById("btn-search-orders").addEventListener("click", loadOrders);
+      document.getElementById("orders-filter").addEventListener("change", loadOrders);
+
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        if (!lastOrdersCache.length) return;
+        const hdr = ["orderCode", "createdAt", "buyerName", "buyerPhone", "buyerEmail", "fulfillment", "grandTotal", "paymentStatus", "checkinStatus", "checkedInAt", "checkedInBy", "items"];
+        const rows = [hdr.join(",")].concat(lastOrdersCache.map((o) => {
+          const itemsStr = (o.items || []).map((i) => `${i.code}(${i.size})x${i.qty}`).join("; ");
+          return [o.orderCode, o.createdAt, o.buyerName, o.buyerPhone, o.buyerEmail, o.fulfillment, o.grandTotal, o.paymentStatus, o.checkinStatus, o.checkedInAt || "", o.checkedInBy || "", itemsStr]
+            .map((v) => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",");
+        }));
+        const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "RESOL2027-Merch-Orders.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // ---- AUDIT LOGS ----
+      async function loadLogs() {
+        const res = await apiCall("btc_logs", "GET", "/btc/logs?limit=80", { limit: 80 });
+        if (!res.ok) return;
+        const logs = res.data.logs || [];
+        const emptyEl = document.getElementById("logs-empty");
+        const wrap = document.getElementById("logs-table-wrap");
+        const tbody = document.getElementById("logs-tbody");
+        if (!logs.length) {
+          emptyEl.classList.remove("hidden");
+          wrap.classList.add("hidden");
+          return;
+        }
+        emptyEl.classList.add("hidden");
+        wrap.classList.remove("hidden");
+        tbody.innerHTML = logs.map((l) => `
+          <tr>
+            <td class="mono" style="font-size:11.5px;">${esc(l.created_at || l.createdAt)}</td>
+            <td class="mono" style="font-weight:700;">${esc(l.event_type || l.eventType)}</td>
+            <td class="mono" style="color:var(--rose);">${esc(l.order_code || l.orderCode || "—")}</td>
+            <td class="mono">${esc(l.actor)} <span style="opacity:.65;">(${esc(l.role)})</span></td>
+            <td><span class="badge ${String(l.outcome).includes("BLOCK") || String(l.outcome).includes("UNPAID") ? "b-err" : "b-ok"}">${esc(l.outcome)}</span></td>
+          </tr>`).join("");
+      }
+
+      if (session && session.token) enterApp();
+    })();
+  </script>
+</body>
+</html>

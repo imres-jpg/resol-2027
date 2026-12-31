@@ -1,0 +1,2 @@
+# Thư mục lưu SQLite cục bộ (merch_orders.db) và khóa bí mật nội bộ (.local_secrets.json) khi chạy server/server.py.
+# Không commit các tệp *.db hoặc .local_secrets.json lên GitHub!

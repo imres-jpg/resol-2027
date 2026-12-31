@@ -166,86 +166,58 @@ body#top::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60
 }
 .card-pop-stage{perspective:1400px;}
 .card-pop-enter{animation:card-pop-in 420ms cubic-bezier(0.22,1.28,0.36,1) both;transform-style:preserve-3d;}
-/* Wax-Sealed RESOL Envelope & Pull-Out Greeting Letter (4-state zero-glitch transition) */
-@keyframes wax-seal-pulse{
-  0%,100%{box-shadow:0 12px 26px rgba(10,2,14,0.75),0 0 0 0 rgba(243,139,206,0.42),inset 0 2px 6px rgba(255,214,228,0.46),inset 0 -5px 10px rgba(42,3,16,0.68),inset 0 0 0 6px rgba(120,16,48,0.52);}
-  50%{box-shadow:0 14px 30px rgba(10,2,14,0.82),0 0 0 11px rgba(243,139,206,0),inset 0 2px 6px rgba(255,214,228,0.54),inset 0 -5px 10px rgba(42,3,16,0.68),inset 0 0 0 6px rgba(120,16,48,0.52);}
-}
-@keyframes envelope-enter{
-  0%{opacity:0;transform:translateY(22px) scale(0.92);}
-  100%{opacity:1;transform:translateY(0) scale(1);}
-}
-.resol-env-root{position:relative;width:100%;min-height:368px;display:grid;grid-template-areas:"stage";align-items:center;justify-items:center;}
-.resol-env-closed-stage{grid-area:stage;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:150px;padding-bottom:14px;opacity:1;visibility:visible;transform:translateY(0) scale(1);transition:opacity 360ms ease,transform 420ms cubic-bezier(0.22,1,0.36,1),visibility 0ms linear 0ms;}
-.resol-env-root[data-env-state="sealed"] .resol-env-closed-stage{animation:envelope-enter 360ms cubic-bezier(0.22,1.16,0.36,1) both;}
-.resol-env-body{position:relative;width:min(100%,440px);height:268px;border-radius:10px 10px 14px 14px;background:linear-gradient(160deg,#47195a 0%,#2b0f37 56%,#1c0824 100%);border:1px solid rgba(255,241,187,0.36);box-shadow:0 28px 60px rgba(7,2,11,0.86),0 10px 0 -4px #16051d,inset 0 0 0 1px rgba(255,241,187,0.08);overflow:visible;transition:transform 580ms cubic-bezier(0.22,1,0.36,1);}
-.resol-env-back{position:absolute;inset:0;border-radius:10px 10px 14px 14px;background:linear-gradient(180deg,#230b2d 0%,#331240 55%,#1f0927 100%);z-index:1;overflow:hidden;}
-.resol-env-back::after{content:"";position:absolute;inset:8px;border-radius:7px;border:1px dashed rgba(255,241,187,0.16);pointer-events:none;}
-.resol-env-paper-slip{position:absolute;left:24px;right:24px;top:30px;height:212px;z-index:2;border-radius:8px;background:linear-gradient(180deg,#fffdf5 0%,#fff2cb 100%);border:1px solid rgba(125,34,92,0.34);box-shadow:0 14px 32px rgba(10,2,14,0.48);padding:18px 20px;display:flex;flex-direction:column;gap:8px;color:#2b1031;text-align:left;overflow:hidden;opacity:1;transform:translateY(14px) scale(0.98);transition:transform 580ms cubic-bezier(0.22,1,0.36,1),box-shadow 420ms ease;pointer-events:none;will-change:transform;}
-.resol-env-paper-slip::before{content:"";position:absolute;inset:7px;border:1px solid rgba(125,34,92,0.2);border-radius:5px;pointer-events:none;}
-.resol-env-pocket{position:absolute;inset:0;z-index:4;border-radius:10px 10px 14px 14px;pointer-events:none;overflow:hidden;}
-.resol-env-pocket-folds{position:absolute;inset:0;background:linear-gradient(180deg,#3d164d 0%,#280c34 65%,#1c0724 100%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);}
-.resol-env-pocket-bottom{position:absolute;inset:0;background:linear-gradient(0deg,#4c1c5f 0%,#30103e 72%,rgba(48,16,62,0) 100%);clip-path:polygon(0 100%,50% 49%,100% 100%);opacity:0.96;}
-.resol-env-pocket svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.resol-env-flap{position:absolute;left:0;right:0;top:0;height:55%;z-index:5;transform-origin:top center;transform:perspective(1100px) rotateX(0deg);transition:transform 420ms cubic-bezier(0.32,0.72,0,1),z-index 0ms linear 210ms;pointer-events:none;will-change:transform;}
-.resol-env-flap-shape{position:absolute;inset:0;background:linear-gradient(180deg,#521e66 0%,#371346 58%,#270b32 100%);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 8px 12px rgba(8,1,12,0.6));}
-.resol-env-flap svg{position:absolute;inset:0;width:100%;height:100%;}
-.resol-wax-seal{position:absolute;top:54%;left:50%;z-index:6;width:96px;height:96px;transform:translate(-50%,-50%);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:47% 53% 48% 52% / 52% 47% 53% 48%;background:radial-gradient(circle at 32% 28%,#df4670 0%,#b11e48 38%,#7c1132 76%,#4d081d 100%);box-shadow:0 12px 26px rgba(10,2,14,0.75),inset 0 2px 6px rgba(255,214,228,0.46),inset 0 -5px 10px rgba(42,3,16,0.68),inset 0 0 0 6px rgba(120,16,48,0.52);transition:transform 260ms cubic-bezier(0.22,1,0.36,1),opacity 240ms ease,filter 220ms ease;animation:wax-seal-pulse 2s ease-in-out infinite;}
-.resol-wax-seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(255,241,187,0.4);box-shadow:inset 0 1px 4px rgba(32,2,12,0.55);pointer-events:none;}
-.resol-wax-seal::after{content:"";position:absolute;top:12px;left:18px;width:24px;height:12px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,232,240,0.45),transparent 72%);transform:rotate(-24deg);pointer-events:none;}
-.resol-wax-seal:hover{transform:translate(-50%,-50%) scale(1.06);filter:brightness(1.06);}
-.resol-wax-seal:focus-visible{outline:2px solid var(--p-paper)!important;outline-offset:4px!important;}
-.resol-wax-seal img{width:64px;height:64px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 1px 0 rgba(255,241,187,0.5)) drop-shadow(0 2px 5px rgba(26,2,10,0.85));pointer-events:none;}
-.resol-env-hint{margin-top:16px;font-size:12.5px;color:#ead9f2;letter-spacing:0.01em;text-align:center;transition:opacity 240ms ease;}
+/* RESOL correspondence — the pocket and sheet share a 1024 x 1536 print. */
+#jury-modal.hidden{display:none}
+#jury-modal.flex{display:flex}
+#jury-modal{position:fixed;inset:0;z-index:150;overflow:auto;overscroll-behavior:contain;padding:6px;box-sizing:border-box;color:#ffead0;font:14px/1.3 Arial,sans-serif}
+#jury-modal button{cursor:pointer;background:none;border:0;color:inherit;padding:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;letter-spacing:.02em;font:inherit}
+#jury-modal button:hover{color:white;text-shadow:0 0 12px #ffce80}
+#jury-modal button:focus-visible{outline:2px solid #ffdf94;outline-offset:1px}
+#jury-modal [hidden]{display:none!important}
+.j42-box{margin:auto;width:min(100%,590px,max(345px,calc((100dvh - 108px) / 1.5)));flex:none}
+.j42-tools{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:46px;font-size:13px}
+.j42-tools button{min-width:38px;touch-action:manipulation}.j42-tools button>*{pointer-events:none}
+.j42-tools svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.j42-tools small{font-size:11px;letter-spacing:.16em;color:#edcfaa}
+#jury-envelope-root{position:relative;container-type:inline-size;aspect-ratio:2/3;isolation:isolate;--art:url('assets/jury/letter.png');perspective:1000px}
+.j42-print,.j42-pocket,.j42-lid{position:absolute;inset:0;background:var(--art) center/100% 100% no-repeat}
+.j42-print{color:#46161a;text-align:center;font-family:'Times New Roman',serif;clip-path:url(#j42-sheet-edge)}
+.j42-pocket{clip-path:url(#j42-pocket-edge);pointer-events:none}
+.j42-lid{clip-path:polygon(2.4% 49.4%,97% 49.4%,50% 82%);transform-origin:50% 49.4%;background-position:38% 93%;background-size:180% 700%;background-color:#68000c;backface-visibility:hidden;pointer-events:none}
+.j42-stamp{position:absolute;inset:0;background:var(--art) center/100% 100%;clip-path:ellipse(10.3% 7% at 50% 78.4%);pointer-events:none}
+.j42-print,.j42-pocket,.j42-lid,.j42-stamp{transition:transform .7s cubic-bezier(.2,.8,.25,1),opacity .48s}
+#jury-envelope-root:is([data-env-state=sealed],[data-env-state=opening]) .j42-print{opacity:0;transform:translateY(29%) scale(.86)}
+#jury-envelope-root:not([data-env-state=sealed]) .j42-lid{transform:rotateX(165deg);transition-duration:.58s}
+#jury-envelope-root:not([data-env-state=sealed]) .j42-stamp{opacity:0;transform:translateY(-6%);transition-duration:.24s}
+#jury-envelope-root:is([data-env-state=sealed],[data-env-state=opening]) .j42-scene{transform:translateY(-21%)}
+.j42-scene{position:absolute;inset:0;transition:transform .72s cubic-bezier(.22,.85,.28,1);perspective:1200px}
+#jury-envelope-root[data-env-state=sealed] .j42-scene *{transition:none}
+#jury-envelope-root[data-env-state=sealed] .j42-scene{transition:none}
+#jury-modal #btn-break-seal{position:absolute;inset:49% 3% 5%;width:94%}
+#jury-envelope-root:not([data-env-state=sealed]) #btn-break-seal{display:none}
+.j42-heading{position:absolute;inset:5.7% 29% 78%;display:flex;justify-content:center}
+.j42-heading img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.j42-copy{position:absolute;inset:23% 16% 46% 15%;display:flex;align-items:center;border-block:1px solid #ac833e70;padding:1.7cqw 0;box-sizing:border-box}
+#jury-modal-message{width:100%;flex:none;font:400 max(13px,3.38cqw)/1.42 "RESOL Vietnamese",Arial,sans-serif;overflow-wrap:anywhere;text-align:left;color:#391818}
+#jury-modal-message p{margin:0;font:inherit;color:inherit}
+#jury-modal-message p+p{margin-top:1.2cqw}
+#jury-modal-message p:first-child::first-letter{color:#770e1c;font-weight:bold}
+.j42-sign{position:absolute;top:55.8%;left:21%;right:21%;color:#751320}
+#jury-modal-badge{font:normal 2.45cqw/1.3 Arial,sans-serif;letter-spacing:.2em}
+#jury-modal-name{font:italic 5.7cqw/1.3 'Times New Roman',serif;color:inherit;margin:.4cqw 0 0;letter-spacing:-.03em}
+.j42-brand{position:absolute;inset:auto 0 7.3%;color:#f9dbac;text-align:center;font:3.2cqw/1.2 Georgia,serif;letter-spacing:.22em;text-shadow:0 1px 3px #320000}
+.j42-turn{position:absolute;top:74%;left:7%;right:7%;display:flex;align-items:center;justify-content:space-between;font-size:max(12px,3.1cqw);color:#ffe7c0}
+#j42-page{position:absolute;top:-13cqw;left:40%;width:20%;text-align:center;color:#82551e;font:italic 3cqw Georgia,serif}
 
-/* Opening: seal pops, flap swings up 180deg and steps cleanly behind paper */
-.resol-env-root[data-env-state="opening"] .resol-wax-seal,
-.resol-env-root[data-env-state="pulling"] .resol-wax-seal,
-.resol-env-root[data-env-state="open"] .resol-wax-seal{animation:none;opacity:0;transform:translate(-50%,-72%) scale(1.22) rotate(-10deg);pointer-events:none;}
-.resol-env-root[data-env-state="opening"] .resol-env-flap,
-.resol-env-root[data-env-state="pulling"] .resol-env-flap,
-.resol-env-root[data-env-state="open"] .resol-env-flap{transform:perspective(1100px) rotateX(180deg);z-index:1;}
-.resol-env-root[data-env-state="opening"] .resol-env-hint,
-.resol-env-root[data-env-state="pulling"] .resol-env-hint,
-.resol-env-root[data-env-state="open"] .resol-env-hint{opacity:0;}
+#jury-envelope-root[data-env-state=opening] .j42-pocket{background-color:#69000c}
+#jury-envelope-root:is([data-env-state=sealed],[data-env-state=opening]) .j42-scene:before{content:"";position:absolute;inset:49.4% 3% 5% 2.4%;background:linear-gradient(#47000b,#94000e);box-shadow:0 18px 32px #0006}
 
-/* Pulling: paper glides straight up out of the front pocket while body gently lowers */
-.resol-env-root[data-env-state="pulling"] .resol-env-body,
-.resol-env-root[data-env-state="open"] .resol-env-body{transform:translateY(16px);}
-.resol-env-root[data-env-state="pulling"] .resol-env-paper-slip,
-.resol-env-root[data-env-state="open"] .resol-env-paper-slip{transform:translateY(-130px) scale(1.02);box-shadow:0 22px 46px rgba(10,2,14,0.62);}
-
-/* Open: overlapping crossfade in the same grid cell -> zero layout jump */
-.resol-letter-sheet{grid-area:stage;display:block;width:100%;border-radius:14px;overflow:hidden;border:2px solid rgba(255,241,187,0.62);box-shadow:0 28px 64px rgba(8,2,12,0.86),6px 8px 0 #14051a;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(26px) scale(0.96);transition:opacity 420ms ease 40ms,transform 460ms cubic-bezier(0.22,1,0.36,1) 40ms,visibility 0ms linear 460ms;}
-.resol-letter-paper{position:relative;background:linear-gradient(175deg,#fffcf2 0%,#fff6d8 60%,#ffefc2 100%);color:#2b1031;padding:22px 24px 20px;}
-.resol-letter-paper::before{content:"";position:absolute;inset:9px;border:1px solid rgba(125,34,92,0.24);border-radius:9px;pointer-events:none;}
-.resol-wax-mini{width:54px;height:54px;border-radius:48% 52% 49% 51% / 51% 48% 52% 49%;background:radial-gradient(circle at 32% 28%,#df4670 0%,#b11e48 40%,#7c1132 78%,#4d081d 100%);box-shadow:0 6px 14px rgba(43,16,49,0.34),inset 0 1px 4px rgba(255,214,228,0.45),inset 0 -3px 6px rgba(42,3,16,0.6);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;}
-.resol-wax-mini::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(255,241,187,0.4);pointer-events:none;}
-.resol-wax-mini img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(26,2,10,0.8));}
-.resol-letter-sleeve{position:relative;height:34px;background:linear-gradient(180deg,#3d164d 0%,#260b31 100%);border-top:1.5px solid rgba(255,241,187,0.35);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;}
-.resol-letter-sleeve::before{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-100%);border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:8px solid rgba(255,241,187,0.28);pointer-events:none;}
-.resol-env-root[data-env-state="open"] .resol-env-closed-stage{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(28px) scale(0.95);transition:opacity 340ms ease,transform 420ms cubic-bezier(0.22,1,0.36,1),visibility 0ms linear 360ms;}
-.resol-env-root[data-env-state="open"] .resol-letter-sheet{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity 420ms ease 40ms,transform 460ms cubic-bezier(0.22,1,0.36,1) 40ms,visibility 0ms linear 0ms;}
-
-/* Official quote card / poster view */
-.resol-poster-view{grid-area:stage;display:none;width:100%;border-radius:16px;background:#1e0b24;border:2px solid rgba(243,139,206,0.62);box-shadow:0 24px 60px rgba(10,3,15,0.85),6px 8px 0 #14051a;padding:16px;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
-.resol-env-root[data-view="poster"] .resol-env-closed-stage,
-.resol-env-root[data-view="poster"] .resol-letter-sheet{opacity:0!important;visibility:hidden!important;pointer-events:none!important;display:none!important;}
-.resol-env-root[data-view="poster"] .resol-poster-view{display:flex;}
-
-@media (max-width:639px){
-  .resol-env-root{min-height:316px;}
-  .resol-env-closed-stage{padding-top:128px;}
-  .resol-env-body{height:224px;}
-  .resol-env-paper-slip{left:14px;right:14px;top:24px;height:186px;padding:13px 14px;transform:translateY(12px) scale(0.98);}
-  .resol-env-root[data-env-state="pulling"] .resol-env-paper-slip,
-  .resol-env-root[data-env-state="open"] .resol-env-paper-slip{transform:translateY(-102px) scale(1.01);}
-  .resol-wax-seal{width:80px;height:80px;}
-  .resol-wax-seal img{width:54px;height:54px;}
-  .resol-letter-paper{padding:16px 16px 14px;}
-  .resol-wax-mini{width:44px;height:44px;}
-  .resol-wax-mini img{width:30px;height:30px;}
-}
+#jury-modal .j42-turn button{min-width:19cqw;border-bottom:1px solid #eac69570}
+.j42-turn button:disabled{visibility:hidden}
+#jury-envelope-root:not([data-env-state=open]) .j42-turn{visibility:hidden}
+#jury-envelope-root[data-view=poster] .j42-scene,#jury-envelope-root[data-view=letter] #jury-modal-img{display:none}
+#jury-modal-img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+@media(prefers-reduced-motion:reduce){#jury-envelope-root *{transition:none!important}}
 
 /* NTPMM-Style Dual Sponsor Marquee Band */
 .ntpmm-sponsor-band{width:100%;overflow:hidden;position:relative;}
@@ -1272,8 +1244,14 @@ body#top .retro-stamp-pill::before {
 /* Lumiel Jury Portrait Cards & Mobile Horizontal Snap Carousel (softened v42) */
 .jury-carousel-track {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1023px) {
+  .jury-carousel-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
 }
 @media (max-width: 767px) {
   .jury-carousel-track {
@@ -1512,7 +1490,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 }
 #countdown-digits > div {min-width:0;padding-inline:0;}
 #countdown-digits [id^="cd-"] {display:block;width:100%;line-height:1.1;text-align:center;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
-</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-bright":"#552864","on-secondary-fixed-variant":"#6800b4","surface-container-low":"#271030","primary":"#fff1bb","outline-variant":"#7b497e","error":"#fb7185","error-container":"#93000a","on-tertiary-fixed-variant":"#4f4800","on-background":"#fbf6fe","background":"#2b1134","inverse-surface":"#fbf6fe","on-error":"#690005","on-surface-variant":"#ead9f2","primary-container":"#f38bce","on-secondary-container":"#ead9f2","surface-container":"#3b1a47","secondary":"#f38bce","tertiary":"#f7d979","tertiary-fixed-dim":"#d5c867","tertiary-fixed":"#fff1bb","outline":"#b98ec0","secondary-fixed":"#f0dbff","on-secondary-fixed":"#2b1031","primary-fixed":"#fff1bb","primary-fixed-dim":"#f7d979","on-tertiary-fixed":"#201c00","on-tertiary":"#2b1031","tertiary-container":"#e040fb","inverse-primary":"#a200ba","surface-container-high":"#492257","on-error-container":"#ffdad6","surface-dim":"#1e0b24","inverse-on-surface":"#362b48","on-tertiary-container":"#ffffff","on-secondary":"#2b1031","on-primary":"#2b1031","surface-container-lowest":"#1e0b24","on-primary-container":"#2b1031","surface":"#2b1134","on-primary-fixed":"#2b1031","surface-variant":"#492257","on-surface":"#fbf6fe","on-primary-fixed-variant":"#4b2055","surface-tint":"#fff1bb","surface-container-highest":"#552864","secondary-container":"#4b2055","secondary-fixed-dim":"#f38bce"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-sm":"1rem","space-md":"1rem","space-lg":"1.5rem",margin:"2rem","gutter-sm":"1rem","space-xs":"0.25rem","margin-lg":"4rem",gutter:"1.5rem","space-xl":"2.5rem","gutter-lg":"2rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Be Vietnam Pro","system-ui","sans-serif"],"headline-xl":["Fraunces","Georgia","serif"],"label-lg":["Be Vietnam Pro","system-ui","sans-serif"],"body-sm":["Be Vietnam Pro","system-ui","sans-serif"],"headline-lg-mobile":["Fraunces","Georgia","serif"],"headline-md":["Fraunces","Georgia","serif"],"body-md":["Be Vietnam Pro","system-ui","sans-serif"],"body-lg":["Be Vietnam Pro","system-ui","sans-serif"],"headline-xl-mobile":["Fraunces","Georgia","serif"],"headline-sm":["Fraunces","Georgia","serif"],"label-md":["Be Vietnam Pro","system-ui","sans-serif"],"headline-lg":["Fraunces","Georgia","serif"],"display-hero":["Fraunces","Georgia","serif"]},fontSize:{"label-sm":["11px",{lineHeight:"15px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-xl":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"800"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.06em",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"22px",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-md":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-md":["15.5px",{lineHeight:"25px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-xl-mobile":["38px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"800"}],"headline-sm":["22px",{lineHeight:"30px",fontWeight:"700"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"600"}],"headline-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"display-hero":["60px",{lineHeight:"68px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}};</script></head><body id="top" class="bg-[#130E12] font-body-md text-[#FAF6EE] antialiased selection:bg-[#E19FC7] selection:text-[#130E12] min-h-screen flex flex-col relative" style="overflow-x:clip"><div class="global-felt-layer" aria-hidden="true"></div><a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a><header class="fixed top-0 left-0 right-0 w-full z-50"><div class="h-[76px] max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 sm:gap-6"><a href="#top" class="flex items-center gap-2 sm:gap-3 shrink-0 group"><img alt="RESOL IMRES" class="h-9 w-9 sm:h-11 sm:w-11 rounded-lg object-cover ring-1 ring-[#E4DDCB]/50 shadow-[2px_3px_0_#130E12]" src="assets/brand/resol-logo-square.webp"><div class="flex flex-col"><div class="flex items-center gap-1 sm:gap-1.5" translate="no"><span class="v41-serif text-[19px] sm:text-[24px] uppercase tracking-[0.06em] text-[#FAF6EE] font-bold leading-none">RESOL</span> <span class="text-[#E19FC7] italic text-[12px] sm:text-[13px] lowercase">by</span> <span class="v41-serif text-[19px] sm:text-[24px] uppercase tracking-[0.06em] text-[#E4DDCB] leading-none font-bold">IMRES</span></div></div></a><nav class="hidden xl:flex items-center gap-5 2xl:gap-7" id="desktop-nav" aria-label="Điều hướng chính">
+</style>
+<link rel="stylesheet" href="assets/jury/thiep-motion.css"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-bright":"#552864","on-secondary-fixed-variant":"#6800b4","surface-container-low":"#271030","primary":"#fff1bb","outline-variant":"#7b497e","error":"#fb7185","error-container":"#93000a","on-tertiary-fixed-variant":"#4f4800","on-background":"#fbf6fe","background":"#2b1134","inverse-surface":"#fbf6fe","on-error":"#690005","on-surface-variant":"#ead9f2","primary-container":"#f38bce","on-secondary-container":"#ead9f2","surface-container":"#3b1a47","secondary":"#f38bce","tertiary":"#f7d979","tertiary-fixed-dim":"#d5c867","tertiary-fixed":"#fff1bb","outline":"#b98ec0","secondary-fixed":"#f0dbff","on-secondary-fixed":"#2b1031","primary-fixed":"#fff1bb","primary-fixed-dim":"#f7d979","on-tertiary-fixed":"#201c00","on-tertiary":"#2b1031","tertiary-container":"#e040fb","inverse-primary":"#a200ba","surface-container-high":"#492257","on-error-container":"#ffdad6","surface-dim":"#1e0b24","inverse-on-surface":"#362b48","on-tertiary-container":"#ffffff","on-secondary":"#2b1031","on-primary":"#2b1031","surface-container-lowest":"#1e0b24","on-primary-container":"#2b1031","surface":"#2b1134","on-primary-fixed":"#2b1031","surface-variant":"#492257","on-surface":"#fbf6fe","on-primary-fixed-variant":"#4b2055","surface-tint":"#fff1bb","surface-container-highest":"#552864","secondary-container":"#4b2055","secondary-fixed-dim":"#f38bce"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-sm":"1rem","space-md":"1rem","space-lg":"1.5rem",margin:"2rem","gutter-sm":"1rem","space-xs":"0.25rem","margin-lg":"4rem",gutter:"1.5rem","space-xl":"2.5rem","gutter-lg":"2rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Be Vietnam Pro","system-ui","sans-serif"],"headline-xl":["Fraunces","Georgia","serif"],"label-lg":["Be Vietnam Pro","system-ui","sans-serif"],"body-sm":["Be Vietnam Pro","system-ui","sans-serif"],"headline-lg-mobile":["Fraunces","Georgia","serif"],"headline-md":["Fraunces","Georgia","serif"],"body-md":["Be Vietnam Pro","system-ui","sans-serif"],"body-lg":["Be Vietnam Pro","system-ui","sans-serif"],"headline-xl-mobile":["Fraunces","Georgia","serif"],"headline-sm":["Fraunces","Georgia","serif"],"label-md":["Be Vietnam Pro","system-ui","sans-serif"],"headline-lg":["Fraunces","Georgia","serif"],"display-hero":["Fraunces","Georgia","serif"]},fontSize:{"label-sm":["11px",{lineHeight:"15px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-xl":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"800"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.06em",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"22px",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-md":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-md":["15.5px",{lineHeight:"25px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-xl-mobile":["38px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"800"}],"headline-sm":["22px",{lineHeight:"30px",fontWeight:"700"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"600"}],"headline-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"display-hero":["60px",{lineHeight:"68px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}};</script></head><body id="top" class="bg-[#130E12] font-body-md text-[#FAF6EE] antialiased selection:bg-[#E19FC7] selection:text-[#130E12] min-h-screen flex flex-col relative" style="overflow-x:clip"><div class="global-felt-layer" aria-hidden="true"></div><a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a><header class="fixed top-0 left-0 right-0 w-full z-50"><div class="h-[76px] max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 sm:gap-6"><a href="#top" class="flex items-center gap-2 sm:gap-3 shrink-0 group"><img alt="RESOL IMRES" class="h-9 w-9 sm:h-11 sm:w-11 rounded-lg object-cover ring-1 ring-[#E4DDCB]/50 shadow-[2px_3px_0_#130E12]" src="assets/brand/resol-logo-square.webp"><div class="flex flex-col"><div class="flex items-center gap-1 sm:gap-1.5" translate="no"><span class="v41-serif text-[19px] sm:text-[24px] uppercase tracking-[0.06em] text-[#FAF6EE] font-bold leading-none">RESOL</span> <span class="text-[#E19FC7] italic text-[12px] sm:text-[13px] lowercase">by</span> <span class="v41-serif text-[19px] sm:text-[24px] uppercase tracking-[0.06em] text-[#E4DDCB] leading-none font-bold">IMRES</span></div></div></a><nav class="hidden xl:flex items-center gap-5 2xl:gap-7" id="desktop-nav" aria-label="Điều hướng chính">
   <a class="nav-link whitespace-nowrap shrink-0 uppercase" href="#top">Trang chủ</a>
   <a class="nav-link whitespace-nowrap shrink-0 uppercase" href="#merch-section">Tour Merch</a>
   <a class="nav-link whitespace-nowrap shrink-0 uppercase" href="#ve-cuoc-thi">Về cuộc thi</a>
@@ -1860,10 +1839,14 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           <button type="button" class="merch-tab-btn" data-merch-filter="phu-kien" aria-pressed="false">Phụ kiện<sup>2</sup></button>
           <button type="button" class="merch-tab-btn" data-merch-filter="full-set" aria-pressed="false">Full Set<sup>1</sup></button>
         </div>
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center justify-center gap-2">
           <button type="button" id="btn-open-size-inline" class="merch-toolbar-glass">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg>
             <span>Bảng size</span>
+          </button>
+          <button type="button" id="btn-open-order-lookup" class="merch-toolbar-glass">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>
+            <span>Tra cứu &amp; QR</span>
           </button>
           <button type="button" id="btn-open-merch-cart" class="merch-toolbar-dust">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -2283,7 +2266,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           <span class="v41-num text-[11px] font-bold text-[#4C042D] uppercase tracking-wider">Từ 09/01/2027</span>
         </div>
         <h4 class="v41-serif text-xl font-bold mb-1.5 leading-snug">Mở bán Merch chính thức</h4>
-        <p>Tự động áp dụng giá gốc sau Pre-order. Nhận tại booth 16/01 hoặc giao hàng toàn quốc. <a href="#merch-section" class="font-bold text-[#4C042D] underline underline-offset-4 hover:text-[#B46595]">Xem bộ Merch →</a></p>
+        <p>Tự động áp dụng giá gốc sau Pre-order. Nhận trực tiếp tại Booth &amp; dùng QR check-in Đêm nhạc 16/01 (không nhận ship). <a href="#merch-section" class="font-bold text-[#4C042D] underline underline-offset-4 hover:text-[#B46595]">Xem bộ Merch →</a></p>
       </div>
 
       <div class="tl-item" data-cat="dang-ky">
@@ -2372,7 +2355,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     </div>
   </article>
 
-  <!-- HỘI ĐỒNG NGHỆ THUẬT: 3 CLEAN PORTRAIT CARDS (Lumiel + Mobile Snap Carousel ←/→) -->
+  <!-- HỘI ĐỒNG NGHỆ THUẬT: 4 CLEAN PORTRAIT CARDS (Lumiel + Mobile Snap Carousel ←/→) -->
   <div class="flex items-center justify-between gap-4 mb-5">
     <h3 class="v41-serif text-2xl sm:text-3xl font-bold text-[#FAF6EE]">Hội đồng <span class="italic text-[#E19FC7]">Nghệ thuật</span></h3>
     <div class="flex md:hidden items-center gap-2">
@@ -2428,6 +2411,22 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         <h4 class="v41-serif text-2xl sm:text-[26px] font-bold text-[#FAF6EE] leading-tight">Trianglory</h4>
         <p class="text-[13px] text-[#E4DDCB]/90 leading-relaxed line-clamp-3 flex-1">“Mỗi ban nhạc đều có một câu chuyện riêng để kể và một màu sắc âm nhạc xứng đáng được lắng nghe trên sân khấu.”</p>
         <button type="button" data-jury-open="trianglory" class="mt-2 inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg bg-[#E4DDCB] hover:bg-[#FAF6EE] text-[#130E12] border border-[#E4DDCB]/40 text-xs font-bold uppercase tracking-wider cursor-pointer transition-all hover:-translate-y-0.5">
+          <svg class="genfest-icon !w-4 !h-4" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Mở lời chúc</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Nguyễn Cường -->
+    <article class="jury-portrait-card">
+      <button type="button" data-jury-open="nguyen-cuong" aria-label="Mở phong bì lời chúc của Giám khảo Nguyễn Cường" class="jury-portrait-stage group w-full border-0 cursor-pointer">
+        <img src="assets/jury/nguyen-cuong-cutout.webp" alt="Giám khảo Nguyễn Cường - Guitar Teacher, Producer, Sound Engineer" loading="lazy" width="960" height="815" class="w-full h-full object-contain object-bottom drop-shadow-[0_14px_24px_rgba(10,2,14,0.65)] group-hover:scale-105 transition-transform duration-300">
+      </button>
+      <div class="p-5 flex flex-col flex-1 gap-2.5">
+        <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#E19FC7]">Guitar Teacher · Producer · Sound Engineer</span>
+        <h4 class="v41-serif text-2xl sm:text-[26px] font-bold text-[#FAF6EE] leading-tight">Nguyễn Cường</h4>
+        <p class="text-[13px] text-[#E4DDCB]/90 leading-relaxed line-clamp-3 flex-1">“Anh vui vẻ nhận lời tham gia với vai trò Ban Giám khảo trên tinh thần đồng hành, ủng hộ và góp một phần nhỏ vào việc thúc đẩy, phát triển phong trào âm nhạc trong cộng đồng học sinh, sinh viên.”</p>
+        <button type="button" data-jury-open="nguyen-cuong" class="mt-2 inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg bg-[#E4DDCB] hover:bg-[#FAF6EE] text-[#130E12] border border-[#E4DDCB]/40 text-xs font-bold uppercase tracking-wider cursor-pointer transition-all hover:-translate-y-0.5">
           <svg class="genfest-icon !w-4 !h-4" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           <span>Mở lời chúc</span>
         </button>
@@ -2734,8 +2733,15 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       </button>
     </div>
 
+    <!-- Drawer Mode Tabs -->
+    <div class="grid grid-cols-2 bg-[#E4DDCB] border-b-2 border-[#130E12] shrink-0" role="tablist" aria-label="Chế độ giỏ hàng và tra cứu đơn">
+      <button type="button" id="tab-merch-cart" role="tab" aria-selected="true" class="py-2.5 text-xs font-extrabold uppercase tracking-wider bg-[#FAF6EE] text-[#4C042D] border-r border-[#130E12]/25 cursor-pointer">Giỏ hàng &amp; Đặt đơn</button>
+      <button type="button" id="tab-merch-lookup" role="tab" aria-selected="false" class="py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#130E12]/70 hover:text-[#130E12] cursor-pointer">Tra cứu &amp; QR nhận đồ</button>
+    </div>
+
     <!-- Drawer Scroll Body -->
     <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-5">
+      <div id="merch-tab-cart-panel" class="flex flex-col gap-5">
       <!-- Empty State -->
       <div id="cart-empty-state" class="hidden py-12 text-center flex flex-col items-center gap-3">
         <div class="w-14 h-14 rounded-2xl bg-[#E4DDCB] border-2 border-[#130E12] flex items-center justify-center text-[#4C042D]">
@@ -2766,6 +2772,11 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       </div>
 
       <!-- Checkout Form -->
+      <div id="merch-offline" class="hidden p-4 rounded-xl bg-[#340417] text-[#FAF6EE] text-sm space-y-3">
+        <p>Đặt hàng trực tuyến chưa mở. Bạn có thể sao chép giỏ hàng và gửi cho BTC qua fanpage RESOL. Vui lòng chưa chuyển khoản.</p>
+        <button type="button" id="copy-merch-list" class="merch-btn-dust w-full">Sao chép giỏ hàng</button>
+        <a class="block text-center underline" href="https://www.facebook.com/RESOL2027" target="_blank" rel="noopener noreferrer">Liên hệ BTC</a>
+      </div>
       <form id="merch-checkout-form" class="hidden flex flex-col gap-3.5" novalidate>
         <div class="border-t border-[#130E12]/20 pt-3">
           <p class="merch-serif text-xl font-bold text-[#130E12] mb-2.5">Thông tin đặt hàng</p>
@@ -2780,36 +2791,20 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
                 <input type="tel" id="mc-phone" required placeholder="09xx xxx xxx" class="w-full h-10 px-3 rounded-lg bg-white border-[1.5px] border-[#130E12] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C042D]">
               </label>
               <label class="flex flex-col gap-1 text-xs font-bold text-[#130E12]">
-                <span>Email nhận mã đơn *</span>
+            <span>Email nhận mã QR check-in *</span>
                 <input type="email" id="mc-email" required placeholder="ban@email.com" class="w-full h-10 px-3 rounded-lg bg-white border-[1.5px] border-[#130E12] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C042D]">
               </label>
             </div>
           </div>
         </div>
 
-        <!-- 2 Fulfillment Options -->
-        <fieldset class="flex flex-col gap-2">
-          <legend class="text-xs font-bold uppercase tracking-wider text-[#130E12] mb-1">Hình thức nhận hàng *</legend>
-          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border-[1.5px] border-[#130E12] cursor-pointer hover:bg-[#FAF6EE]">
-            <input type="radio" name="mc-fulfillment" value="booth" checked class="mt-0.5 accent-[#4C042D]">
-            <span class="text-xs leading-snug">
-              <strong class="block text-[#130E12]">Nhận tại booth Đêm Trao Giải RESOL 2027 (16/01/2027)</strong>
-              <span class="text-[#4C042D] font-semibold">0đ ship · cấp mã QR/mã đơn check-in qua email</span>
-            </span>
-          </label>
-          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border-[1.5px] border-[#130E12] cursor-pointer hover:bg-[#FAF6EE]">
-            <input type="radio" name="mc-fulfillment" value="ship" class="mt-0.5 accent-[#4C042D]">
-            <span class="text-xs leading-snug">
-              <strong class="block text-[#130E12]">Giao hàng toàn quốc</strong>
-              <span class="text-[#130E12]/70">Phí giao hàng áp dụng khi BTC xác nhận đơn</span>
-            </span>
-          </label>
-        </fieldset>
-
-        <label id="mc-address-wrap" class="hidden flex flex-col gap-1 text-xs font-bold text-[#130E12]">
-          <span>Địa chỉ nhận hàng *</span>
-          <textarea id="mc-address" rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành..." class="w-full p-3 rounded-lg bg-white border-[1.5px] border-[#130E12] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C042D]"></textarea>
-        </label>
+        <!-- Booth-only policy: No shipping, Merch purchase = Music Night QR ticket -->
+        <input type="hidden" name="mc-fulfillment" value="booth">
+        <div class="p-3.5 rounded-xl bg-[#340417]/8 border-[1.5px] border-[#4C042D] text-xs leading-snug space-y-1">
+          <p class="font-extrabold text-[#4C042D] uppercase tracking-wider text-[10.5px]">Hình thức nhận hàng · Không nhận ship</p>
+          <p class="font-bold text-[#130E12]">Chỉ nhận trực tiếp tại Booth &amp; Tham dự Đêm nhạc RESOL 2027 (16/01/2027)</p>
+          <p class="text-[#130E12]/80">Mua Merch để nhận vé tham dự Đêm nhạc. Sau khi thanh toán và BTC xác nhận, <strong>mã QR Check-in Đêm nhạc &amp; Nhận Merch sẽ tự động gửi về Email</strong> bạn đăng ký. Đến ngày chỉ cần xuất trình QR cho BTC quét.</p>
+        </div>
 
         <label class="flex flex-col gap-1 text-xs font-bold text-[#130E12]">
           <span>Ghi chú (không bắt buộc)</span>
@@ -2818,46 +2813,73 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 
         <p id="mc-error" class="hidden text-xs font-bold text-[#4C042D] bg-[#E19FC7]/40 border border-[#4C042D] rounded-lg px-3 py-2"></p>
 
-        <button type="submit" class="merch-btn-dark w-full min-h-[44px] text-sm uppercase tracking-wide">
+        <button type="submit" id="btn-submit-merch-order" class="merch-btn-dark w-full min-h-[44px] text-sm uppercase tracking-wide">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
-          <span>Tạo mã đơn đặt Merch</span>
+          <span>Xác nhận đặt Merch</span>
         </button>
       </form>
 
-      <!-- Order Created Confirmation (NO fake bank account numbers!) -->
+      <!-- Server-Persisted Order Confirmation -->
       <div id="merch-order-result" class="hidden p-4 rounded-xl bg-[#340417] text-[#FAF6EE] border-2 border-[#130E12] shadow-[4px_5px_0_#130E12] space-y-3">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-[#E19FC7] text-[22px]" aria-hidden="true">verified</span>
-          <p class="merch-serif text-2xl font-bold leading-none">Đã tạo mã đơn nháp</p>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#E19FC7] text-[22px]" aria-hidden="true">verified</span>
+            <p class="merch-serif text-2xl font-bold leading-none">Đơn đã ghi nhận</p>
+          </div>
+          <span id="mor-pay-badge" class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[10px] font-extrabold uppercase">Chờ thanh toán</span>
         </div>
         <div class="p-3 rounded-lg bg-[#130E12]/65 border border-[#E4DDCB]/35 space-y-1.5 text-xs">
           <div class="flex justify-between gap-2">
-            <span class="text-[#E4DDCB]/80">Mã đơn hàng:</span>
-            <strong id="mor-code" class="merch-num text-[#E19FC7] font-extrabold">RESOL27-M-0000</strong>
+            <span class="text-[#E4DDCB]/80">Mã đơn duy nhất:</span>
+            <strong id="mor-code" class="merch-num text-[#E19FC7] font-extrabold">RSL27-M-000000</strong>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-[#E4DDCB]/80">Cú pháp chuyển khoản:</span>
-            <strong id="mor-syntax" class="merch-num text-[#FAF6EE] text-right">RESOL27 ...</strong>
+            <span class="text-[#E4DDCB]/80">Hình thức nhận:</span>
+            <strong id="mor-fulfill" class="text-[#FAF6EE] text-right">Booth 16/01</strong>
           </div>
           <div class="flex justify-between gap-2">
-            <span class="text-[#E4DDCB]/80">Tổng tạm tính:</span>
+            <span class="text-[#E4DDCB]/80">Tổng máy chủ xác thực:</span>
             <strong id="mor-total" class="merch-num text-[#FAF6EE]">0đ</strong>
           </div>
         </div>
-        <p class="text-[11.5px] text-[#E4DDCB]/90 leading-relaxed">
-          Thông tin tài khoản VietQR / cổng thanh toán tự động đang sẵn sàng kết nối từ BTC. Vui lòng sao chép đơn hàng và gửi qua Fanpage <strong class="text-[#FAF6EE]">fb.com/RESOL2027</strong> để xác nhận giữ hàng.
-        </p>
+        <div id="mor-payment" aria-live="polite"></div>
         <div class="flex flex-col gap-2">
-          <button type="button" id="btn-copy-order" class="merch-btn-dust w-full text-xs uppercase">
+          <button type="button" id="btn-check-created-order" class="merch-btn-dust w-full text-xs uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+            <span>Kiểm tra trạng thái &amp; Lấy QR nhận hàng</span>
+          </button>
+          <button type="button" id="btn-copy-order" class="merch-btn-dark w-full text-xs uppercase border-[#E4DDCB]/60">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
             <span>Sao chép thông tin đơn hàng</span>
           </button>
-          <a href="https://www.facebook.com/RESOL2027" target="_blank" rel="noopener noreferrer" class="merch-btn-dark w-full text-xs uppercase border-[#E4DDCB]">
-            <span>Gửi đơn qua Fanpage fb.com/RESOL2027</span>
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
-          </a>
+          <a href="https://www.facebook.com/RESOL2027" target="_blank" rel="noopener noreferrer" class="text-center text-[11px] font-bold text-[#E19FC7] hover:underline py-1">Cần hỗ trợ? Nhắn Fanpage fb.com/RESOL2027 ↗</a>
         </div>
         <p id="mor-copy-feedback" class="hidden text-[11px] font-bold text-[#E19FC7] text-center">Đã sao chép thông tin đơn hàng!</p>
+      </div>
+      </div><!-- /#merch-tab-cart-panel -->
+
+      <!-- Tab 2: Buyer Order Lookup & Pickup QR Panel -->
+      <div id="merch-tab-lookup-panel" class="hidden flex flex-col gap-4">
+        <div class="p-3.5 rounded-xl bg-[#E4DDCB] border-2 border-[#130E12] text-xs leading-relaxed text-[#130E12]/90">
+          <p class="font-extrabold text-[#4C042D] uppercase tracking-wider text-[10.5px] mb-1">Tra cứu đơn &amp; QR Đêm nhạc + Nhận Merch</p>
+          Nhập <strong>mã đơn</strong> và <strong>số điện thoại đặt hàng</strong> để kiểm tra trạng thái thanh toán. Sau khi BTC xác nhận, mã <strong>QR Check-in Đêm nhạc &amp; Nhận Merch</strong> sẽ tự động gửi về email và cũng có thể mở dự phòng tại đây.
+        </div>
+        <form id="merch-lookup-form" class="flex flex-col gap-2.5" novalidate>
+          <label class="flex flex-col gap-1 text-xs font-bold text-[#130E12]">
+            <span>Mã đơn hàng *</span>
+            <input type="text" id="ml-code" required placeholder="RSL27-M-XXXXXX" class="w-full h-10 px-3 rounded-lg bg-white border-[1.5px] border-[#130E12] text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#4C042D]">
+          </label>
+          <label class="flex flex-col gap-1 text-xs font-bold text-[#130E12]">
+            <span>Số điện thoại đặt hàng *</span>
+            <input type="tel" id="ml-phone" required placeholder="09xxxxxxxx" class="w-full h-10 px-3 rounded-lg bg-white border-[1.5px] border-[#130E12] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C042D]">
+          </label>
+          <p id="ml-error" class="hidden text-xs font-bold text-[#4C042D] bg-[#E19FC7]/40 border border-[#4C042D] rounded-lg px-3 py-2"></p>
+          <button type="submit" id="btn-merch-lookup" class="merch-btn-dark w-full min-h-[42px] text-xs uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">search</span>
+            <span>Tra cứu đơn &amp; Kiểm tra QR</span>
+          </button>
+        </form>
+        <div id="ml-result" class="hidden space-y-3"></div>
       </div>
     </div>
   </div>
@@ -3265,125 +3287,52 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
   </div>
 </div>
 
-<!-- Jury & Special Guest Wax-Sealed RESOL Envelope Modal (WCAG 2.2 AA) -->
-<div id="jury-modal" role="dialog" aria-modal="true" aria-labelledby="jury-modal-name" class="fixed inset-0 z-[115] hidden items-center justify-center bg-[#120517]/88 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
-  <div id="jury-card-shell" class="relative w-full max-w-xl flex flex-col gap-3 my-auto">
-    <!-- Top Utility Bar -->
-    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#240d2d]/95 border border-[#fff1bb]/30 shadow-[4px_5px_0_#14051a]">
-      <div class="flex items-center gap-2 min-w-0">
-        <span id="jury-modal-badge" class="px-2.5 py-0.5 rounded-[4px] bg-[#fff1bb] text-[#2b1031] text-[10.5px] font-bold uppercase tracking-wider shrink-0">GIÁM KHẢO</span>
-        <span id="jury-modal-counter" class="text-xs font-semibold text-[#cfb5dc] font-mono-tech">01 / 04</span>
-      </div>
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btn-jury-replay" type="button" class="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 sm:px-3 rounded-lg bg-[#3b1a47] border border-[#fff1bb]/35 text-[#fff1bb] hover:bg-[#fff1bb] hover:text-[#2b1031] transition-colors text-[11.5px] font-semibold whitespace-nowrap">
-          <svg class="genfest-icon !w-4 !h-4" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span class="hidden sm:inline">Mở lại phong bì</span>
-          <span class="sm:hidden">Mở lại</span>
-        </button>
-        <button id="btn-jury-flip" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 sm:px-3 rounded-lg bg-[#3b1a47] border border-[#f38bce]/50 text-[#fff1bb] hover:bg-[#f38bce] hover:text-[#2b1031] transition-colors text-[11.5px] font-semibold whitespace-nowrap">
-          <svg class="genfest-icon !w-4 !h-4" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-          <span id="jury-flip-label">Xem ảnh thiệp gốc</span>
-        </button>
-        <button id="btn-jury-close" type="button" aria-label="Đóng phong bì" class="inline-flex items-center justify-center min-h-[38px] min-w-[38px] px-2 rounded-lg bg-[#3b1a47] border border-[#fff1bb]/35 text-[#fff1bb] hover:bg-[#fff1bb] hover:text-[#2b1031] transition-colors text-xs font-semibold">
-          <svg class="genfest-icon !w-5 !h-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
+<!-- RESOL | Jury & special guest correspondence -->
+<div id="jury-modal" role="dialog" aria-modal="true" aria-labelledby="jury-modal-sender" class="hidden">
+  <div class="j42-box">
+    <div class="j42-tools">
+      <button id="btn-jury-replay" type="button" aria-label="Mở lại thiệp" title="Mở lại thiệp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+      <button id="btn-jury-flip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-6 5 6 3-3 5 5"/></svg><span id="jury-flip-label">Xem thiệp gốc</span></button>
+      <button id="btn-jury-close" type="button" aria-label="Đóng thiệp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
     </div>
-
-    <!-- Envelope Stage: Sealed -> Flap Open & Paper Slip Pull-Out -> Full Letter Sheet / Poster View -->
-    <div id="jury-envelope-root" class="resol-env-root" data-env-state="sealed" data-view="letter">
-      <!-- State 1 & 2: Velvet RESOL Envelope with Wax Seal & Rising Letter Slip -->
-      <div class="resol-env-closed-stage" aria-live="polite">
-        <div class="resol-env-body">
-          <div class="resol-env-back"></div>
-
-          <!-- Cream letter slip sliding up from inside the V-pocket -->
-          <div class="resol-env-paper-slip" aria-hidden="true">
-            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-dashed border-[#7d225c]/30">
-              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7d225c]">Thư gửi các ban nhạc · RESOL 2027</span>
-              <span class="w-6 h-6 rounded-full bg-[#96193e] flex items-center justify-center shrink-0">
-                <img src="assets/jury/resol-wax-logo.webp" alt="" class="w-4 h-4 object-contain">
-              </span>
-            </div>
-            <p id="jury-slip-name" class="font-headline-sm text-lg font-extrabold text-[#2b1031] leading-tight"></p>
-            <p id="jury-slip-excerpt" class="text-[12.5px] leading-relaxed text-[#431c4c] italic line-clamp-4"></p>
+    <div id="jury-envelope-root" data-env-state="sealed" data-view="letter">
+      <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+        <defs>
+          <!-- Paths follow the stationery edges in the original 1024 x 1536 layout. -->
+          <clipPath id="j42-sheet-edge" clipPathUnits="objectBoundingBox">
+            <path transform="scale(.0009765625 .000651041667)" d="M114 845V316L81 362L56 302L104 235Q34 239 53 188L67 159Q80 146 116 171L137 191L165 189Q178 163 208 154L216 141Q273 141 311 110Q343 78 402 84C459 22 567 23 627 84Q679 79 711 109Q751 142 810 141Q837 194 890 199L890 854L518 1214Z"/>
+          </clipPath>
+          <clipPath id="j42-pocket-edge" clipPathUnits="objectBoundingBox">
+            <path transform="scale(.0009765625 .000651041667)" d="M25 762Q71 783 114 829L425 1133Q438 1120 454 1118Q483 1087 522 1095Q553 1107 567 1110L596 1133L893 842Q948 783 991 762L991 1461H25Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="j42-scene">
+        <article class="j42-print">
+          <div class="j42-heading"><img src="assets/brand/resol-logo-dark.webp" alt="RESOL"></div>
+          <div class="j42-copy"><div id="jury-modal-message" aria-live="polite"></div></div>
+          <div class="j42-sign" id="jury-modal-sender">
+            <span id="jury-modal-badge"></span>
+            <h3 id="jury-modal-name"></h3>
           </div>
-
-          <!-- Front V-pocket covering the lower portion of the rising slip -->
-          <div class="resol-env-pocket">
-            <div class="resol-env-pocket-folds"></div>
-            <div class="resol-env-pocket-bottom"></div>
-            <svg viewBox="0 0 440 276" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points="0,0 220,154 440,0" fill="none" stroke="rgba(255,241,187,0.34)" stroke-width="1.5"/>
-              <polyline points="0,276 220,136 440,276" fill="none" stroke="rgba(255,241,187,0.22)" stroke-width="1.2"/>
-            </svg>
-          </div>
-
-          <!-- Triangular top flap swinging open 180deg -->
-          <div class="resol-env-flap">
-            <div class="resol-env-flap-shape"></div>
-            <svg viewBox="0 0 440 152" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points="0,0 220,150 440,0" fill="none" stroke="rgba(255,241,187,0.44)" stroke-width="1.6"/>
-            </svg>
-          </div>
-
-          <!-- Embossed crimson-berry wax seal bearing the official RESOL logo -->
-          <button id="btn-break-seal" type="button" class="resol-wax-seal" aria-label="Bóc dấu sáp RESOL để mở phong bì">
-            <img src="assets/jury/resol-wax-logo.webp" alt="Logo niêm phong sáp RESOL 2027" width="256" height="256">
-          </button>
+        </article>
+        <div class="j42-pocket" aria-hidden="true"></div>
+        <div class="j42-lid" aria-hidden="true"></div>
+        <div class="j42-stamp" aria-hidden="true"></div>
+        <div class="j42-brand">RESOL · 2027</div>
+        <button type="button" id="btn-break-seal" aria-label="Mở phong bì"></button>
+        <div class="j42-turn" hidden>
+          <button type="button" id="j42-back">‹ Đọc lại</button>
+          <span id="j42-page" aria-live="polite"></span>
+          <button type="button" id="j42-more">Đọc tiếp ›</button>
         </div>
-        <p class="resol-env-hint">Bấm vào dấu sáp <strong class="text-[#fff1bb]">RESOL</strong> để mở phong bì</p>
       </div>
-
-      <!-- State 3: Full Pulled-Out Vintage Cream Letter Sheet -->
-      <article class="resol-letter-sheet" aria-label="Nội dung lá thư lời chúc">
-        <div class="resol-letter-paper">
-          <div class="relative z-10 flex flex-col gap-4">
-            <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-dashed border-[#7d225c]/35">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <img id="jury-card-avatar" src="" alt="" class="h-20 w-20 sm:h-24 sm:w-24 object-contain shrink-0 drop-shadow-[0_6px_12px_rgba(43,16,49,0.28)]">
-                <div class="min-w-0">
-                  <p id="jury-modal-section-label" class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8d1f4b] mb-1">Thư lời chúc gửi đến các ban nhạc</p>
-                  <h3 id="jury-modal-name" class="font-headline-md text-2xl sm:text-3xl font-extrabold text-[#2b1031] leading-tight"></h3>
-                  <p id="jury-modal-role" class="mt-0.5 text-xs sm:text-[13px] font-semibold text-[#6b2652] leading-snug"></p>
-                </div>
-              </div>
-              <div class="resol-wax-mini" aria-hidden="true" title="Niêm phong RESOL 2027">
-                <img src="assets/jury/resol-wax-logo.webp" alt="" width="256" height="256">
-              </div>
-            </div>
-
-            <div class="max-h-[54vh] overflow-y-auto pr-1.5 pb-1">
-              <div id="jury-modal-message" class="space-y-3 text-[14.5px] sm:text-[15px] text-[#2b1031] leading-[1.72] font-medium"></div>
-              <p id="jury-modal-signature" class="mt-4 pt-3 border-t border-dashed border-[#7d225c]/25 text-right font-headline-sm text-lg font-bold italic text-[#7d225c]"></p>
-            </div>
-          </div>
-        </div>
-        <div class="resol-letter-sleeve">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#f38bce]"></span>
-          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#fff1bb]">RESOL 2027 · Beyond the Sound</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-[#f38bce]"></span>
-        </div>
-      </article>
-
-      <!-- Official Quote Card / Poster View -->
-      <div class="resol-poster-view">
-        <img id="jury-modal-img" src="" alt="" class="w-full max-h-[58vh] object-contain rounded-lg">
-        <span class="text-xs font-semibold text-[#cfb5dc]">Ảnh thiệp chính thức · RESOL 2027</span>
-      </div>
+      <img id="jury-modal-img" alt="">
     </div>
-
-    <!-- Bottom Prev / Next Bar -->
-    <div class="flex items-center justify-between gap-3 px-1 pt-0.5">
-      <button id="btn-jury-prev" type="button" class="btn-stage-ghost px-4 py-2.5 text-xs">
-        <svg class="genfest-icon !w-[18px] !h-[18px]" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Trước</span>
-      </button>
-      <span class="hidden sm:inline text-[11.5px] text-[#cfb5dc]">← / → để chuyển · Esc để đóng</span>
-      <button id="btn-jury-next" type="button" class="btn-paper-cta px-4 py-2.5 text-xs">
-        <span>Tiếp</span>
-        <svg class="genfest-icon !w-[18px] !h-[18px]" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </button>
+    <div class="j42-tools">
+      <button id="btn-jury-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>Thiệp trước</button>
+      <small id="jury-modal-counter"></small>
+      <button id="btn-jury-next" type="button">Thiệp sau<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </div>
@@ -3434,6 +3383,10 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
   </div>
 </div>
 
+<!-- Merch API Config & Offline QR Generator -->
+<script src="config.js"></script>
+<script src="assets/js/qrcode-min.js"></script>
+<script src="assets/js/merch-payment.js"></script>
 <!-- Production Script: Form Logic, Draft & Google Sheets Integration -->
 <script>
   (function() {
@@ -3535,6 +3488,22 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         ]
       },
       {
+        id: "nguyen-cuong",
+        badge: "GIÁM KHẢO",
+        badgeTone: "paper",
+        name: "Nguyễn Cường",
+        role: "Guitar Teacher, Producer, Sound Engineer",
+        cutout: "assets/jury/nguyen-cuong-cutout.webp",
+        cutoutAlt: "Giám khảo Nguyễn Cường - Guitar Teacher, Producer, Sound Engineer",
+        cardBackImage: "assets/jury/nguyen-cuong-quote.webp",
+        cardBackAlt: "Thiệp đôi lời gửi đến các ban nhạc của Giám khảo Nguyễn Cường",
+        sectionLabel: "Thiệp lời chúc gửi đến các ban nhạc",
+        paragraphs: [
+          "Anh rất cảm ơn các bạn đã dành sự quan tâm và tin tưởng gửi lời mời đến anh. Anh vui vẻ nhận lời tham gia với vai trò Ban Giám khảo trên tinh thần đồng hành, ủng hộ và góp một phần nhỏ vào việc thúc đẩy, phát triển phong trào âm nhạc trong cộng đồng học sinh, sinh viên.",
+          "Hơn hết, anh cũng hy vọng rằng thông qua chương trình, chúng ta sẽ có cơ hội phát hiện thêm nhiều tài năng âm nhạc, tìm thấy những nhân tố triển vọng và những hạt giống mới cho phong trào các ban nhạc sinh viên, để từ đó các bạn có thêm động lực, cơ hội và không gian phát triển đam mê của mình."
+        ]
+      },
+      {
         id: "fuquan",
         badge: "SPECIAL GUEST",
         badgeTone: "rose",
@@ -3560,11 +3529,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
     const juryCloseBtn = document.getElementById("btn-jury-close");
     const juryPrevBtn = document.getElementById("btn-jury-prev");
     const juryNextBtn = document.getElementById("btn-jury-next");
-    const juryAvatar = document.getElementById("jury-card-avatar");
     const juryImg = document.getElementById("jury-modal-img");
-    const jurySlipName = document.getElementById("jury-slip-name");
-    const jurySlipExcerpt = document.getElementById("jury-slip-excerpt");
-    const jurySignature = document.getElementById("jury-modal-signature");
     let currentJuryIndex = 0;
     let isJuryPosterView = false;
     let lastJuryOpener = null;
@@ -3632,49 +3597,111 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       envelopeTimers.push(autoOpenTimer);
     }
 
+    const letterBody = document.getElementById("jury-modal-message");
+    const pageBack = document.getElementById("j42-back");
+    const pageMore = document.getElementById("j42-more");
+    const pageCount = document.getElementById("j42-page");
+    let letterPages = [], pageIndex = 0;
+
+    function writeLetter(lines) {
+      letterBody.replaceChildren(...lines.map(line => {
+        const para = document.createElement("p");
+        para.textContent = line;
+        return para;
+      }));
+    }
+
+    function turnPage(index) {
+      pageIndex = Math.min(Math.max(0,index),letterPages.length - 1);
+      writeLetter(letterPages[pageIndex]);
+
+      pageBack.parentElement.hidden = letterPages.length < 2;
+      pageCount.textContent = (pageIndex + 1) + " / " + letterPages.length;
+      pageBack.disabled = pageIndex === 0;
+      pageMore.disabled = pageIndex === letterPages.length - 1;
+    }
+
+    // Measure the natural text height, including margins, inside the printable area.
+    function paginateLetter(index = 0) {
+      if (!letterBody.clientWidth) return;
+      const box = letterBody.parentElement;
+      const style = getComputedStyle(box);
+      const available = box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 1;
+      const fits = lines => {
+        writeLetter(lines);
+        return letterBody.offsetHeight <= available;
+      };
+      letterPages = [];
+      let page = [];
+      for (const paragraph of JURY_PROFILES[currentJuryIndex].paragraphs) {
+        let first = true;
+        for (const sentence of paragraph.split(/(?<=[.!?])\s+/)) {
+          const trial = page.slice();
+          if (first || !page.length) trial.push(sentence);
+          else trial[trial.length - 1] += " " + sentence;
+          first = false;
+          if (fits(trial)) {
+            page = trial;
+            continue;
+          }
+          if (page.length) letterPages.push(page);
+          // Split only sentences longer than a full page, on word boundaries.
+          const words = sentence.split(/\s+/);
+          while (words.length && !fits([words.join(" ")])) {
+            let lo = 1, hi = words.length;
+            while (hi - lo > 1) {
+              const mid = Math.floor((lo + hi) / 2);
+              if (fits([words.slice(0, mid).join(" ")])) lo = mid;
+              else hi = mid;
+            }
+            letterPages.push([words.splice(0, lo).join(" ")]);
+          }
+          page = words.length ? [words.join(" ")] : [];
+        }
+      }
+      if (page.length) letterPages.push(page);
+      // Move a sentence to a short last page if both sides read more evenly.
+      const length = lines => lines.join(" ").length;
+      for (let i = letterPages.length - 1; i > 0; --i) {
+        const prev = letterPages[i - 1], next = letterPages[i];
+        const last = prev.at(-1).split(/(?<=[.!?])\s+/);
+        const sentence = last.pop();
+        if (length(prev) - length(next) <= sentence.length) continue;
+        const trial = next.slice();
+        if (last.length) trial[0] = sentence + " " + trial[0];
+        else trial.unshift(sentence);
+        if (!fits(trial)) continue;
+        prev.pop();
+        if (last.length) prev.push(last.join(" "));
+        letterPages[i] = trial;
+      }
+      turnPage(index);
+    }
+
+    pageBack.addEventListener("click", () => {
+      turnPage(pageIndex - 1);
+      if (pageBack.disabled) pageMore.focus({preventScroll:true});
+    });
+    pageMore.addEventListener("click", () => {
+      turnPage(pageIndex + 1);
+      if (pageMore.disabled) pageBack.focus({preventScroll:true});
+    });
+    new ResizeObserver(() => paginateLetter(pageIndex)).observe(letterBody.parentElement);
+
+    document.fonts.load('400 16px "RESOL Vietnamese"', "Nguyễn Cường – RESOL").then(() => paginateLetter(pageIndex), () => paginateLetter(pageIndex));
+
     function renderJuryModal(index, { immediate = false } = {}) {
       currentJuryIndex = (index + JURY_PROFILES.length) % JURY_PROFILES.length;
       const p = JURY_PROFILES[currentJuryIndex];
-      if (!p) return;
-      const badgeEl = document.getElementById("jury-modal-badge");
-      const nameEl = document.getElementById("jury-modal-name");
-      const roleEl = document.getElementById("jury-modal-role");
-      const labelEl = document.getElementById("jury-modal-section-label");
-      const msgEl = document.getElementById("jury-modal-message");
-      const counterEl = document.getElementById("jury-modal-counter");
-      if (badgeEl) {
-        badgeEl.textContent = p.badge;
-        badgeEl.className = p.badgeTone === "rose"
-          ? "px-2.5 py-0.5 rounded-[4px] bg-[#f38bce] text-[#2b1031] text-[10.5px] font-bold uppercase tracking-wider shrink-0"
-          : "px-2.5 py-0.5 rounded-[4px] bg-[#fff1bb] text-[#2b1031] text-[10.5px] font-bold uppercase tracking-wider shrink-0";
-      }
-      if (juryAvatar) {
-        juryAvatar.src = p.cutout;
-        juryAvatar.alt = p.cutoutAlt;
-      }
-      if (juryImg) {
-        juryImg.src = p.cardBackImage;
-        juryImg.alt = p.cardBackAlt;
-      }
-      if (jurySlipName) jurySlipName.textContent = p.name;
-      if (jurySlipExcerpt) jurySlipExcerpt.textContent = "“" + (p.paragraphs[0] || "") + "”";
-      if (nameEl) nameEl.textContent = p.name;
-      if (roleEl) roleEl.textContent = p.role;
-      if (labelEl) labelEl.textContent = p.sectionLabel;
-      if (jurySignature) jurySignature.textContent = "— " + p.name;
-      if (msgEl) {
-        msgEl.innerHTML = "";
-        p.paragraphs.forEach((txt) => {
-          const para = document.createElement("p");
-          para.textContent = txt;
-          msgEl.appendChild(para);
-        });
-      }
-      if (counterEl) {
-        counterEl.textContent = `${String(currentJuryIndex + 1).padStart(2, "0")} / ${String(JURY_PROFILES.length).padStart(2, "0")}`;
-      }
+      document.getElementById("jury-modal-badge").textContent = p.badge;
+      document.getElementById("jury-modal-name").textContent = p.name;
+      document.getElementById("jury-modal-counter").textContent = String(currentJuryIndex + 1).padStart(2, "0") + " / " + String(JURY_PROFILES.length).padStart(2,"0");
+      juryImg.src = p.cardBackImage;
+      juryImg.alt = p.cardBackAlt;
       startEnvelopeSequence({ immediate });
+      paginateLetter();
     }
+
 
     function openJuryModal(id, opener) {
       if (!juryModal) return;
@@ -4425,16 +4452,16 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             if (fsWinBox) fsWinBox.innerHTML = '<span class="merch-num block">PRE-ORDER: 01/01 – 08/01</span><span class="merch-num block text-[#4C042D]">TỪ 09/01 VỀ GIÁ GỐC</span>';
           }
         } else {
-          if (label) label.textContent = "Giá chính thức · Đang mở đặt hàng (nhận tại booth 16/01 hoặc ship toàn quốc)";
+          if (label) label.textContent = "Giá chính thức · Mua Merch để nhận QR tham dự Đêm nhạc 16/01 (không nhận ship)";
           if (digits) digits.classList.add("hidden");
           if (noticePill) noticePill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">shopping_bag</span><span>Đang mở bán chính thức</span>';
-          if (cartNote) cartNote.textContent = "Áp dụng giá chính thức · Nhận tại booth 16/01 hoặc ship toàn quốc";
+          if (cartNote) cartNote.textContent = "Giá chính thức · Nhận tại Booth & Check-in Đêm nhạc 16/01 (không nhận ship)";
           if (fsObj) {
             if (fsSave) fsSave.classList.add("hidden");
             if (fsRegWrap) fsRegWrap.classList.add("hidden");
             if (fsPrice) fsPrice.textContent = fmtVND(fsObj.regularPrice);
             if (fsReg) fsReg.classList.add("hidden");
-            if (fsWinBox) fsWinBox.innerHTML = '<span class="block text-[#4C042D]">GIÁ CHÍNH THỨC · ĐANG MỞ BÁN</span><span class="block text-[11px] font-semibold">Nhận tại booth 16/01 hoặc ship toàn quốc</span>';
+            if (fsWinBox) fsWinBox.innerHTML = '<span class="block text-[#4C042D]">GIÁ CHÍNH THỨC · ĐANG MỞ BÁN</span><span class="block text-[11px] font-semibold">Mua Merch nhận QR dự Đêm nhạc 16/01 (không nhận ship)</span>';
           }
         }
 
@@ -4456,7 +4483,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           if (bentoKicker) bentoKicker.textContent = isPre ? "Pre-order ưu đãi" : "Mở bán chính thức";
           if (bentoBig) bentoBig.textContent = isPre ? "-10%" : "04";
           if (bentoSub) bentoSub.textContent = isPre ? "Trong 08 ngày đầu" : "Món phiên bản giới hạn";
-          if (bentoNote) bentoNote.textContent = isPre ? "01/01 – 08/01/2027 · Từ 09/01 tự động về giá gốc." : "Nhận tại booth 16/01 hoặc ship toàn quốc.";
+          if (bentoNote) bentoNote.textContent = isPre ? "01/01 – 08/01/2027 · Từ 09/01 tự động về giá gốc." : "Mua Merch để nhận QR tham dự Đêm nhạc 16/01 (không nhận ship).";
           if (bentoFsPrice) bentoFsPrice.textContent = fmtVND(isPre ? fsObj.preorderPrice : fsObj.regularPrice);
           if (bentoFsMeta) bentoFsMeta.textContent = isPre ? "Tiết kiệm 62.000đ so với mua lẻ" : "Trọn bộ giá chính thức";
         }
@@ -4583,6 +4610,22 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         renderCart();
       }
 
+      const merchReady = Boolean(window.RESOL_MERCH_CONFIG?.ready);
+      const offlineEl = document.getElementById("merch-offline");
+      if (!merchReady) {
+        document.getElementById("btn-open-order-lookup")?.style.setProperty("display", "none");
+        document.getElementById("tab-merch-lookup")?.classList.add("hidden");
+        document.getElementById("copy-merch-list").addEventListener("click", async (evt) => {
+          const btn = evt.currentTarget;
+          const list = cart.map(item => {
+            const p = MERCH_PRODUCTS.find(product => product.id === item.id);
+            return [p?.name, item.size, "×", item.qty].filter(Boolean).join(" ");
+          }).join("\n");
+          try { await navigator.clipboard.writeText("Merch RESOL 2027\n" + list); btn.textContent = "Đã sao chép giỏ hàng"; }
+          catch { window.prompt("Sao chép giỏ hàng", list); }
+        });
+      }
+
       function renderCart() {
         const listEl = document.getElementById("cart-items-list");
         const emptyEl = document.getElementById("cart-empty-state");
@@ -4592,6 +4635,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         const pre = isPreorderActive();
 
         if (!listEl || !emptyEl || !summaryEl || !formEl) return;
+        offlineEl.classList.toggle("hidden", merchReady || !cart.length);
+        document.getElementById("copy-merch-list").textContent = "Sao chép giỏ hàng";
 
         if (!cart.length) {
           listEl.innerHTML = "";
@@ -4604,7 +4649,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 
         emptyEl.classList.add("hidden");
         summaryEl.classList.remove("hidden");
-        formEl.classList.remove("hidden");
+        formEl.classList.toggle("hidden", !merchReady);
 
         let regTotal = 0;
         let finalTotal = 0;
@@ -4926,24 +4971,215 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         }
       });
 
-      // Fulfillment radio toggle
-      document.querySelectorAll('input[name="mc-fulfillment"]').forEach((r) => {
-        r.addEventListener("change", () => {
-          const wrap = document.getElementById("mc-address-wrap");
-          const isShip = document.querySelector('input[name="mc-fulfillment"]:checked')?.value === "ship";
-          wrap?.classList.toggle("hidden", !isShip);
+      // Server API client (supports Local Python Server and Google Apps Script Web App)
+      async function callMerchApi(action, path, bodyObj) {
+        const cfg = window.RESOL_MERCH_CONFIG || { mode: "local", localApiBase: "http://127.0.0.1:8787/api", appsScriptUrl: "" };
+        if (!cfg.ready) return {ok:false, data:{message:"Đặt hàng trực tuyến chưa mở."}};
+        if (cfg.mode === "apps_script" && cfg.appsScriptUrl) {
+          const resp = await fetch(cfg.appsScriptUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(Object.assign({ action }, bodyObj || {}))
+          });
+          const data = await resp.json();
+          return { ok: Boolean(data && data.ok), status: resp.status, data };
+        }
+        const url = cfg.localApiBase.replace(/\/$/, "") + path;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bodyObj || {})
         });
+        const data = await resp.json().catch(() => ({ ok: false, message: "Phản hồi máy chủ không hợp lệ." }));
+        return { ok: resp.ok && Boolean(data && data.ok), status: resp.status, data };
+      }
+
+      // Drawer Tab Switching (Cart <-> Lookup & QR)
+      const tabCartBtn = document.getElementById("tab-merch-cart");
+      const tabLookupBtn = document.getElementById("tab-merch-lookup");
+      const panelCart = document.getElementById("merch-tab-cart-panel");
+      const panelLookup = document.getElementById("merch-tab-lookup-panel");
+
+      function setDrawerTab(tab) {
+        const isLookup = merchReady && tab === "lookup";
+        tabCartBtn?.setAttribute("aria-selected", String(!isLookup));
+        tabLookupBtn?.setAttribute("aria-selected", String(isLookup));
+        if (tabCartBtn) {
+          tabCartBtn.classList.toggle("bg-[#FAF6EE]", !isLookup);
+          tabCartBtn.classList.toggle("text-[#4C042D]", !isLookup);
+          tabCartBtn.classList.toggle("text-[#130E12]/70", isLookup);
+        }
+        if (tabLookupBtn) {
+          tabLookupBtn.classList.toggle("bg-[#FAF6EE]", isLookup);
+          tabLookupBtn.classList.toggle("text-[#4C042D]", isLookup);
+          tabLookupBtn.classList.toggle("text-[#130E12]/70", !isLookup);
+        }
+        panelCart?.classList.toggle("hidden", isLookup);
+        panelLookup?.classList.toggle("hidden", !isLookup);
+      }
+
+      tabCartBtn?.addEventListener("click", () => setDrawerTab("cart"));
+      tabLookupBtn?.addEventListener("click", () => setDrawerTab("lookup"));
+      document.getElementById("btn-open-order-lookup")?.addEventListener("click", (e) => {
+        openCartDrawer(e.currentTarget);
+        setDrawerTab("lookup");
+        document.getElementById("ml-code")?.focus();
       });
 
-      // Checkout draft order generator
-      document.getElementById("merch-checkout-form")?.addEventListener("submit", (e) => {
+      let lastCreatedLookup = null;
+
+      // Render buyer lookup result + Pickup QR (ONLY when PAID + booth + ACTIVE)
+      function renderBuyerLookupOrder(order) {
+        const wrap = document.getElementById("ml-result");
+        if (!wrap) return;
+        const isPaid = order.paymentStatus === "PAID";
+        const isBooth = order.fulfillment === "booth";
+        const isCheckedIn = order.checkinStatus === "CHECKED_IN";
+        const isCancelled = order.orderStatus === "CANCELLED";
+
+        const payBadge = isCancelled
+          ? '<span class="px-2 py-0.5 rounded bg-rose-900/60 border border-rose-400/50 text-rose-100 text-[10px] font-extrabold uppercase">Đơn đã hủy</span>'
+          : isPaid
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-900/70 border border-emerald-400/60 text-emerald-100 text-[10px] font-extrabold uppercase">Đã xác nhận thanh toán</span>'
+            : '<span class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-300/60 text-amber-200 text-[10px] font-extrabold uppercase">Chờ xác nhận thanh toán</span>';
+
+        const itemsHtml = (order.items || []).map((it) => `
+          <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-[#E4DDCB]/15 last:border-b-0">
+            <div>
+              <strong class="text-[#FAF6EE]">${escHtml(it.name)}</strong>
+              <span class="block text-[11px] text-[#E4DDCB]/75">${escHtml(it.code)} · Size: <strong>${escHtml(it.size)}</strong> · SL: <strong>×${it.qty}</strong></span>
+            </div>
+            <span class="merch-num font-bold text-[#E19FC7] shrink-0">${fmtVND(it.lineTotal)}</span>
+          </div>
+        `).join("");
+
+        let qrBlock = "";
+        if (isCancelled) {
+          qrBlock = '<div class="p-3 rounded-lg bg-rose-950/80 border border-rose-400/40 text-xs text-rose-100">Đơn hàng này đã bị hủy và không còn hiệu lực nhận hàng.</div>';
+        } else if (!isBooth) {
+          qrBlock = `
+            <div class="p-3 rounded-lg bg-[#130E12]/65 border border-[#E4DDCB]/30 text-xs text-[#E4DDCB] space-y-1">
+              <p class="font-bold text-[#FAF6EE]">Đơn không áp dụng check-in tại booth</p>
+              <p class="text-[11px] text-[#E4DDCB]/75">Vui lòng liên hệ BTC để được hỗ trợ chuyển đổi sang nhận tại Booth Đêm nhạc 16/01/2027.</p>
+            </div>`;
+        } else if (!isPaid) {
+          qrBlock = window.ResolPayment.render(order);
+        } else if (isCheckedIn) {
+          qrBlock = `
+            <div class="p-3.5 rounded-lg bg-emerald-950/75 border border-emerald-400/55 text-xs text-emerald-100 space-y-1">
+              <p class="font-extrabold uppercase tracking-wider text-[11px] text-emerald-300">✓ Đã nhận hàng thành công tại Booth</p>
+              <p>Thời gian giao: <strong class="merch-num">${escHtml(order.checkedInAt || "")}</strong></p>
+              <p class="text-[11px] text-emerald-200/80">Mã QR này đã được sử dụng và khóa chống quét lại.</p>
+            </div>`;
+        } else if (order.pickupQrPayload && window.ResolQR) {
+          const svgHtml = window.ResolQR.renderSvg(order.pickupQrPayload, 210, "#130E12", "#FFFFFF");
+          qrBlock = `
+            <div class="p-4 rounded-xl bg-[#FAF6EE] text-[#130E12] border-2 border-[#E19FC7] text-center space-y-2.5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#4C042D] text-[#FAF6EE] text-[10px] font-extrabold uppercase tracking-wider">
+                <span>QR CHECK-IN ĐÊM NHẠC &amp; NHẬN MERCH · 16/01/2027</span>
+              </div>
+              <div id="ml-qr-svg-wrap" class="mx-auto w-[210px] h-[210px] p-2 rounded-lg bg-white border border-[#130E12]/20 shadow-sm flex items-center justify-center">${svgHtml}</div>
+              <p class="text-[11px] font-bold text-[#4C042D]">Xuất trình mã này cho BTC quét vào Đêm nhạc &amp; nhận Merch</p>
+              ${order.emailStatus && String(order.emailStatus).startsWith("SENT") ? `<p class="text-[10.5px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-400 rounded-lg px-2 py-1">✉ Email QR đã tự động gửi về ${escHtml(order.buyerEmailMasked || "")}</p>` : ""}
+              <p class="text-[10px] text-[#130E12]/70 leading-snug">Mã QR không phải QR thanh toán, không chứa SĐT/Email cá nhân và chỉ quét check-in 01 lần.</p>
+              <button type="button" id="btn-download-pickup-qr" class="merch-btn-dark w-full text-xs uppercase">Tải mã QR về máy (.svg)</button>
+            </div>`;
+        }
+
+        wrap.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#340417] text-[#FAF6EE] border-2 border-[#130E12] shadow-[4px_5px_0_#130E12] space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-[#E4DDCB]/75">Mã đơn hàng</p>
+                <p class="merch-num text-lg font-extrabold text-[#E19FC7]">${escHtml(order.orderCode)}</p>
+              </div>
+              ${payBadge}
+            </div>
+            <div class="text-xs text-[#E4DDCB]/90 space-y-0.5">
+              <p>Người đặt: <strong class="text-[#FAF6EE]">${escHtml(order.buyerName)}</strong> (${escHtml(order.buyerPhoneMasked || "")})</p>
+              <p>Hình thức: <strong class="text-[#FAF6EE]">${escHtml(order.fulfillmentLabel)}</strong></p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#130E12]/55 border border-[#E4DDCB]/25">
+              ${itemsHtml}
+              <div class="pt-2 mt-1 border-t border-dashed border-[#E4DDCB]/30 flex justify-between items-baseline text-xs">
+                <span class="uppercase font-bold text-[#E4DDCB]/80">Tổng thanh toán</span>
+                <strong class="merch-serif text-2xl text-[#E19FC7]">${fmtVND(order.grandTotal)}</strong>
+              </div>
+            </div>
+            ${qrBlock}
+          </div>`;
+        wrap.classList.remove("hidden");
+
+        document.getElementById("btn-download-pickup-qr")?.addEventListener("click", () => {
+          const svgEl = document.querySelector("#ml-qr-svg-wrap svg");
+          if (!svgEl) return;
+          const blob = new Blob([svgEl.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `RESOL2027-QR-NHAN-HANG-${order.orderCode}.svg`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      async function runBuyerLookup(code, phone) {
+        const errEl = document.getElementById("ml-error");
+        const resEl = document.getElementById("ml-result");
+        const btn = document.getElementById("btn-merch-lookup");
+        if (errEl) errEl.classList.add("hidden");
+        if (resEl) resEl.classList.add("hidden");
+        if (btn) btn.disabled = true;
+        try {
+          const res = await callMerchApi("lookup_order", "/orders/lookup", { orderCode: code, phone });
+          if (!res.ok || !res.data.order) {
+            if (errEl) {
+              errEl.textContent = (res.data && res.data.message) || "Không tìm thấy đơn hàng khớp thông tin.";
+              errEl.classList.remove("hidden");
+            }
+            return;
+          }
+          if (lastCreatedLookup?.orderCode === res.data.order.orderCode) {
+            document.getElementById("merch-order-result").classList.add("hidden");
+            document.getElementById("mor-payment").replaceChildren();
+          }
+          renderBuyerLookupOrder(res.data.order);
+        } catch (err) {
+          if (errEl) {
+            errEl.textContent = "Chưa thể tra cứu đơn. Vui lòng thử lại sau hoặc liên hệ BTC.";
+            errEl.classList.remove("hidden");
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      document.getElementById("merch-lookup-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = (document.getElementById("ml-code")?.value || "").trim().toUpperCase();
+        const phone = (document.getElementById("ml-phone")?.value || "").replace(/\s+/g, "");
+        runBuyerLookup(code, phone);
+      });
+
+      document.getElementById("btn-check-created-order")?.addEventListener("click", () => {
+        if (!lastCreatedLookup) return;
+        setDrawerTab("lookup");
+        const cEl = document.getElementById("ml-code");
+        const pEl = document.getElementById("ml-phone");
+        if (cEl) cEl.value = lastCreatedLookup.orderCode;
+        if (pEl) pEl.value = lastCreatedLookup.phone;
+        runBuyerLookup(lastCreatedLookup.orderCode, lastCreatedLookup.phone);
+      });
+
+      // Checkout order submission to persistent backend (server-recalculated pricing & unique code)
+      document.getElementById("merch-checkout-form")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const errEl = document.getElementById("mc-error");
+        const submitBtn = document.getElementById("btn-submit-merch-order");
         const name = (document.getElementById("mc-name")?.value || "").trim();
         const phone = (document.getElementById("mc-phone")?.value || "").replace(/\s+/g, "");
         const email = (document.getElementById("mc-email")?.value || "").trim();
-        const fulfillment = document.querySelector('input[name="mc-fulfillment"]:checked')?.value || "booth";
-        const address = (document.getElementById("mc-address")?.value || "").trim();
+        const fulfillment = "booth";
         const note = (document.getElementById("mc-note")?.value || "").trim();
 
         const fail = (msg) => {
@@ -4952,47 +5188,64 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         if (errEl) errEl.classList.add("hidden");
         if (!name || name.length < 2) return fail("Vui lòng nhập họ và tên đầy đủ.");
         if (!/^0\d{8,10}$/.test(phone)) return fail("Vui lòng nhập số điện thoại hợp lệ (bắt đầu bằng 0).");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Vui lòng nhập email hợp lệ để nhận mã đơn.");
-        if (fulfillment === "ship" && address.length < 8) return fail("Vui lòng nhập địa chỉ giao hàng chi tiết.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Vui lòng nhập email hợp lệ để nhận mã QR check-in.");
         if (!cart.length) return fail("Giỏ hàng đang trống.");
 
-        const rand = String(Math.floor(1000 + Math.random() * 9000));
-        const code = "RESOL27-M-" + rand;
-        const pre = isPreorderActive();
-        let total = 0;
-        const lines = cart.map((item) => {
-          const p = MERCH_PRODUCTS.find((x) => x.id === item.id);
-          if (!p) return "";
-          const unit = pre ? p.preorderPrice : p.regularPrice;
-          total += unit * item.qty;
-          return `- ${p.code} ${p.name}${item.size ? " (Size " + item.size + ")" : ""} × ${item.qty} = ${fmtVND(unit * item.qty)}`;
-        }).filter(Boolean);
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.querySelector("span:last-child").textContent = "Đang lưu đơn trên máy chủ...";
+        }
 
-        const syntax = `RESOL27 ${code} ${phone}`;
-        const fulfillText = fulfillment === "booth"
-          ? "Nhận tại booth Đêm Trao Giải RESOL 2027 (16/01/2027) · 0đ ship"
-          : `Giao hàng toàn quốc: ${address} (Phí giao hàng áp dụng khi BTC xác nhận đơn)`;
+        try {
+          const payload = {
+            name, phone, email, fulfillment, note,
+            items: cart.map((item) => ({ id: item.id, size: item.size || "", qty: Number(item.qty) }))
+          };
+          const res = await callMerchApi("create_order", "/orders", payload);
+          if (!res.ok || !res.data.order) {
+            return fail((res.data && res.data.message) || "Máy chủ từ chối đơn hàng. Vui lòng kiểm tra lại thông tin.");
+          }
 
-        lastOrderText = [
-          `ĐƠN ĐẶT MERCH RESOL 2027 (${pre ? "PRE-ORDER -10%" : "GIÁ CHÍNH THỨC"})`,
-          `Mã đơn: ${code}`,
-          `Họ tên: ${name}`,
-          `SĐT: ${phone} | Email: ${email}`,
-          `Nhận hàng: ${fulfillText}`,
-          note ? `Ghi chú: ${note}` : null,
-          `Sản phẩm:`,
-          ...lines,
-          `Tổng tạm tính: ${fmtVND(total)}`,
-          `Cú pháp CK: ${syntax}`
-        ].filter(Boolean).join("\n");
+          const order = res.data.order;
+          lastCreatedLookup = { orderCode: order.orderCode, phone };
+          const lines = (order.items || []).map((it) => `- ${it.code} ${it.name} (${it.size}) × ${it.qty} = ${fmtVND(it.lineTotal)}`);
+          lastOrderText = [
+            `ĐƠN ĐẶT MERCH RESOL 2027 (${order.pricingTier === "PREORDER_10" ? "PRE-ORDER -10%" : "GIÁ CHÍNH THỨC"})`,
+            `Mã đơn: ${order.orderCode}`,
+            `Trạng thái: CHỜ XÁC NHẬN THANH TOÁN`,
+            `Họ tên: ${order.buyerName}`,
+            `SĐT: ${phone} | Email: ${email}`,
+            `Nhận hàng: ${order.fulfillmentLabel}`,
+            order.note ? `Ghi chú: ${order.note}` : null,
+            `Sản phẩm:`,
+            ...lines,
+            `Tổng máy chủ xác thực: ${fmtVND(order.grandTotal)}`,
+            `Cú pháp CK: ${order.transferSyntax}`
+          ].filter(Boolean).join("\n");
 
-        document.getElementById("mor-code").textContent = code;
-        document.getElementById("mor-syntax").textContent = syntax;
-        document.getElementById("mor-total").textContent = fmtVND(total);
-        document.getElementById("mor-copy-feedback").classList.add("hidden");
-        const resBox = document.getElementById("merch-order-result");
-        resBox.classList.remove("hidden");
-        resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          document.getElementById("mor-code").textContent = order.orderCode;
+          document.getElementById("mor-fulfill").textContent = "Booth & Đêm nhạc 16/01 (Không nhận ship)";
+          document.getElementById("mor-payment").innerHTML = window.ResolPayment.render(order);
+          document.getElementById("mor-total").textContent = fmtVND(order.grandTotal);
+          document.getElementById("mor-copy-feedback").classList.add("hidden");
+
+          // Clear cart after server persisted the order, while keeping confirmation card visible!
+          cart = [];
+          saveCart(cart);
+          syncBadges();
+          renderCart();
+          document.getElementById("cart-empty-state")?.classList.add("hidden");
+          const resBox = document.getElementById("merch-order-result");
+          resBox.classList.remove("hidden");
+          resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (err) {
+          fail("Chưa nhận được xác nhận đơn. Đừng chuyển khoản. Hãy liên hệ BTC trước khi đặt lại.");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.querySelector("span:last-child").textContent = "Xác nhận đặt Merch";
+          }
+        }
       });
 
       document.getElementById("btn-copy-order")?.addEventListener("click", async () => {

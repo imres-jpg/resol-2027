@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="vi"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RESOL 2027 | Thiệp giám khảo</title>
+<style>body{margin:0;background:radial-gradient(ellipse at 14% 18%,#ad536377,transparent 50%),radial-gradient(ellipse at 90% 84%,#c9955766,transparent 46%),#32162b url("assets/brand/global-felt-bg.webp") center/cover;color:wheat;display:grid;place-content:center;min-height:100dvh}body>a{color:inherit;font:20px Georgia,serif}/* RESOL correspondence — the pocket and sheet share a 1024 x 1536 print. */
+#jury-modal.hidden{display:none}
+#jury-modal.flex{display:flex}
+#jury-modal{position:fixed;inset:0;z-index:150;overflow:auto;overscroll-behavior:contain;padding:6px;box-sizing:border-box;color:#ffead0;font:14px/1.3 Arial,sans-serif}
+#jury-modal button{cursor:pointer;background:none;border:0;color:inherit;padding:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;letter-spacing:.02em;font:inherit}
+#jury-modal button:hover{color:white;text-shadow:0 0 12px #ffce80}
+#jury-modal button:focus-visible{outline:2px solid #ffdf94;outline-offset:1px}
+#jury-modal [hidden]{display:none!important}
+.j42-box{margin:auto;width:min(100%,590px,max(345px,calc((100dvh - 108px) / 1.5)));flex:none}
+.j42-tools{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:46px;font-size:13px}
+.j42-tools button{min-width:38px;touch-action:manipulation}.j42-tools button>*{pointer-events:none}
+.j42-tools svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.j42-tools small{font-size:11px;letter-spacing:.16em;color:#edcfaa}
+#jury-envelope-root{position:relative;container-type:inline-size;aspect-ratio:2/3;isolation:isolate;--art:url('assets/jury/letter.png');perspective:1000px}
+.j42-print,.j42-pocket,.j42-lid{position:absolute;inset:0;background:var(--art) center/100% 100% no-repeat}
+.j42-print{color:#46161a;text-align:center;font-family:'Times New Roman',serif;clip-path:url(#j42-sheet-edge)}
+.j42-pocket{clip-path:url(#j42-pocket-edge);pointer-events:none}
+.j42-lid{clip-path:polygon(2.4% 49.4%,97% 49.4%,50% 82%);transform-origin:50% 49.4%;background-position:38% 93%;background-size:180% 700%;background-color:#68000c;backface-visibility:hidden;pointer-events:none}
+.j42-stamp{position:absolute;inset:0;background:var(--art) center/100% 100%;clip-path:ellipse(10.3% 7% at 50% 78.4%);pointer-events:none}
+.j42-print,.j42-pocket,.j42-lid,.j42-stamp{transition:transform .7s cubic-bezier(.2,.8,.25,1),opacity .48s}
+#jury-envelope-root:is([data-env-state=sealed],[data-env-state=opening]) .j42-print{opacity:0;transform:translateY(29%) scale(.86)}
+#jury-envelope-root:not([data-env-state=sealed]) .j42-lid{transform:rotateX(165deg);transition-duration:.58s}
+#jury-envelope-root:not([data-env-state=sealed]) .j42-stamp{opacity:0;transform:translateY(-6%);transition-duration:.24s}
+#jury-envelope-root:is([data-env-state=sealed],[data-env-state=opening]) .j42-scene{transform:translateY(-21%)}
+.j42-scene{position:absolute;inset:0;transition:transform .72s cubic-bezier(.22,.85,.28,1);perspective:1200px}
+#jury-envelope-root[data-env-state=sealed] .j42-scene *{transition:none}
+#jury-envelope-root[data-env-state=sealed] .j42-scene{transition:none}
+#jury-modal #btn-break-seal{position:absolute;inset:49% 3% 5%;width:94%}
+#jury-envelope-root:not([data-env-state=sealed]) #btn-break-seal{display:none}
+.j42-heading{position:absolute;inset:5.7% 29% 78%;display:flex;justify-content:center}
+.j42-heading img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.j42-copy{position:absolute;inset:23% 16% 46% 15%;display:flex;align-items:center;border-block:1px solid #ac833e70;padding:1.7cqw 0;box-sizing:border-box}
+#jury-modal-message{width:100%;flex:none;font:400 max(13px,3.38cqw)/1.42 "RESOL Vietnamese",Arial,sans-serif;overflow-wrap:anywhere;text-align:left;color:#391818}
+#jury-modal-message p{margin:0;font:inherit;color:inherit}
+#jury-modal-message p+p{margin-top:1.2cqw}
+#jury-modal-message p:first-child::first-letter{color:#770e1c;font-weight:bold}
+.j42-sign{position:absolute;top:55.8%;left:21%;right:21%;color:#751320}
+#jury-modal-badge{font:normal 2.45cqw/1.3 Arial,sans-serif;letter-spacing:.2em}
+#jury-modal-name{font:italic 5.7cqw/1.3 'Times New Roman',serif;color:inherit;margin:.4cqw 0 0;letter-spacing:-.03em}
+.j42-brand{position:absolute;inset:auto 0 7.3%;color:#f9dbac;text-align:center;font:3.2cqw/1.2 Georgia,serif;letter-spacing:.22em;text-shadow:0 1px 3px #320000}
+.j42-turn{position:absolute;top:74%;left:7%;right:7%;display:flex;align-items:center;justify-content:space-between;font-size:max(12px,3.1cqw);color:#ffe7c0}
+#j42-page{position:absolute;top:-13cqw;left:40%;width:20%;text-align:center;color:#82551e;font:italic 3cqw Georgia,serif}
+
+#jury-envelope-root[data-env-state=opening] .j42-pocket{background-color:#69000c}
+#jury-envelope-root:is([data-env-state=sealed],[data-env-state=opening]) .j42-scene:before{content:"";position:absolute;inset:49.4% 3% 5% 2.4%;background:linear-gradient(#47000b,#94000e);box-shadow:0 18px 32px #0006}
+
+#jury-modal .j42-turn button{min-width:19cqw;border-bottom:1px solid #eac69570}
+.j42-turn button:disabled{visibility:hidden}
+#jury-envelope-root:not([data-env-state=open]) .j42-turn{visibility:hidden}
+#jury-envelope-root[data-view=poster] .j42-scene,#jury-envelope-root[data-view=letter] #jury-modal-img{display:none}
+#jury-modal-img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+@media(prefers-reduced-motion:reduce){#jury-envelope-root *{transition:none!important}}
+
+</style>
+<link rel="stylesheet" href="assets/jury/thiep-motion.css">
+<a href="./index.html#ban-giam-khao">RESOL 2027 · Ban giám khảo</a>
+<!-- RESOL | Jury & special guest correspondence -->
+<div id="jury-modal" role="dialog" aria-modal="true" aria-labelledby="jury-modal-sender" class="hidden">
+  <div class="j42-box">
+    <div class="j42-tools">
+      <button id="btn-jury-replay" type="button" aria-label="Mở lại thiệp" title="Mở lại thiệp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+      <button id="btn-jury-flip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-6 5 6 3-3 5 5"/></svg><span id="jury-flip-label">Xem thiệp gốc</span></button>
+      <button id="btn-jury-close" type="button" aria-label="Đóng thiệp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+    </div>
+    <div id="jury-envelope-root" data-env-state="sealed" data-view="letter">
+      <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+        <defs>
+          <!-- Paths follow the stationery edges in the original 1024 x 1536 layout. -->
+          <clipPath id="j42-sheet-edge" clipPathUnits="objectBoundingBox">
+            <path transform="scale(.0009765625 .000651041667)" d="M114 845V316L81 362L56 302L104 235Q34 239 53 188L67 159Q80 146 116 171L137 191L165 189Q178 163 208 154L216 141Q273 141 311 110Q343 78 402 84C459 22 567 23 627 84Q679 79 711 109Q751 142 810 141Q837 194 890 199L890 854L518 1214Z"/>
+          </clipPath>
+          <clipPath id="j42-pocket-edge" clipPathUnits="objectBoundingBox">
+            <path transform="scale(.0009765625 .000651041667)" d="M25 762Q71 783 114 829L425 1133Q438 1120 454 1118Q483 1087 522 1095Q553 1107 567 1110L596 1133L893 842Q948 783 991 762L991 1461H25Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="j42-scene">
+        <article class="j42-print">
+          <div class="j42-heading"><img src="assets/brand/resol-logo-dark.webp" alt="RESOL"></div>
+          <div class="j42-copy"><div id="jury-modal-message" aria-live="polite"></div></div>
+          <div class="j42-sign" id="jury-modal-sender">
+            <span id="jury-modal-badge"></span>
+            <h3 id="jury-modal-name"></h3>
+          </div>
+        </article>
+        <div class="j42-pocket" aria-hidden="true"></div>
+        <div class="j42-lid" aria-hidden="true"></div>
+        <div class="j42-stamp" aria-hidden="true"></div>
+        <div class="j42-brand">RESOL · 2027</div>
+        <button type="button" id="btn-break-seal" aria-label="Mở phong bì"></button>
+        <div class="j42-turn" hidden>
+          <button type="button" id="j42-back">‹ Đọc lại</button>
+          <span id="j42-page" aria-live="polite"></span>
+          <button type="button" id="j42-more">Đọc tiếp ›</button>
+        </div>
+      </div>
+      <img id="jury-modal-img" alt="">
+    </div>
+    <div class="j42-tools">
+      <button id="btn-jury-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>Thiệp trước</button>
+      <small id="jury-modal-counter"></small>
+      <button id="btn-jury-next" type="button">Thiệp sau<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const JURY_PROFILES = [
+      {
+        id: "hung-cuong",
+        badge: "GIÁM KHẢO",
+        badgeTone: "paper",
+        name: "Hùng Cường",
+        role: "Leader / Drummer · Màu Nước Band & Picker Band",
+        cutout: "assets/jury/hung-cuong-cutout.webp",
+        cutoutAlt: "Giám khảo Hùng Cường - Leader/Drummer Màu Nước Band & Picker Band",
+        cardBackImage: "assets/jury/hung-cuong-quote.webp",
+        cardBackAlt: "Thiệp đôi lời gửi đến các ban nhạc của Giám khảo Hùng Cường",
+        sectionLabel: "Thiệp lời chúc gửi đến các ban nhạc",
+        paragraphs: [
+          "Đánh đúng chưa chắc đã hay. Đánh hay thì chắc chắn đúng. Trong âm nhạc, tôi vẫn hay nói với mọi người như vậy. Đúng ở đây trước hết là đúng kỹ thuật. Nhưng còn phải đúng cảm xúc, đúng sắc thái, vào đúng lúc, và biết mình đang giữ phần nào trong cả ban. Khi chơi trong ban nhạc, bạn chơi được bao nhiêu nốt không quan trọng lắm. Cái quan trọng là bạn chọn nốt nào để cả bài hay lên. Một ban nhạc hay chưa chắc đã gom toàn những tay chơi giỏi nhất. Thường thì đó là những người biết nghe nhau và biết đẩy chỗ mạnh của nhau lên.",
+          "Đến RESOL 2027, tôi vẫn mong được xem những phần trình diễn chắc tay về kỹ thuật. Nhưng điều tôi chờ hơn là được nghe cá tính thật và ý tưởng riêng của từng ban, và thấy các thành viên thực sự đang chơi cùng nhau. Hãy chơi bằng hiểu biết và cảm xúc của mình. Và nhớ rằng bạn có trách nhiệm với những người đang chơi bên cạnh. Trở thành một nhạc công giỏi là tốt rồi. Nhưng hãy cố làm người mà những nhạc công giỏi khác luôn muốn được chơi cùng."
+        ]
+      },
+      {
+        id: "kent-tran",
+        badge: "GIÁM KHẢO",
+        badgeTone: "paper",
+        name: "Kent Trần",
+        role: "Music Producer",
+        cutout: "assets/jury/kent-tran-cutout.webp",
+        cutoutAlt: "Giám khảo Kent Trần - Music Producer",
+        cardBackImage: "assets/jury/kent-tran-quote.webp",
+        cardBackAlt: "Thiệp đôi lời gửi đến các ban nhạc của Giám khảo Kent Trần",
+        sectionLabel: "Thiệp lời chúc gửi đến các ban nhạc",
+        paragraphs: [
+          "Tôi luôn mong muốn âm nhạc được lan toả đến với tất cả mọi người, vì vậy những cuộc thi về âm nhạc bất kể quy mô có lớn hay nhỏ đều thực sự có ý nghĩa. Những nguồn năng lượng nhiệt huyết của các bạn sinh viên mang đến cùng với âm nhạc sẽ là điều rất tuyệt vời. Tôi mong sẽ được đón nghe và xem thật nhiều tiết mục biểu diễn hay tại RESOL 2027."
+        ]
+      },
+      {
+        id: "trianglory",
+        badge: "GIÁM KHẢO",
+        badgeTone: "paper",
+        name: "Trianglory",
+        role: "Music Producer, Musician, Singer and Guitarist",
+        cutout: "assets/jury/trianglory-cutout.webp",
+        cutoutAlt: "Giám khảo Trianglory - Music Producer, Musician, Singer and Guitarist",
+        cardBackImage: "assets/jury/trianglory-quote.webp",
+        cardBackAlt: "Thiệp đôi lời gửi đến các ban nhạc của Giám khảo Trianglory",
+        sectionLabel: "Thiệp lời chúc gửi đến các ban nhạc",
+        paragraphs: [
+          "Mình tin rằng mỗi ban nhạc đều có một câu chuyện riêng để kể và một màu sắc âm nhạc xứng đáng được lắng nghe. Đừng quá áp lực phải trở nên khác biệt hay chứng minh mình giỏi hơn bất kỳ ai. Hãy cứ chân thành với âm nhạc mình lựa chọn, tin tưởng những người đồng hành và tận hưởng từng khoảnh khắc được đứng trên sân khấu.",
+          "Một cuộc thi có thể mang đến giải thưởng, nhưng điều quý giá hơn là những trải nghiệm, những kết nối và sự trưởng thành mà các bạn có được sau mỗi lần biểu diễn. Hãy cứ chơi hết mình, bởi đôi khi, điều khiến âm nhạc chạm đến người nghe không nằm ở việc các bạn hoàn hảo đến đâu, mà ở việc các bạn đã chân thành với nó như thế nào.",
+          "Chúc các bạn luôn giữ được ngọn lửa đam mê và tìm thấy tiếng nói riêng của mình trên hành trình âm nhạc!"
+        ]
+      },
+      {
+        id: "nguyen-cuong",
+        badge: "GIÁM KHẢO",
+        badgeTone: "paper",
+        name: "Nguyễn Cường",
+        role: "Guitar Teacher, Producer, Sound Engineer",
+        cutout: "assets/jury/nguyen-cuong-cutout.webp",
+        cutoutAlt: "Giám khảo Nguyễn Cường - Guitar Teacher, Producer, Sound Engineer",
+        cardBackImage: "assets/jury/nguyen-cuong-quote.webp",
+        cardBackAlt: "Thiệp đôi lời gửi đến các ban nhạc của Giám khảo Nguyễn Cường",
+        sectionLabel: "Thiệp lời chúc gửi đến các ban nhạc",
+        paragraphs: [
+          "Anh rất cảm ơn các bạn đã dành sự quan tâm và tin tưởng gửi lời mời đến anh. Anh vui vẻ nhận lời tham gia với vai trò Ban Giám khảo trên tinh thần đồng hành, ủng hộ và góp một phần nhỏ vào việc thúc đẩy, phát triển phong trào âm nhạc trong cộng đồng học sinh, sinh viên.",
+          "Hơn hết, anh cũng hy vọng rằng thông qua chương trình, chúng ta sẽ có cơ hội phát hiện thêm nhiều tài năng âm nhạc, tìm thấy những nhân tố triển vọng và những hạt giống mới cho phong trào các ban nhạc sinh viên, để từ đó các bạn có thêm động lực, cơ hội và không gian phát triển đam mê của mình."
+        ]
+      },
+      {
+        id: "fuquan",
+        badge: "SPECIAL GUEST",
+        badgeTone: "rose",
+        name: "Fuquan",
+        role: "Special Guest · Đêm Trao Giải 15–16/01/2027",
+        cutout: "assets/jury/fuquan-cutout.webp",
+        cutoutAlt: "Khách mời đặc biệt Fuquan - Special Guest RESOL 2027",
+        cardBackImage: "assets/jury/fuquan.webp",
+        cardBackAlt: "Poster khách mời đặc biệt Fuquan - RESOL 2027",
+        sectionLabel: "Thiệp mời khách mời đặc biệt",
+        paragraphs: [
+          "Khách mời biểu diễn đặc biệt tại Đêm Trao Giải Cuộc Thi Ban Nhạc Độc Lập – RESOL 2027 (15–16/01/2027). Cùng đón chờ màn trình diễn bùng nổ mang đậm tinh thần 'You don't have to be loud to be heard' trên sân khấu live của RESOL 2027!"
+        ]
+      }
+    ];
+
+    const juryModal = document.getElementById("jury-modal");
+    const juryEnvelopeRoot = document.getElementById("jury-envelope-root");
+    const juryBreakSealBtn = document.getElementById("btn-break-seal");
+    const juryReplayBtn = document.getElementById("btn-jury-replay");
+    const juryFlipBtn = document.getElementById("btn-jury-flip");
+    const juryFlipLabel = document.getElementById("jury-flip-label");
+    const juryCloseBtn = document.getElementById("btn-jury-close");
+    const juryPrevBtn = document.getElementById("btn-jury-prev");
+    const juryNextBtn = document.getElementById("btn-jury-next");
+    const juryImg = document.getElementById("jury-modal-img");
+    let currentJuryIndex = 0;
+    let isJuryPosterView = false;
+    let lastJuryOpener = null;
+    let envelopeTimers = [];
+
+    function replayCardPop(el) {
+      if (!el) return;
+      el.classList.remove("card-pop-enter");
+      void el.offsetWidth;
+      el.classList.add("card-pop-enter");
+    }
+
+    function clearEnvelopeTimers() {
+      while (envelopeTimers.length > 0) {
+        clearTimeout(envelopeTimers.pop());
+      }
+    }
+
+    function isMotionReduced() {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function setJuryPosterView(showPoster) {
+      isJuryPosterView = Boolean(showPoster);
+      if (juryEnvelopeRoot) {
+        juryEnvelopeRoot.setAttribute("data-view", isJuryPosterView ? "poster" : "letter");
+      }
+      if (juryFlipBtn) juryFlipBtn.setAttribute("aria-pressed", String(isJuryPosterView));
+      if (juryFlipLabel) juryFlipLabel.textContent = isJuryPosterView ? "Quay lại lá thư" : "Xem ảnh thiệp gốc";
+    }
+
+    function triggerEnvelopeOpen() {
+      if (!juryEnvelopeRoot) return;
+      const curState = juryEnvelopeRoot.getAttribute("data-env-state");
+      if (curState !== "sealed") return;
+      clearEnvelopeTimers();
+      if (isMotionReduced()) {
+        juryEnvelopeRoot.setAttribute("data-env-state", "open");
+        return;
+      }
+      juryEnvelopeRoot.setAttribute("data-env-state", "opening");
+      const pullTimer = setTimeout(() => {
+        juryEnvelopeRoot?.setAttribute("data-env-state", "pulling");
+      }, 460);
+      const openTimer = setTimeout(() => {
+        juryEnvelopeRoot?.setAttribute("data-env-state", "open");
+      }, 1080);
+      envelopeTimers.push(pullTimer, openTimer);
+    }
+
+    function startEnvelopeSequence({ immediate = false } = {}) {
+      if (!juryEnvelopeRoot) return;
+      clearEnvelopeTimers();
+      setJuryPosterView(false);
+      if (immediate || isMotionReduced()) {
+        juryEnvelopeRoot.setAttribute("data-env-state", "open");
+        return;
+      }
+      // Force clean restart of CSS animations when replaying or switching judge
+      juryEnvelopeRoot.setAttribute("data-env-state", "sealed");
+      void juryEnvelopeRoot.offsetWidth;
+      const autoOpenTimer = setTimeout(() => {
+        triggerEnvelopeOpen();
+      }, 520);
+      envelopeTimers.push(autoOpenTimer);
+    }
+
+    const letterBody = document.getElementById("jury-modal-message");
+    const pageBack = document.getElementById("j42-back");
+    const pageMore = document.getElementById("j42-more");
+    const pageCount = document.getElementById("j42-page");
+    let letterPages = [], pageIndex = 0;
+
+    function writeLetter(lines) {
+      letterBody.replaceChildren(...lines.map(line => {
+        const para = document.createElement("p");
+        para.textContent = line;
+        return para;
+      }));
+    }
+
+    function turnPage(index) {
+      pageIndex = Math.min(Math.max(0,index),letterPages.length - 1);
+      writeLetter(letterPages[pageIndex]);
+
+      pageBack.parentElement.hidden = letterPages.length < 2;
+      pageCount.textContent = (pageIndex + 1) + " / " + letterPages.length;
+      pageBack.disabled = pageIndex === 0;
+      pageMore.disabled = pageIndex === letterPages.length - 1;
+    }
+
+    // Measure the natural text height, including margins, inside the printable area.
+    function paginateLetter(index = 0) {
+      if (!letterBody.clientWidth) return;
+      const box = letterBody.parentElement;
+      const style = getComputedStyle(box);
+      const available = box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 1;
+      const fits = lines => {
+        writeLetter(lines);
+        return letterBody.offsetHeight <= available;
+      };
+      letterPages = [];
+      let page = [];
+      for (const paragraph of JURY_PROFILES[currentJuryIndex].paragraphs) {
+        let first = true;
+        for (const sentence of paragraph.split(/(?<=[.!?])\s+/)) {
+          const trial = page.slice();
+          if (first || !page.length) trial.push(sentence);
+          else trial[trial.length - 1] += " " + sentence;
+          first = false;
+          if (fits(trial)) {
+            page = trial;
+            continue;
+          }
+          if (page.length) letterPages.push(page);
+          // Split only sentences longer than a full page, on word boundaries.
+          const words = sentence.split(/\s+/);
+          while (words.length && !fits([words.join(" ")])) {
+            let lo = 1, hi = words.length;
+            while (hi - lo > 1) {
+              const mid = Math.floor((lo + hi) / 2);
+              if (fits([words.slice(0, mid).join(" ")])) lo = mid;
+              else hi = mid;
+            }
+            letterPages.push([words.splice(0, lo).join(" ")]);
+          }
+          page = words.length ? [words.join(" ")] : [];
+        }
+      }
+      if (page.length) letterPages.push(page);
+      // Move a sentence to a short last page if both sides read more evenly.
+      const length = lines => lines.join(" ").length;
+      for (let i = letterPages.length - 1; i > 0; --i) {
+        const prev = letterPages[i - 1], next = letterPages[i];
+        const last = prev.at(-1).split(/(?<=[.!?])\s+/);
+        const sentence = last.pop();
+        if (length(prev) - length(next) <= sentence.length) continue;
+        const trial = next.slice();
+        if (last.length) trial[0] = sentence + " " + trial[0];
+        else trial.unshift(sentence);
+        if (!fits(trial)) continue;
+        prev.pop();
+        if (last.length) prev.push(last.join(" "));
+        letterPages[i] = trial;
+      }
+      turnPage(index);
+    }
+
+    pageBack.addEventListener("click", () => {
+      turnPage(pageIndex - 1);
+      if (pageBack.disabled) pageMore.focus({preventScroll:true});
+    });
+    pageMore.addEventListener("click", () => {
+      turnPage(pageIndex + 1);
+      if (pageMore.disabled) pageBack.focus({preventScroll:true});
+    });
+    new ResizeObserver(() => paginateLetter(pageIndex)).observe(letterBody.parentElement);
+
+    document.fonts.load('400 16px "RESOL Vietnamese"', "Nguyễn Cường – RESOL").then(() => paginateLetter(pageIndex), () => paginateLetter(pageIndex));
+
+    function renderJuryModal(index, { immediate = false } = {}) {
+      currentJuryIndex = (index + JURY_PROFILES.length) % JURY_PROFILES.length;
+      const p = JURY_PROFILES[currentJuryIndex];
+      document.getElementById("jury-modal-badge").textContent = p.badge;
+      document.getElementById("jury-modal-name").textContent = p.name;
+      document.getElementById("jury-modal-counter").textContent = String(currentJuryIndex + 1).padStart(2, "0") + " / " + String(JURY_PROFILES.length).padStart(2,"0");
+      juryImg.src = p.cardBackImage;
+      juryImg.alt = p.cardBackAlt;
+      startEnvelopeSequence({ immediate });
+      paginateLetter();
+    }
+
+
+    function openJuryModal(id, opener) {
+      if (!juryModal) return;
+      const idx = JURY_PROFILES.findIndex((x) => x.id === id);
+      if (idx === -1) return;
+      lastJuryOpener = opener || document.activeElement;
+      juryModal.classList.remove("hidden");
+      juryModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      renderJuryModal(idx);
+      juryCloseBtn?.focus();
+    }
+
+    function closeJuryModal() {
+      if (!juryModal || juryModal.classList.contains("hidden")) return;
+      clearEnvelopeTimers();
+      juryModal.classList.add("hidden");
+      juryModal.classList.remove("flex");
+      document.body.style.overflow = "";
+      setJuryPosterView(false);
+      if (lastJuryOpener && typeof lastJuryOpener.focus === "function") {
+        lastJuryOpener.focus();
+      }
+    }
+
+    document.querySelectorAll("[data-jury-open]").forEach((btn) => {
+      btn.addEventListener("click", () => openJuryModal(btn.getAttribute("data-jury-open"), btn));
+    });
+    juryBreakSealBtn?.addEventListener("click", triggerEnvelopeOpen);
+    juryReplayBtn?.addEventListener("click", () => startEnvelopeSequence());
+    juryFlipBtn?.addEventListener("click", () => {
+      clearEnvelopeTimers();
+      const nextPoster = !isJuryPosterView;
+      setJuryPosterView(nextPoster);
+      if (!nextPoster && juryEnvelopeRoot) {
+        juryEnvelopeRoot.setAttribute("data-env-state", "open");
+      }
+    });
+    juryPrevBtn?.addEventListener("click", () => renderJuryModal(currentJuryIndex - 1));
+    juryNextBtn?.addEventListener("click", () => renderJuryModal(currentJuryIndex + 1));
+    juryCloseBtn?.addEventListener("click", closeJuryModal);
+    juryModal?.addEventListener("click", (evt) => {
+      if (evt.target === juryModal) closeJuryModal();
+    });
+    document.addEventListener("keydown", (evt) => {
+      if (!juryModal || juryModal.classList.contains("hidden")) return;
+      if (evt.key === "Escape") {
+        evt.preventDefault();
+        closeJuryModal();
+      } else if (evt.key === "ArrowLeft") {
+        renderJuryModal(currentJuryIndex - 1);
+      } else if (evt.key === "ArrowRight") {
+        renderJuryModal(currentJuryIndex + 1);
+      } else if (evt.key === "Tab") {
+        const focusables = Array.from(juryModal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (evt.shiftKey && document.activeElement === first) {
+          evt.preventDefault();
+          last.focus();
+        } else if (!evt.shiftKey && document.activeElement === last) {
+          evt.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+
+openJuryModal(JURY_PROFILES.find(p=>'#'+p.id === location.hash)?.id || JURY_PROFILES[0].id);
+</script></html>

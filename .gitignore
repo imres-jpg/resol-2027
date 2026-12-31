@@ -1,0 +1,5 @@
+server/data/*
+!server/data/.gitkeep
+server/.env
+__pycache__/
+*.pyc
