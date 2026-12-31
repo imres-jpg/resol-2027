@@ -530,6 +530,252 @@ body#top::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60
 #merch-cart-drawer.is-open #merch-cart-panel{transform:translateX(0);}
 #merch-cart-panel{transform:translateX(100%);transition:transform 280ms cubic-bezier(0.22,1,0.36,1);}
 
+/* ============================================================================
+   v39: INTERACTIVE 3D DARK-STAGE MERCH SHOWCASE & FULL COMBO FLATLAY
+   ============================================================================ */
+.merch-poster-stage{
+  position:relative;
+  background:radial-gradient(circle at 50% 8%, rgba(180,101,149,0.18) 0%, rgba(52,4,23,0) 48%),
+             linear-gradient(180deg, #340417 0%, #3F0620 46%, #340417 100%);
+  border:2px solid rgba(228,221,203,0.42);
+  border-radius:22px;
+  box-shadow:0 28px 72px rgba(10,2,14,0.72), 7px 8px 0 #130E12;
+  overflow:hidden;
+}
+.merch-stage-corner-tl{position:absolute;top:0;left:0;width:128px;height:auto;transform:scaleX(-1);opacity:0.68;pointer-events:none;z-index:2;}
+.merch-stage-corner-tr{position:absolute;top:0;right:0;width:128px;height:auto;opacity:0.68;pointer-events:none;z-index:2;}
+.merch-stage-corner-bl{position:absolute;bottom:0;left:0;width:112px;height:auto;opacity:0.42;pointer-events:none;z-index:1;}
+@media (max-width:639px){
+  .merch-stage-corner-tl,.merch-stage-corner-tr{width:76px;opacity:0.52;}
+  .merch-stage-corner-bl{width:64px;opacity:0.32;}
+}
+
+.merch-stage-band{
+  position:relative;
+  background:linear-gradient(180deg, rgba(52,4,23,0.18) 0%, rgba(124,24,78,0.28) 50%, rgba(52,4,23,0.22) 100%);
+  overflow:visible;
+}
+.merch-stage-band::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("assets/merch/stage-sketches.webp") center/cover no-repeat;
+  opacity:0.24;
+  mix-blend-mode:screen;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Interactive 3D Floating Merch Item */
+.merch-3d-item{
+  position:relative;
+  z-index:2;
+  perspective:950px;
+  background:transparent;
+  border:0;
+  padding:8px 8px 6px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  width:100%;
+  outline:none;
+}
+.merch-3d-item:hover,.merch-3d-item:focus-visible{z-index:15;}
+.merch-3d-item:focus-visible .merch-stage-price-pill{
+  outline:2px solid #E4DDCB;
+  outline-offset:3px;
+}
+
+.merch-3d-stage{
+  position:relative;
+  width:100%;
+  max-width:440px;
+  height:270px;
+  transform-style:preserve-3d;
+  transition:transform 280ms cubic-bezier(0.22,1,0.36,1);
+  transform:rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)) scale(var(--sc, 1));
+  will-change:transform;
+}
+@media (max-width:639px){
+  .merch-3d-stage{height:220px;max-width:340px;}
+}
+
+.merch-3d-glow{
+  position:absolute;
+  inset:8% 10%;
+  border-radius:9999px;
+  background:radial-gradient(circle, rgba(225,159,199,0.52) 0%, rgba(180,101,149,0.18) 48%, rgba(52,4,23,0) 74%);
+  opacity:0;
+  transition:opacity 280ms ease;
+  pointer-events:none;
+  transform:translateZ(-18px);
+}
+.merch-3d-item:hover .merch-3d-glow,
+.merch-3d-item:focus-visible .merch-3d-glow{opacity:0.9;}
+
+.merch-piece-front,.merch-piece-back,.merch-piece-single{
+  position:absolute;
+  height:auto;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  filter:drop-shadow(0 18px 24px rgba(10,2,14,0.68));
+  transition:transform 320ms cubic-bezier(0.22,1,0.36,1), filter 320ms ease;
+}
+.merch-3d-item:hover .merch-piece-front,
+.merch-3d-item:hover .merch-piece-single,
+.merch-3d-item:focus-visible .merch-piece-front,
+.merch-3d-item:focus-visible .merch-piece-single{
+  filter:drop-shadow(0 28px 34px rgba(10,2,14,0.85)) drop-shadow(0 0 18px rgba(225,159,199,0.28));
+}
+
+/* RS-01 Raglan layered pair */
+.merch-3d-rs01 .merch-piece-front{left:4%;top:5%;width:55%;transform:translateZ(10px) rotate(-3deg);z-index:2;}
+.merch-3d-rs01 .merch-piece-back{right:4%;top:11%;width:51%;transform:translateZ(2px) rotate(4deg);z-index:1;}
+.merch-3d-rs01:hover .merch-piece-front,.merch-3d-rs01:focus-visible .merch-piece-front{transform:translateZ(36px) translate(-6px,-8px) rotate(-5deg);}
+.merch-3d-rs01:hover .merch-piece-back,.merch-3d-rs01:focus-visible .merch-piece-back{transform:translateZ(14px) translate(8px,-3px) rotate(7deg);}
+
+/* RS-03 Bandana layered square + triangle */
+.merch-3d-rs03 .merch-piece-back{left:8%;top:2%;width:56%;transform:translateZ(2px) rotate(-5deg);z-index:1;}
+.merch-3d-rs03 .merch-piece-front{right:4%;bottom:5%;width:50%;transform:translateZ(12px) rotate(5deg);z-index:2;}
+.merch-3d-rs03:hover .merch-piece-front,.merch-3d-rs03:focus-visible .merch-piece-front{transform:translateZ(38px) translate(6px,-6px) rotate(7deg);}
+.merch-3d-rs03:hover .merch-piece-back,.merch-3d-rs03:focus-visible .merch-piece-back{transform:translateZ(12px) translate(-5px,-3px) rotate(-7deg);}
+
+/* RS-02 Washed Cap front + back */
+.merch-3d-rs02 .merch-piece-front{left:6%;bottom:4%;width:52%;transform:translateZ(12px) rotate(-2deg);z-index:2;}
+.merch-3d-rs02 .merch-piece-back{right:6%;top:9%;width:49%;transform:translateZ(2px) rotate(3deg);z-index:1;}
+.merch-3d-rs02:hover .merch-piece-front,.merch-3d-rs02:focus-visible .merch-piece-front{transform:translateZ(38px) translate(-6px,-8px) rotate(-5deg);}
+.merch-3d-rs02:hover .merch-piece-back,.merch-3d-rs02:focus-visible .merch-piece-back{transform:translateZ(14px) translate(8px,-2px) rotate(6deg);}
+
+/* RS-04 Heart Keychain single */
+.merch-3d-rs04 .merch-piece-single{left:50%;top:50%;width:54%;max-height:235px;transform:translate(-50%,-50%) translateZ(14px) rotate(-5deg);z-index:2;}
+.merch-3d-rs04:hover .merch-piece-single,.merch-3d-rs04:focus-visible .merch-piece-single{transform:translate(-50%,-54%) translateZ(42px) scale(1.07) rotate(-1deg);}
+
+.merch-3d-hint{
+  position:absolute;
+  left:50%;
+  bottom:4px;
+  transform:translate(-50%, 6px) translateZ(48px);
+  padding:4px 12px;
+  border-radius:9999px;
+  background:rgba(19,14,18,0.92);
+  border:1px solid rgba(225,159,199,0.65);
+  color:#FAF6EE;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.03em;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 220ms ease, transform 220ms cubic-bezier(0.22,1,0.36,1);
+  z-index:5;
+}
+.merch-3d-item:hover .merch-3d-hint,
+.merch-3d-item:focus-visible .merch-3d-hint{
+  opacity:1;
+  transform:translate(-50%, 0) translateZ(48px);
+}
+
+.merch-stage-price-pill{
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  padding:5px 16px;
+  border-radius:9999px;
+  background:rgba(19,14,18,0.9);
+  border:1px solid rgba(228,221,203,0.45);
+  box-shadow:0 8px 18px rgba(10,2,14,0.42);
+  margin-top:8px;
+  transition:border-color 200ms ease, background-color 200ms ease;
+}
+.merch-3d-item:hover .merch-stage-price-pill{
+  border-color:#E19FC7;
+  background:#130E12;
+}
+
+/* Full Combo Luminous Box (exact visual match to Image 2) */
+.merch-combo-v39{
+  position:relative;
+  background:linear-gradient(108deg, #5B284E 0%, #A95C8E 42%, #C97CAB 76%, #9E4B80 100%);
+  border:1.5px solid rgba(228,221,203,0.8);
+  border-radius:18px;
+  box-shadow:0 22px 54px rgba(10,2,14,0.62), inset 0 1px 0 rgba(255,255,255,0.28);
+  overflow:visible;
+}
+.combo-flatlay-stage{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  height:300px;
+  margin:0 auto;
+  perspective:900px;
+}
+@media (max-width:639px){
+  .combo-flatlay-stage{height:240px;max-width:340px;}
+}
+.combo-3d-piece{
+  position:absolute;
+  background:transparent;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  filter:drop-shadow(0 14px 20px rgba(10,2,14,0.58));
+  transition:transform 300ms cubic-bezier(0.22,1,0.36,1), filter 300ms ease;
+  outline:none;
+}
+.combo-3d-piece img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+}
+.combo-piece-label{
+  position:absolute;
+  left:50%;
+  bottom:-10px;
+  transform:translate(-50%, 6px);
+  padding:3px 10px;
+  border-radius:9999px;
+  background:#130E12;
+  color:#FAF6EE;
+  border:1px solid #E19FC7;
+  font-size:10.5px;
+  font-weight:700;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 200ms ease, transform 200ms ease;
+  box-shadow:0 6px 14px rgba(10,2,14,0.5);
+}
+.combo-3d-rs03{top:2%;left:2%;width:47%;transform:rotate(-9deg);z-index:1;}
+.combo-3d-rs01{top:5%;left:26%;width:48%;transform:rotate(3deg);z-index:2;}
+.combo-3d-rs02{bottom:2%;right:1%;width:42%;transform:rotate(4deg);z-index:3;}
+.combo-3d-rs04{bottom:3%;left:11%;width:31%;transform:rotate(-8deg);z-index:4;}
+
+.combo-3d-piece:hover,.combo-3d-piece:focus-visible{
+  transform:translateY(-12px) scale(1.1) rotate(0deg);
+  z-index:20;
+  filter:drop-shadow(0 24px 28px rgba(10,2,14,0.82)) drop-shadow(0 0 16px rgba(250,246,238,0.45));
+}
+.combo-3d-piece:hover .combo-piece-label,
+.combo-3d-piece:focus-visible .combo-piece-label{
+  opacity:1;
+  transform:translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .merch-3d-stage,.merch-piece-front,.merch-piece-back,.merch-piece-single,.combo-3d-piece,.merch-3d-hint,.combo-piece-label,.merch-3d-glow{
+    transition:none!important;
+    transform:none!important;
+  }
+  .merch-3d-rs04 .merch-piece-single{transform:translate(-50%,-50%)!important;}
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .ntpmm-ticker-track,.ntpmm-logo-track{animation:none!important;flex-wrap:wrap;width:100%;justify-content:center;}
@@ -1415,153 +1661,156 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 </section>
 
 <!-- ========================================================================= -->
-<!-- SECTION 3A: OFFICIAL MERCH RESOL 2027 (WEB x MERCH v37) -->
+<!-- SECTION 3A: OFFICIAL MERCH RESOL 2027 (v39 INTERACTIVE 3D DARK STAGE) -->
 <!-- ========================================================================= -->
 <section class="merch-scope relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-16 scroll-mt-24 reveal" id="merch-section">
 
-  <!-- TẦNG 1: Stage Header (#2B1134 → #533A60 → #340417 Dusk Plum Color Bridge) -->
-  <div class="merch-stage-header p-6 sm:p-10 mb-8">
-    <img src="assets/merch/stage-sketches.webp" alt="" aria-hidden="true" class="merch-stage-sketches">
-    <img src="assets/merch/corner-tr.webp" alt="" aria-hidden="true" class="merch-corner top-0 right-0">
-    <img src="assets/merch/corner-bl.webp" alt="" aria-hidden="true" class="merch-corner bottom-0 left-0">
+  <!-- Main Dark Wine Interactive 3D Stage (matching dark tour poster) -->
+  <div class="merch-poster-stage">
+    <img src="assets/merch/corner-tr.webp" alt="" aria-hidden="true" class="merch-stage-corner-tl">
+    <img src="assets/merch/corner-tr.webp" alt="" aria-hidden="true" class="merch-stage-corner-tr">
+    <img src="assets/merch/corner-bl.webp" alt="" aria-hidden="true" class="merch-stage-corner-bl">
 
-    <div class="relative z-10 text-center max-w-3xl mx-auto">
-      <span class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-[#130E12]/75 border border-[#E4DDCB]/45 text-[#E4DDCB] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.14em] mb-4 whitespace-nowrap max-w-full">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#E19FC7] shrink-0" aria-hidden="true"></span>
-        <span>RESOL 2027<span class="hidden sm:inline"> · BEYOND THE SOUND</span> · OFFICIAL MERCH</span>
-      </span>
-      <h2 class="merch-serif text-4xl sm:text-6xl font-bold text-[#FAF6EE] leading-[1.06] tracking-[-0.01em] drop-shadow-[0_4px_16px_rgba(19,14,18,0.65)]">
-        BỘ MERCH <span class="italic text-[#E19FC7]">RESOL 2027</span>
+    <!-- Stage Header -->
+    <div class="relative z-10 px-5 sm:px-10 pt-8 sm:pt-11 pb-6 text-center">
+      <h2 class="merch-serif text-4xl sm:text-6xl font-bold text-[#FAF6EE] leading-[1.05] tracking-[0.02em] drop-shadow-[0_6px_18px_rgba(19,14,18,0.72)]">
+        BỘ MERCH <span class="text-[#E19FC7]">RESOL 2027</span>
       </h2>
-      <div class="mt-4 flex justify-center">
-        <img src="assets/merch/quote-white.webp" alt="You don't have to be loud to be heard" width="320" height="188" class="w-48 sm:w-60 h-auto object-contain drop-shadow-[0_6px_14px_rgba(19,14,18,0.55)]">
+      <div class="mt-3 sm:mt-4 flex justify-center">
+        <img src="assets/merch/quote-white.webp" alt="You don't have to be loud to be heard" width="320" height="188" class="w-48 sm:w-64 h-auto object-contain drop-shadow-[0_6px_16px_rgba(19,14,18,0.62)]">
       </div>
-      <p class="text-[13.5px] sm:text-[15px] text-[#E4DDCB] mt-3 max-w-2xl mx-auto leading-relaxed">
-        Bộ sưu tập 04 món Merch chính thức đồng hành cùng Đêm Trao Giải <strong class="text-[#FAF6EE]">16/01/2027</strong>. Đợt Pre-order giảm ngay <strong class="text-[#E19FC7]">10%</strong> áp dụng từ <strong class="text-[#FAF6EE] merch-num">01/01</strong> đến hết <strong class="text-[#FAF6EE] merch-num">08/01/2027</strong>.
-      </p>
 
-      <!-- Dynamic Pre-order Status & Countdown Bar -->
-      <div id="merch-countdown-bar" class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2.5 rounded-xl bg-[#130E12]/70 border border-[#E19FC7]/45 shadow-[0_10px_28px_rgba(19,14,18,0.4)]">
-        <span id="merch-window-label" class="text-[11.5px] sm:text-xs font-bold uppercase tracking-wider text-[#E19FC7]">Pre-order -10% mở sau</span>
-        <div id="merch-countdown-digits" class="merch-num inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#FAF6EE]" aria-live="off">
+      <!-- Compact Pre-order Status & Countdown Bar -->
+      <div id="merch-countdown-bar" class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-xl bg-[#130E12]/75 border border-[#E19FC7]/45 shadow-[0_10px_28px_rgba(19,14,18,0.45)]">
+        <span id="merch-window-label" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#E19FC7]">Pre-order -10% mở sau</span>
+        <div id="merch-countdown-digits" class="merch-num inline-flex items-center gap-1.5 text-xs font-extrabold text-[#FAF6EE]" aria-live="off">
           <span class="px-2 py-0.5 rounded bg-[#4C042D] border border-[#E4DDCB]/30" id="mcd-d">00d</span>
           <span class="px-2 py-0.5 rounded bg-[#4C042D] border border-[#E4DDCB]/30" id="mcd-h">00h</span>
           <span class="px-2 py-0.5 rounded bg-[#4C042D] border border-[#E4DDCB]/30" id="mcd-m">00m</span>
           <span class="px-2 py-0.5 rounded bg-[#4C042D] border border-[#E4DDCB]/30" id="mcd-s">00s</span>
         </div>
       </div>
-    </div>
 
-    <!-- Filter Tabs & Cart Button -->
-    <div class="relative z-10 mt-7 pt-5 border-t border-[#E4DDCB]/20 flex flex-col md:flex-row items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Lọc danh mục Merch">
-        <button type="button" class="merch-tab-btn" data-merch-filter="all" aria-pressed="true">Tất cả (5)</button>
-        <button type="button" class="merch-tab-btn" data-merch-filter="trang-phuc" aria-pressed="false">Trang phục (2)</button>
-        <button type="button" class="merch-tab-btn" data-merch-filter="phu-kien" aria-pressed="false">Phụ kiện (2)</button>
-        <button type="button" class="merch-tab-btn" data-merch-filter="full-set" aria-pressed="false">Full Set (1)</button>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" id="btn-open-size-inline" class="merch-btn-dust text-xs">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">straighten</span>
-          <span>Bảng size</span>
-        </button>
-        <button type="button" id="btn-open-merch-cart" class="merch-btn-dark text-xs">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
-          <span>Giỏ hàng (<span id="merch-cart-btn-count" class="merch-num">0</span>)</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TẦNG 2: 4-Column Editorial Product Grid (RS-01..RS-04, NO baked prices on images) -->
-  <div id="merch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-    <!-- Rendered dynamically by JS from MERCH_PRODUCTS -->
-  </div>
-
-  <!-- TẦNG 3: Full Set 04 Món Luminous Banner (Blush of Sin → Forbidden Rose → Enchanted Wine) -->
-  <article id="merch-fullset-banner" class="merch-combo-banner p-6 sm:p-8 mb-10" data-category="full-set">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center relative z-10">
-      <!-- 4 Separated Cutouts (NO trucker hat!) -->
-      <div class="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
-        <button type="button" data-open-pdp="RS-01" class="group rounded-xl bg-[#E4DDCB] border-2 border-[#130E12] shadow-[4px_5px_0_#130E12] p-3 flex flex-col items-center justify-center aspect-square cursor-pointer hover:-translate-y-0.5 transition-transform">
-          <img src="assets/merch/raglan-flat-front.webp" alt="RS-01 Áo Raglan Tay Dài trong Full Set" loading="lazy" width="320" height="271" class="w-full h-[80%] object-contain drop-shadow-[0_10px_14px_rgba(19,14,18,0.25)] group-hover:scale-105 transition-transform">
-          <span class="mt-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#130E12]">RS-01 · Áo Raglan</span>
-        </button>
-        <button type="button" data-open-pdp="RS-02" class="group rounded-xl bg-[#E4DDCB] border-2 border-[#130E12] shadow-[4px_5px_0_#130E12] p-3 flex flex-col items-center justify-center aspect-square cursor-pointer hover:-translate-y-0.5 transition-transform">
-          <img src="assets/merch/cap-washed-front.webp" alt="RS-02 Mũ Washed Distressed trong Full Set" loading="lazy" width="320" height="299" class="w-full h-[80%] object-contain drop-shadow-[0_10px_14px_rgba(19,14,18,0.25)] group-hover:scale-105 transition-transform">
-          <span class="mt-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#130E12]">RS-02 · Mũ Washed</span>
-        </button>
-        <button type="button" data-open-pdp="RS-03" class="group rounded-xl bg-[#E4DDCB] border-2 border-[#130E12] shadow-[4px_5px_0_#130E12] p-3 flex flex-col items-center justify-center aspect-square cursor-pointer hover:-translate-y-0.5 transition-transform">
-          <img src="assets/merch/bandana-square.webp" alt="RS-03 Khăn Bandana Flame &amp; Vinyl trong Full Set" loading="lazy" width="320" height="316" class="w-full h-[80%] object-contain drop-shadow-[0_10px_14px_rgba(19,14,18,0.25)] group-hover:scale-105 transition-transform">
-          <span class="mt-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#130E12]">RS-03 · Bandana</span>
-        </button>
-        <button type="button" data-open-pdp="RS-04" class="group rounded-xl bg-[#E4DDCB] border-2 border-[#130E12] shadow-[4px_5px_0_#130E12] p-3 flex flex-col items-center justify-center aspect-square cursor-pointer hover:-translate-y-0.5 transition-transform">
-          <img src="assets/merch/keychain-mockup.webp" alt="RS-04 Móc Khóa Acrylic Trái Tim trong Full Set" loading="lazy" width="320" height="317" class="w-full h-[80%] object-contain drop-shadow-[0_10px_14px_rgba(19,14,18,0.25)] group-hover:scale-105 transition-transform">
-          <span class="mt-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#130E12]">RS-04 · Móc Khóa</span>
-        </button>
-      </div>
-
-      <!-- Full Set Copy, Price & Inline Size Picker -->
-      <div class="lg:col-span-6 text-[#FAF6EE] flex flex-col gap-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center px-3 py-1 rounded-[5px] bg-[#130E12] text-[#E4DDCB] text-[10.5px] font-extrabold uppercase tracking-[0.12em]">FULL SET · 04 MÓN</span>
-          <span id="fullset-save-badge" class="inline-flex items-center px-3 py-1 rounded-[5px] bg-[#FAF6EE] text-[#4C042D] border border-[#130E12] text-[10.5px] font-extrabold tracking-wider shadow-[2px_2px_0_#130E12]">TIẾT KIỆM 62.000đ (-10%)</span>
+      <!-- Filter Tabs & Cart Toolbar -->
+      <div class="mt-6 pt-4 border-t border-[#E4DDCB]/20 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Lọc danh mục Merch">
+          <button type="button" class="merch-tab-btn" data-merch-filter="all" aria-pressed="true">Tất cả (5)</button>
+          <button type="button" class="merch-tab-btn" data-merch-filter="trang-phuc" aria-pressed="false">Trang phục (2)</button>
+          <button type="button" class="merch-tab-btn" data-merch-filter="phu-kien" aria-pressed="false">Phụ kiện (2)</button>
+          <button type="button" class="merch-tab-btn" data-merch-filter="full-set" aria-pressed="false">Full Set (1)</button>
         </div>
-
-        <div>
-          <h3 class="merch-serif text-3xl sm:text-5xl font-bold leading-[1.08] text-[#FAF6EE] drop-shadow-[0_3px_12px_rgba(19,14,18,0.45)]">
-            Full Set 04 Món Merch RESOL 2027
-          </h3>
-          <p class="text-[13.5px] sm:text-[14.5px] text-[#FAF6EE]/90 mt-2.5 leading-relaxed">
-            Trọn bộ phụ kiện chuẩn đêm nhạc indie: 01 Áo Raglan Tay Dài, 01 Mũ Washed Distressed, 01 Khăn Bandana Flame &amp; Vinyl và 01 Móc Khóa Acrylic Trái Tim.
-          </p>
-        </div>
-
-        <div class="flex items-baseline gap-3">
-          <span id="fullset-price" class="merch-serif text-4xl sm:text-5xl font-bold text-[#FAF6EE] leading-none">554.000đ</span>
-          <s id="fullset-regular" class="merch-num text-lg sm:text-xl font-semibold text-[#FAF6EE]/75 decoration-[#130E12] decoration-2">616.000đ</s>
-        </div>
-
-        <!-- Inline Size Selector for Áo Raglan inside Full Set -->
-        <div class="p-3.5 rounded-xl bg-[#130E12]/40 border border-[#FAF6EE]/30">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]">Chọn size Áo Raglan: <strong id="fullset-size-label" class="text-[#E4DDCB]">M</strong></span>
-            <button type="button" id="btn-fullset-size-guide" class="text-xs font-semibold text-[#FAF6EE] underline underline-offset-4 hover:text-[#E4DDCB] cursor-pointer">Bảng size</button>
-          </div>
-          <div class="flex flex-wrap gap-2" id="fullset-size-group" role="group" aria-label="Chọn size áo cho Full Set">
-            <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="S">S</button>
-            <button type="button" class="merch-size-btn merch-size-btn-light is-active" data-fs-size="M">M</button>
-            <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="L">L</button>
-            <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="XL">XL</button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <button type="button" id="btn-add-fullset" class="merch-btn-dust px-5 py-3 text-sm uppercase tracking-wide flex-1 sm:flex-none">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
-            <span>Thêm Full Set vào giỏ</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-open-size-inline" class="merch-btn-dust text-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">straighten</span>
+            <span>Bảng size</span>
           </button>
-          <button type="button" data-open-pdp="FULL-SET" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2.5 rounded-lg bg-[#130E12]/80 hover:bg-[#130E12] text-[#FAF6EE] border border-[#FAF6EE]/40 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
-            <span>Xem chi tiết</span>
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+          <button type="button" id="btn-open-merch-cart" class="merch-btn-dark text-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+            <span>Giỏ hàng (<span id="merch-cart-btn-count" class="merch-num">0</span>)</span>
           </button>
         </div>
       </div>
     </div>
-  </article>
 
-  <!-- TẦNG 4: 2-Column Editorial Showcase (Posters + Clean Cropped Polaroid Lookbook) -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <!-- Left Column: Merch Kit Spec Poster + Full Catalog Trigger -->
-    <div class="lg:col-span-6 flex flex-col gap-4">
+    <!-- Middle Textured Grunge Band: 2x2 Interactive 3D Floating Merch Stage -->
+    <div class="merch-stage-band relative z-10 py-6 sm:py-8">
+      <div id="merch-grid" class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-y-10 gap-x-8 max-w-5xl mx-auto px-4 sm:px-8">
+        <!-- Rendered dynamically by JS (order: RS-01, RS-03, RS-02, RS-04) -->
+      </div>
+    </div>
+
+    <!-- Bottom Luminous Full Combo Card (exact match to dark poster's bottom box) -->
+    <article id="merch-fullset-banner" class="merch-combo-v39 relative z-10 mx-4 sm:mx-8 mt-4 mb-8 p-5 sm:p-8" data-category="full-set">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <!-- Left: Interactive 4-Piece Overlapped Flatlay Cluster -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="combo-flatlay-stage" aria-label="Bộ sưu tập 04 món Full Set tương tác 3D">
+            <button type="button" data-open-pdp="RS-03" class="combo-3d-piece combo-3d-rs03" aria-label="Xem Khăn Bandana Flame &amp; Vinyl">
+              <img src="assets/merch/bandana-square.webp" alt="Khăn Bandana Flame &amp; Vinyl" loading="lazy" width="480" height="473">
+              <span class="combo-piece-label">Bandana →</span>
+            </button>
+            <button type="button" data-open-pdp="RS-01" class="combo-3d-piece combo-3d-rs01" aria-label="Xem Áo Raglan Tay Dài">
+              <img src="assets/merch/raglan-flat-front.webp" alt="Áo Raglan Tay Dài" loading="lazy" width="480" height="407">
+              <span class="combo-piece-label">Áo Raglan →</span>
+            </button>
+            <button type="button" data-open-pdp="RS-02" class="combo-3d-piece combo-3d-rs02" aria-label="Xem Mũ Washed Distressed">
+              <img src="assets/merch/cap-washed-front.webp" alt="Mũ Washed Distressed" loading="lazy" width="420" height="392">
+              <span class="combo-piece-label">Mũ Washed →</span>
+            </button>
+            <button type="button" data-open-pdp="RS-04" class="combo-3d-piece combo-3d-rs04" aria-label="Xem Móc Khóa Acrylic Trái Tim">
+              <img src="assets/merch/keychain-mockup.webp" alt="Móc Khóa Acrylic Trái Tim" loading="lazy" width="320" height="317">
+              <span class="combo-piece-label">Móc Khóa →</span>
+            </button>
+          </div>
+          <p class="mt-3 text-[11.5px] font-semibold text-[#FAF6EE]/90 text-center">Di chuột &amp; bấm vào từng món để xem chi tiết</p>
+        </div>
+
+        <!-- Right: Poster-Matched Full Set 04 Món Info, Price, Schedule Bar, Size & CTAs -->
+        <div class="lg:col-span-6 flex flex-col items-center lg:items-end text-center lg:text-right gap-3">
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#130E12] text-[#E4DDCB] text-[10.5px] font-extrabold uppercase tracking-[0.14em] shadow-[0_6px_14px_rgba(19,14,18,0.35)]">
+            FULL SET 04 MÓN
+          </span>
+
+          <div id="fullset-price" class="merch-serif text-5xl sm:text-[56px] font-bold text-[#2E0317] leading-none drop-shadow-[0_1px_0_rgba(255,255,255,0.28)]">
+            554.000đ
+          </div>
+
+          <div id="fullset-regular-wrap" class="flex flex-wrap items-center justify-center lg:justify-end gap-2">
+            <span class="text-sm sm:text-[15px] font-semibold text-[#130E12]">
+              Giá gốc <s id="fullset-regular" class="merch-num decoration-[#130E12] decoration-2">616.000đ</s>
+            </span>
+            <span id="fullset-save-badge" class="inline-flex items-center px-2.5 py-0.5 rounded bg-[#E4DDCB] text-[#130E12] border border-[#130E12]/40 text-[11px] font-extrabold tracking-wider">
+              GIẢM 10%
+            </span>
+          </div>
+
+          <!-- Cream Schedule Box matching Image 2 -->
+          <div id="fullset-window-box" class="w-full max-w-[330px] rounded-xl bg-[#E4DDCB] border-[1.5px] border-[#130E12]/70 px-4 py-2 text-[#130E12] text-xs font-extrabold leading-snug shadow-[2px_3px_0_rgba(19,14,18,0.32)]">
+            <span class="merch-num block">PRE-ORDER: 01/01 – 08/01</span>
+            <span class="merch-num block text-[#4C042D]">TỪ 09/01 VỀ GIÁ GỐC</span>
+          </div>
+
+          <!-- Inline Size Picker for Áo Raglan inside Full Set -->
+          <div class="w-full max-w-[330px] pt-1">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11.5px] font-extrabold uppercase tracking-wider text-[#130E12]">Chọn size Áo: <strong id="fullset-size-label" class="text-[#FAF6EE]">M</strong></span>
+              <button type="button" id="btn-fullset-size-guide" class="text-[11.5px] font-bold text-[#130E12] underline underline-offset-4 hover:text-[#FAF6EE] cursor-pointer">Bảng size</button>
+            </div>
+            <div class="flex flex-wrap justify-center lg:justify-end gap-2" id="fullset-size-group" role="group" aria-label="Chọn size áo cho Full Set">
+              <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="S">S</button>
+              <button type="button" class="merch-size-btn merch-size-btn-light is-active" data-fs-size="M">M</button>
+              <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="L">L</button>
+              <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="XL">XL</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 pt-1.5 w-full">
+            <button type="button" id="btn-add-fullset" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#130E12] hover:bg-[#340417] text-[#FAF6EE] border-[1.5px] border-[#E4DDCB]/65 text-xs sm:text-[13px] font-extrabold uppercase tracking-wider shadow-[3px_4px_0_rgba(19,14,18,0.45)] transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+              <span>Thêm Full Set vào giỏ</span>
+            </button>
+            <button type="button" data-open-pdp="FULL-SET" class="merch-btn-dust min-h-[44px] px-4 py-2.5 text-xs uppercase tracking-wider">
+              <span>Xem chi tiết</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Lower 2-Column Editorial Reference Strip (NO duplicate dark stage poster) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mt-8">
+    <!-- Left Column: Merch Kit Spec Sheet -->
+    <div class="lg:col-span-6">
       <div class="rounded-2xl bg-[#E4DDCB] border-2 border-[#130E12] shadow-[6px_7px_0_#130E12] overflow-hidden">
-        <button type="button" data-open-poster="kit" aria-label="Phóng to poster tổng hợp trọn bộ 04 món Merch RESOL 2027" class="group relative block w-full p-0 border-0 bg-[#E4DDCB] cursor-pointer overflow-hidden text-left">
+        <button type="button" data-open-poster="kit" aria-label="Phóng to Spec Sheet bộ 04 món Merch RESOL 2027" class="group relative block w-full p-0 border-0 bg-[#E4DDCB] cursor-pointer overflow-hidden text-left">
           <img src="assets/merch/merch-kit-spec.webp" alt="Poster chi tiết bộ 04 món Merch RESOL 2027" loading="lazy" width="1020" height="1360" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300">
         </button>
         <div class="p-4 bg-[#FAF6EE] border-t-2 border-[#130E12] flex flex-wrap items-center justify-between gap-2.5">
           <div>
             <p class="merch-serif text-xl font-bold text-[#130E12] leading-tight">Spec Sheet · Bộ 04 Món</p>
-            <p class="text-xs text-[#4C042D] font-medium mt-0.5">Xem chi tiết chất liệu &amp; bảng giá chính thức</p>
+            <p class="text-xs text-[#4C042D] font-medium mt-0.5">Chi tiết chất liệu &amp; bảng giá chính thức</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" data-open-poster="kit" class="merch-btn-dust text-xs px-3">
@@ -1577,25 +1826,25 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       </div>
     </div>
 
-    <!-- Right Column: Stage Showcase Poster + Tilted Polaroid Lookbook + Wine Quote -->
+    <!-- Right Column: Full Catalog Poster + Polaroid Lookbook + Wine Quote -->
     <div class="lg:col-span-6 flex flex-col gap-6">
-      <div class="rounded-2xl bg-[#340417] border-2 border-[#E4DDCB]/65 shadow-[6px_7px_0_#130E12] overflow-hidden">
-        <button type="button" data-open-poster="stage" aria-label="Phóng to poster sân khấu bộ Merch RESOL 2027" class="group relative block w-full p-0 border-0 bg-[#340417] cursor-pointer overflow-hidden text-left">
-          <img src="assets/merch/merch-stage-showcase.webp" alt="Poster trình diễn sân khấu Merch RESOL 2027" loading="lazy" width="1088" height="1360" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300">
+      <div class="rounded-2xl bg-[#E4DDCB] border-2 border-[#130E12] shadow-[6px_7px_0_#130E12] overflow-hidden">
+        <button type="button" data-open-poster="catalog" aria-label="Phóng to Catalog đầy đủ Merch RESOL 2027" class="group relative block w-full p-0 border-0 bg-[#E4DDCB] cursor-pointer overflow-hidden text-left">
+          <img src="assets/merch/merch-catalog-full.webp" alt="Catalog đầy đủ bộ Merch RESOL 2027" loading="lazy" width="1088" height="1360" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300">
         </button>
-        <div class="px-4 py-3 bg-[#1E0816] border-t border-[#E4DDCB]/30 flex items-center justify-between gap-3">
+        <div class="p-4 bg-[#FAF6EE] border-t-2 border-[#130E12] flex items-center justify-between gap-3">
           <div>
-            <p class="merch-serif text-lg font-bold text-[#FAF6EE] leading-tight">Lookbook Sân Khấu · RESOL 2027</p>
-            <p class="text-[11.5px] text-[#E4DDCB]/80">Trọn bộ 04 món &amp; giá ưu đãi Pre-order</p>
+            <p class="merch-serif text-xl font-bold text-[#130E12] leading-tight">Catalog Đầy Đủ</p>
+            <p class="text-xs text-[#4C042D] font-medium mt-0.5">Toàn bộ 04 món &amp; giá ưu đãi Pre-order</p>
           </div>
-          <button type="button" data-open-poster="stage" class="merch-btn-dust text-xs px-3 shrink-0">
+          <button type="button" data-open-poster="catalog" class="merch-btn-dark text-xs px-3 shrink-0">
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">zoom_in</span>
-            <span>Xem Lookbook</span>
+            <span>Xem phóng to</span>
           </button>
         </div>
       </div>
 
-      <!-- Clean Cropped Polaroid Lookbook (no chin/lips visible) -->
+      <!-- Clean Cropped Polaroid Lookbook + Quote -->
       <div class="flex flex-col sm:flex-row items-center gap-5 px-2">
         <button type="button" data-open-pdp="RS-01" class="merch-polaroid w-56 sm:w-60 shrink-0 text-left cursor-pointer border-0">
           <div class="aspect-[900/769] overflow-hidden rounded-[3px] bg-[#E4DDCB] border border-[#130E12]/25">
@@ -3410,7 +3659,9 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         const cartNote = document.getElementById("cart-window-note");
         const fsSave = document.getElementById("fullset-save-badge");
         const fsPrice = document.getElementById("fullset-price");
-          const fsReg = document.getElementById("fullset-regular");
+        const fsReg = document.getElementById("fullset-regular");
+        const fsRegWrap = document.getElementById("fullset-regular-wrap");
+        const fsWinBox = document.getElementById("fullset-window-box");
         const fsObj = MERCH_PRODUCTS.find((p) => p.id === "FULL-SET");
 
         if (now <= PREORDER_END) {
@@ -3436,8 +3687,10 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           if (cartNote) cartNote.textContent = "Áp dụng giá Pre-order -10% (01/01 – 08/01/2027)";
           if (fsObj) {
             if (fsSave) fsSave.classList.remove("hidden");
+            if (fsRegWrap) fsRegWrap.classList.remove("hidden");
             if (fsPrice) fsPrice.textContent = fmtVND(fsObj.preorderPrice);
-                        if (fsReg) { fsReg.textContent = fmtVND(fsObj.regularPrice); fsReg.classList.remove("hidden"); }
+            if (fsReg) { fsReg.textContent = fmtVND(fsObj.regularPrice); fsReg.classList.remove("hidden"); }
+            if (fsWinBox) fsWinBox.innerHTML = '<span class="merch-num block">PRE-ORDER: 01/01 – 08/01</span><span class="merch-num block text-[#4C042D]">TỪ 09/01 VỀ GIÁ GỐC</span>';
           }
         } else {
           if (label) label.textContent = "Giá chính thức · Đang mở đặt hàng (nhận tại booth 16/01 hoặc ship toàn quốc)";
@@ -3446,65 +3699,100 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           if (cartNote) cartNote.textContent = "Áp dụng giá chính thức · Nhận tại booth 16/01 hoặc ship toàn quốc";
           if (fsObj) {
             if (fsSave) fsSave.classList.add("hidden");
+            if (fsRegWrap) fsRegWrap.classList.add("hidden");
             if (fsPrice) fsPrice.textContent = fmtVND(fsObj.regularPrice);
-                        if (fsReg) fsReg.classList.add("hidden");
+            if (fsReg) fsReg.classList.add("hidden");
+            if (fsWinBox) fsWinBox.innerHTML = '<span class="block text-[#4C042D]">GIÁ CHÍNH THỨC · ĐANG MỞ BÁN</span><span class="block text-[11px] font-semibold">Nhận tại booth 16/01 hoặc ship toàn quốc</span>';
           }
         }
       }
 
-      // Render Tầng 2 Product Grid (RS-01..RS-04)
+      // Bind 3D pointer-tracking tilt on stage cutout items (skipped on touch/reduced-motion)
+      function bind3DTilt() {
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+        document.querySelectorAll(".merch-3d-item").forEach((card) => {
+          const stage = card.querySelector(".merch-3d-stage");
+          if (!stage || card.dataset.tiltBound === "1") return;
+          card.dataset.tiltBound = "1";
+          card.addEventListener("pointermove", (evt) => {
+            if (evt.pointerType === "touch") return;
+            const r = card.getBoundingClientRect();
+            const px = (evt.clientX - r.left) / Math.max(1, r.width) - 0.5;
+            const py = (evt.clientY - r.top) / Math.max(1, r.height) - 0.5;
+            const rx = Math.max(-9, Math.min(9, -py * 16));
+            const ry = Math.max(-9, Math.min(9, px * 18));
+            stage.style.setProperty("--rx", rx.toFixed(2) + "deg");
+            stage.style.setProperty("--ry", ry.toFixed(2) + "deg");
+            stage.style.setProperty("--ty", "-10px");
+            stage.style.setProperty("--sc", "1.045");
+          });
+          card.addEventListener("pointerleave", () => {
+            stage.style.setProperty("--rx", "0deg");
+            stage.style.setProperty("--ry", "0deg");
+            stage.style.setProperty("--ty", "0px");
+            stage.style.setProperty("--sc", "1");
+          });
+        });
+      }
+
+      // Render 2x2 Interactive 3D Floating Merch Stage (Image 2 order: RS-01, RS-03, RS-02, RS-04)
       function renderGrid() {
         if (!gridEl) return;
         const pre = isPreorderActive();
-        const items = MERCH_PRODUCTS.filter((p) => {
-          if (p.id === "FULL-SET") return false;
+        const STAGE_ORDER = ["RS-01", "RS-03", "RS-02", "RS-04"];
+        const ordered = STAGE_ORDER.map((id) => MERCH_PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+        const items = ordered.filter((p) => {
           if (activeFilter === "all") return true;
           if (activeFilter === "full-set") return false;
           return p.category === activeFilter;
         });
 
+        const bandEl = gridEl.closest(".merch-stage-band");
         if (activeFilter === "full-set") {
           gridEl.classList.add("hidden");
+          bandEl?.classList.add("hidden");
         } else {
           gridEl.classList.remove("hidden");
-          gridEl.classList.toggle("lg:grid-cols-4", activeFilter === "all");
-          gridEl.classList.toggle("lg:grid-cols-2", activeFilter !== "all");
-          gridEl.classList.toggle("max-w-3xl", activeFilter !== "all");
-          gridEl.classList.toggle("mx-auto", activeFilter !== "all");
+          bandEl?.classList.remove("hidden");
         }
         if (fullsetBanner) {
           fullsetBanner.classList.toggle("hidden", activeFilter === "trang-phuc" || activeFilter === "phu-kien");
         }
 
+        const displayName = {
+          "RS-01": "ÁO RAGLAN TAY DÀI",
+          "RS-03": "KHĂN BANDANA FLAME",
+          "RS-02": "MŨ WASHED DISTRESSED",
+          "RS-04": "MÓC KHÓA ACRYLIC TIM"
+        };
+
         gridEl.innerHTML = items.map((p) => {
           const price = pre ? p.preorderPrice : p.regularPrice;
-          const hasAlt = Boolean(p.altThumb);
+          const clsKey = p.id.toLowerCase().replace(/[^a-z0-9]/g, "");
+          const imgsHtml = p.altThumb
+            ? `<img src="${escHtml(p.thumb)}" alt="${escHtml(p.name)} mặt trước" loading="lazy" class="merch-piece-front">
+               <img src="${escHtml(p.altThumb)}" alt="${escHtml(p.name)} mặt sau" loading="lazy" class="merch-piece-back">`
+            : `<img src="${escHtml(p.thumb)}" alt="${escHtml(p.name)}" loading="lazy" class="merch-piece-single">`;
           return `
-            <article class="merch-card" data-product-id="${escHtml(p.id)}">
-              <button type="button" data-open-pdp="${escHtml(p.id)}" aria-label="Xem chi tiết ${escHtml(p.name)}" class="merch-card-media ${hasAlt ? "merch-has-alt" : "merch-no-alt"}">
-                <span class="absolute top-3 left-3 z-10 px-2 py-0.5 rounded-[4px] bg-[#130E12] text-[#E4DDCB] text-[10px] font-extrabold uppercase tracking-wider">${escHtml(p.code)}</span>
-                ${pre ? '<span class="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-[4px] bg-[#4C042D] text-[#FAF6EE] border border-[#130E12] text-[10px] font-extrabold uppercase tracking-wider">-10%</span>' : ""}
-                <img src="${escHtml(p.thumb)}" alt="${escHtml(p.name)}" loading="lazy" class="merch-img-main">
-                ${hasAlt ? `<img src="${escHtml(p.altThumb)}" alt="${escHtml(p.name)} mặt sau" loading="lazy" class="merch-img-alt">` : ""}
-              </button>
-              <div class="merch-card-body">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#B46595]">${escHtml(p.tag)}</span>
-                  ${p.sizes.length ? '<span class="text-[10px] font-bold text-[#130E12]/65">S · M · L · XL</span>' : '<span class="text-[10px] font-bold text-[#130E12]/65">Freesize</span>'}
-                </div>
-                <h3 class="merch-serif text-[22px] font-bold text-[#130E12] leading-[1.12]">${escHtml(p.name)}</h3>
-                <p class="text-[12.5px] text-[#130E12]/80 leading-relaxed flex-1">${escHtml(p.shortDesc)}</p>
-                <div class="pt-2.5 mt-1 border-t border-dashed border-[#130E12]/20 flex items-center justify-between gap-2">
-                  <div class="flex flex-col min-w-0">
-                    <span class="merch-serif text-[23px] font-bold text-[#4C042D] leading-none whitespace-nowrap">${fmtVND(price)}</span>
-                    ${pre ? `<s class="merch-num text-[11.5px] font-semibold text-[#130E12]/50 decoration-[#B46595] block mt-0.5 whitespace-nowrap">${fmtVND(p.regularPrice)}</s>` : ""}
-                  </div>
-                  <button type="button" data-open-pdp="${escHtml(p.id)}" class="merch-btn-dark text-[11.5px] px-3 py-1.5 shrink-0 whitespace-nowrap">Xem / Mua</button>
-                </div>
+            <button type="button" data-open-pdp="${escHtml(p.id)}" data-product-id="${escHtml(p.id)}" aria-label="Xem chi tiết và mua ${escHtml(p.name)}" class="merch-3d-item merch-3d-${clsKey}">
+              <div class="merch-3d-stage">
+                <div class="merch-3d-glow" aria-hidden="true"></div>
+                ${imgsHtml}
+                <span class="merch-3d-hint" aria-hidden="true">Bấm để xem &amp; mua →</span>
               </div>
-            </article>
+              <h3 class="merch-serif text-xl sm:text-2xl font-bold tracking-[0.06em] text-[#E4DDCB] mt-1 leading-tight drop-shadow-[0_3px_10px_rgba(19,14,18,0.65)]">
+                ${escHtml(displayName[p.id] || p.name.toUpperCase())}
+              </h3>
+              <div class="merch-stage-price-pill">
+                <span class="merch-num text-sm sm:text-[15px] font-extrabold text-[#FAF6EE] whitespace-nowrap">${fmtVND(price)}</span>
+                ${pre ? `<s class="merch-num text-xs font-semibold text-[#E19FC7]/80 decoration-[#E19FC7] whitespace-nowrap">${fmtVND(p.regularPrice)}</s>` : ""}
+              </div>
+            </button>
           `;
         }).join("");
+
+        bind3DTilt();
       }
 
       // Badge & Cart Drawer rendering
