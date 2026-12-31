@@ -67,12 +67,15 @@ function createHashedBtcUserRecord(username, plainPin, role) {
   return rec;
 }
 
-// Run once from the Apps Script editor bound to the private Merch spreadsheet.
+// Bound projects can display generated credentials in the spreadsheet UI.
+// Standalone projects must provide pre-hashed accounts before the first run.
 function setupResolMerch() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) throw new Error("Mở Apps Script từ bảng Merch riêng của BTC.");
+  const bound = SpreadsheetApp.getActiveSpreadsheet();
   const props = PropertiesService.getScriptProperties();
-  const ui = SpreadsheetApp.getUi();
+  const id = props.getProperty("SPREADSHEET_ID");
+  if (!bound && !id) throw new Error("Cần SPREADSHEET_ID cho dự án độc lập.");
+  const ss = bound || SpreadsheetApp.openById(id);
+  const ui = bound ? SpreadsheetApp.getUi() : null;
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   let credentials = "";
@@ -85,6 +88,7 @@ function setupResolMerch() {
       if (!props.getProperty(key)) changes[key] = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, "");
     });
     if (!props.getProperty("BTC_USERS_JSON")) {
+      if (!ui) throw new Error("Cần BTC_USERS_JSON đã băm cho dự án độc lập.");
       const users = [["btc_admin", "admin"], ["btc_booth", "checkin_staff"]].map(function (pair) {
         const password = Utilities.getUuid().replace(/-/g, "");
         credentials += pair[0] + " — " + password + "\n";
@@ -100,7 +104,9 @@ function setupResolMerch() {
   } finally {
     try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
   }
-  ui.alert(credentials ? "Lưu mật khẩu BTC ngay. Chỉ hiển thị lần này.\n" + credentials : "Đã kiểm tra cấu hình. Giữ nguyên tài khoản và khóa hiện có.");
+  const summary = credentials ? "Lưu mật khẩu BTC ngay. Chỉ hiển thị lần này.\n" + credentials : "Đã kiểm tra cấu hình. Giữ nguyên tài khoản và khóa hiện có.";
+  if (ui) ui.alert(summary);
+  else Logger.log("Đã kiểm tra bảng Merch và giữ nguyên tài khoản BTC.");
 }
 
 function doGet(e) {

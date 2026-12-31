@@ -9,4 +9,6 @@ Giữ nguyên dự án đăng ký ban nhạc trong RESOL2027_AppsScript_Final.js
 5. Kiểm tra đường dẫn Web App kết thúc bằng /exec với ?action=health. Trường service phải là resol-2027-merch-checkin-gas. Gán URL /exec không kèm tham số cho appsScriptUrl trong [config.js](../config.js) và cập nhật GitHub Pages. Trang khách và trang BTC cùng dùng URL này.
 6. Kiểm tra đăng nhập BTC, trạng thái đơn, hộp thư và camera trên HTTPS trước khi mở bán. Không đánh dấu đã thu tiền khi chưa đối chiếu sao kê. Nếu email lỗi, dùng nút gửi lại sau khi kiểm tra quyền MailApp và hạn mức.
 
+Với dự án Apps Script độc lập, đặt SPREADSHEET_ID và BTC_USERS_JSON đã băm trong Script Properties trước khi chạy setupResolMerch. Chỉ lưu bản ghi gồm username, role, salt và pinHash theo định dạng createHashedBtcUserRecord. Không đưa thông tin đăng nhập vào nhật ký hoặc mã triển khai.
+
 VietQR dùng thông tin người nhận đã chốt trong mã nguồn. Khi thay tài khoản phải đồng bộ cả backend và assets/js/merch-payment.js. Nếu thông tin không khớp, trang khách sẽ ẩn mã thanh toán.
