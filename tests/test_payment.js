@@ -43,6 +43,11 @@ for(const file of ["index.html","btc-checkin.html","thiep.html"]) {
     if (m[2].trim() && !m[1].includes("application/ld+json")) new vm.Script(m[2],{filename:file});
   }
 }
+// The multi-screen shop must render even before the first observer callback.
+const shop = read("index.html").match(/<section\b[^>]*\bid="merch-section"[^>]*>/)?.[0];
+assert(shop, "Missing Merch section");
+assert.doesNotMatch(shop, /\b(reveal|opacity-0|hidden)\b/, "Do not hide Merch behind a scroll threshold");
+
 function config(hostname,url) {
   const location={hostname,protocol:"https:",origin:"https://"+hostname};
   const window={location};

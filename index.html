@@ -73,8 +73,11 @@ a,button,input,textarea,select{touch-action:manipulation;}
 /* Tactile Analog Grain Overlay */
 body#top::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0.028;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--motion-ease),transform .65s var(--motion-ease);}
-.reveal.visible{opacity:1;transform:translateY(0);}
+/* Sections stay readable even if the scroll observer never fires. */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes section-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .reveal.visible{animation:section-enter .65s var(--motion-ease)}
+}
 .spotlight-card{position:relative;overflow:hidden;transition:border-color var(--motion-base) var(--motion-ease),transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease);}
 .spotlight-card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,241,187,.11),transparent 65%);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:1;}
 .spotlight-card:hover::before{opacity:1;}
@@ -1735,7 +1738,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 <!-- ========================================================================= -->
 <!-- SECTION 3A: OFFICIAL MERCH RESOL 2027 (v39 INTERACTIVE 3D DARK STAGE) -->
 <!-- ========================================================================= -->
-<section class="merch-scope relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-16 scroll-mt-24 reveal" id="merch-section">
+<section class="merch-scope relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-16 scroll-mt-24" id="merch-section">
 
   <!-- TẦNG 1 (SÁNG DUST VEIL): EDITORIAL PHILOSOPHY + MARIANA VELVET WINE SPREAD -->
   <div class="dust-sheet p-6 sm:p-10 mb-10">
@@ -4048,7 +4051,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             revObs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0 });
       revealEls.forEach((el) => revObs.observe(el));
     } else {
       revealEls.forEach((el) => el.classList.add("visible"));
