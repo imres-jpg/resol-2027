@@ -4816,8 +4816,9 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         lastFocusEl?.focus?.();
       }
 
-      function openCartDrawer(triggerEl) {
+      function openCartDrawer(triggerEl, tab = "cart") {
         if (!cartDrawer) return;
+        setDrawerTab(tab);
         lastFocusEl = triggerEl || document.activeElement;
         renderCart();
         cartDrawer.classList.remove("hidden");
@@ -5021,8 +5022,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       tabCartBtn?.addEventListener("click", () => setDrawerTab("cart"));
       tabLookupBtn?.addEventListener("click", () => setDrawerTab("lookup"));
       document.getElementById("btn-open-order-lookup")?.addEventListener("click", (e) => {
-        openCartDrawer(e.currentTarget);
-        setDrawerTab("lookup");
+        openCartDrawer(e.currentTarget, "lookup");
         document.getElementById("ml-code")?.focus();
       });
 
