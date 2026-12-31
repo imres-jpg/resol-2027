@@ -2635,10 +2635,10 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         <div><strong>Full Set 4 món</strong><small>Áo · Mũ · Khăn · Móc khóa</small></div>
         <div><s></s><b></b></div>
       </div>
-      <button type="button" class="offer-buy" data-offer-id="FULL-SET">Mua Full Set
+      <button type="button" class="offer-buy" data-offer-id="FULL-SET">Mua Full Set nhận vé
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
       </button>
-      <button type="button" class="offer-browse">Xem tất cả sản phẩm</button>
+      <button type="button" class="offer-browse">Mua lẻ<span></span> cũng nhận vé</button>
     </div>
   </div>
 </dialog>
@@ -5455,6 +5455,11 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         const fullSet = MERCH_PRODUCTS.find(p => p.id === "FULL-SET");
         offer.querySelector(".offer-set s").textContent = fmtVND(fullSet.regularPrice);
         offer.querySelector(".offer-set b").textContent = fmtVND(getUnitPrice(fullSet));
+        const singles = MERCH_PRODUCTS.filter(p => p.id !== fullSet.id);
+        if (singles.length) {
+          const lowestPrice = Math.min(...singles.map(getUnitPrice));
+          offer.querySelector(".offer-browse span").textContent = " từ " + fmtVND(lowestPrice);
+        }
         offer.addEventListener("cancel", e => {
           e.preventDefault();
           dismissOffer();
