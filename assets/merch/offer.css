@@ -1,146 +1,158 @@
-/* RESOL pre-order ticket. All sizing inside the ticket follows its own width. */
+/* RESOL Tour Merch — stage and printed ticket */
 #merch-offer {
-  --ink: #800a2b;
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  width: min(92vw, 67vh, 500px);
-  width: min(92vw, 67svh, 500px);
-  max-width: none;
-  max-height: 96vh;
-  max-height: 96dvh;
-  overflow: auto;
-  overscroll-behavior: contain;
-  background: transparent;
-  color: var(--ink);
-  container-type: inline-size;
-  text-align: center;
-  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-  filter: drop-shadow(0 20px 35px #1c020846);
+  --ink:#340417; --wine:#4c042d; --paper:#faf6ee;
+  --display:"Cormorant Garamond", Georgia, serif;
+  position:fixed; inset:0; margin:auto; padding:0;
+  width:min(820px,94vw); max-width:none; max-height:94vh; max-height:94svh;
+  border:1px solid #e19fc766; border-radius:22px; color:var(--wine);
+  background:var(--paper); overflow:auto; overscroll-behavior:contain;
+  font-family:"Plus Jakarta Sans",Arial,sans-serif; text-align:center;
+  box-shadow:0 28px 80px #130e1299;
 }
 #merch-offer:not([open]) { display:none }
 #merch-offer::backdrop {
-  background: rgba(28, 7, 18, .72);
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
+  background:#130e12c7; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
 }
 #merch-offer button { cursor:pointer; touch-action:manipulation; color:inherit; padding:0; border:0; background:none }
-#merch-offer button:focus-visible { outline:3px solid #2154b3; outline-offset:2px }
-#merch-offer .offer-ticket {
-  position:relative;
-  overflow:hidden;
-  border-radius:5cqw;
-  background:#fff4eb;
-  -webkit-mask:radial-gradient(circle at left 95cqw,transparent 2.55cqw,black 2.75cqw) left/51% 100% no-repeat,
-               radial-gradient(circle at right 95cqw,transparent 2.55cqw,black 2.75cqw) right/51% 100% no-repeat;
-  mask:radial-gradient(circle at left 95cqw,transparent 2.55cqw,black 2.75cqw) left/51% 100% no-repeat,
-       radial-gradient(circle at right 95cqw,transparent 2.55cqw,black 2.75cqw) right/51% 100% no-repeat;
-}
+#merch-offer button:focus-visible { outline:3px solid #638ff8; outline-offset:1px }
 #merch-offer .offer-close {
-  position:absolute; z-index:5; top:1.5cqw; right:1.5cqw;
-  width:max(44px,10cqw); height:max(44px,10cqw); display:grid; place-items:center; border-radius:50%;
+  position:absolute; z-index:5; top:13px; right:13px;
+  width:44px; height:44px; display:grid; place-items:center; border-radius:50%;
 }
-#merch-offer .offer-close svg { width:55%; height:55% }
-#merch-offer .offer-close:hover { background:#87042812 }
-.offer-art {
-  position:relative; height:95cqw; isolation:isolate;
-  background:radial-gradient(ellipse at 46% 60%,#fffbee 8%,transparent 67%),
-             radial-gradient(ellipse at 50% 120%,#ffadc1 5%,transparent 74%),
-             linear-gradient(157deg,#ffccd5,#fff1e2 40%,#ffb7c7 77%,#ef7795);
+#merch-offer .offer-close svg { width:23px; height:23px }
+#merch-offer .offer-close:hover { background:#b4659533 }
+.offer-ticket { display:grid; grid-template-columns:54% 46%; position:relative }
+.offer-picture {
+  display:grid; position:relative; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 53%,#e19fc790,transparent 63%),
+    conic-gradient(from 152deg at 74% -6%, transparent, #b4659555 5deg,transparent 22deg),
+    conic-gradient(from 197deg at 16% -6%, transparent, #e19fc74a 13deg,transparent 25deg),
+    radial-gradient(ellipse at 55% 38%,#640c3b,#340417 83%);
 }
-.offer-ticket::after {
-  content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
-  background:url(paper-texture.webp) center / cover; opacity:.10; mix-blend-mode:multiply;
+.offer-picture::before,.offer-stub::before {
+  content:""; position:absolute; inset:12px; border-radius:14px; pointer-events:none;
+  border:1px solid #e4ddcb50;
 }
-.offer-brand { position:absolute; height:auto; width:25%; left:37.5%; top:1cqw }
-.offer-line {
-  position:absolute; width:100%; left:0; top:16.8cqw; font-size:4.1cqw; line-height:1.2; font-weight:800;
-  text-transform:uppercase; letter-spacing:.21em; font-family:'Plus Jakarta Sans',Arial,sans-serif;
+.offer-picture::after,.offer-stub::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:url(paper-texture.webp) center / cover; opacity:.15; mix-blend-mode:soft-light;
 }
-.offer-line::before,.offer-line::after { content:"✦"; font-size:.85em; margin:0 2cqw; vertical-align:8% }
-.offer-type { position:absolute; width:86%; top:24cqw; left:7% }
-.offer-tag {
-  position:absolute; z-index:1; top:23.5cqw; left:2.7%; width:25cqw; height:11cqw;
-  display:grid; place-items:center; border-radius:50%; transform:rotate(-16deg);
-  background:#f78ca7; color:#650122; border:1px solid; box-shadow:0 .85cqw 0 var(--ink);
-  font:italic bold 7cqw/1 Georgia,serif; letter-spacing:-.05em;
-}
-.offer-orbit {
-  position:absolute; width:115%; left:-8%; top:57cqw; height:33cqw; transform:rotate(-15deg);
-  border-radius:50%; border:1.5px solid #fff9ec;
-  box-shadow:0 0 9px #fffdfb,inset 0 0 10px #fffdfb;
+.offer-art { position:relative; width:100%; aspect-ratio: .88; align-self:center; container-type:inline-size }
+.offer-art::before,.offer-art::after,.offer-sigil { content:""; position:absolute; pointer-events:none; background:center/contain no-repeat }
+.offer-art::before { inset:4% auto auto 4%; width:26%; aspect-ratio:1; background-image:url(corner-tr.webp); transform:scaleX(-1); opacity:.65 }
+.offer-art::after { width:32%; height:14%; left:30%; bottom:5%; background-image:url(quote-white.webp) }
+.offer-sigil { width:14%; height:17%; left:71%; top:38%; background-image:url(motif-sigil.webp); filter:brightness(0) invert(1) }
+.offer-type {
+  position:absolute; width:100%; top:0; left:-2%;
+  font:700 170px/.92 var(--display); font-size:47cqw; letter-spacing:-.025em;
+  color:#f5dde9; background:linear-gradient(180deg,#fff7ed 15%, #e19fc7 90%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
 }
 #merch-offer .offer-item {
   position:absolute; transform:rotate(var(--tilt)); border-radius:32%;
-  filter:drop-shadow(0 2.3cqw 1.7cqw #5b00264a);
+  filter:drop-shadow(0 12px 11px #130e128c);
 }
-.offer-item img { width:100%; height:auto; display:block; }
-.offer-shirt { width:48%; left:22%; top:50cqw; --tilt:-9deg; --delay:.26s }
-.offer-scarf { width:29%; left:64%; top:58cqw; --tilt:15deg; --delay:.31s }
-.offer-cap { width:28%; left:6%; top:64cqw; --tilt:-16deg; --delay:.37s }
-.offer-key { width:24%; left:54%; top:69cqw; --tilt:6deg; --delay:.43s }
-.offer-stars { position:absolute; inset:0; pointer-events:none }
-.offer-stars i { position:absolute; width:8%; aspect-ratio:1; background:#fffef5; clip-path:polygon(50% 0,56% 32%,66% 43%,100% 50%,66% 57%,56% 68%,50% 100%,44% 68%,34% 57%,0 50%,34% 43%,44% 32%) }
-.offer-stars i:first-child { top:47%; left:21% }
-.offer-stars i:nth-child(2) { top:39%; right:7%; width:6% }
-.offer-stars i:nth-child(3) { top:61%; left:7%; width:5% }
-.offer-stars i:last-child { bottom:8%; right:5% }
-.offer-stub { position:relative; padding:3.3cqw 7cqw 1cqw }
-.offer-stub::before { content:""; position:absolute; inset:0 4.2cqw auto; border-top:1.5px dashed #8b05294d }
-#merch-offer #offer-date { margin:0 0 3cqw; font-size:max(12px,3.3cqw); line-height:1.5; font-weight:500 }
-#offer-date time { font-weight:800 }
+.offer-item img { width:100%; height:auto; display:block }
+.offer-shirt { width:62%; left:24%; top:31%; --tilt:5deg; --delay:.32s }
+.offer-scarf { width:52%; left:1%; top:34%; --tilt:-12deg; --delay:.25s }
+.offer-cap { width:39%; left:56%; top:56%; --tilt:9deg; --delay:.4s }
+.offer-key { width:27%; left:9%; top:59%; --tilt:-12deg; --delay:.47s }
+.offer-stub {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  position:relative; padding:23px 30px 15px;
+  background:linear-gradient(155deg,#faf6ee, #f5e8ec 55%,#e4ddcb);
+}
+.offer-stub::before { border-color:#b4659561 }
+.offer-stub::after { opacity:.10; mix-blend-mode:multiply }
+.offer-brand { width:95px; height:auto; margin-bottom:6px }
+#merch-offer #offer-date { font-size:10.5px; font-weight:800; color:#633553; letter-spacing:.15em; text-transform:uppercase; margin:0 }
+#merch-offer #offer-title { margin:8px 0 20px; font:700 32px/1.08 var(--display); letter-spacing:-.025em; color:var(--wine) }
+#offer-title span { display:block; font-size:68px; letter-spacing:-.035em }
+#offer-title em { font-size:.81em; font-weight:600 }
+.offer-set {
+  width:100%; display:flex; justify-content:space-between; align-items:center; gap:4px; text-align:left;
+  padding:12px 15px; border:1px solid #4c042d38; background:#fff9; border-radius:12px;
+}
+.offer-set strong { font-size:15px; font-weight:800 }
+.offer-set small,.offer-set s { display:block; font-size:11px; color:#614453 }
+.offer-set s { text-align:right; font-size:12px }
+.offer-set b { font:700 27px/1.1 var(--display); letter-spacing:-.035em }
+#merch-offer .offer-note { display:flex; align-items:center; justify-content:center; gap:6px; font-size:12.5px; font-weight:600; color:#482237; margin:15px 0 }
+#merch-offer :is(.offer-type, #offer-title, #offer-title span, .offer-set b) {
+  font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1;
+}
+.offer-note svg { transform:rotate(-12deg) }
 #merch-offer .offer-buy {
-  display:flex; align-items:center; justify-content:center; gap:3cqw; width:100%; min-height:max(44px,13cqw);
-  position:relative; overflow:hidden; color:#fff7ed; background:#97072d; border-radius:12cqw;
-  font-size:max(15px,4.3cqw); font-weight:800; line-height:1.2;
-  box-shadow:0 1cqw 0 #610520,0 2cqw 4cqw #94032930;
+  display:flex; align-items:center; justify-content:center; gap:14px; width:100%; min-height:50px;
+  position:relative; overflow:hidden; color:var(--paper); background:var(--ink); border-radius:12px;
+  font-size:14px; font-weight:800; line-height:1.2; letter-spacing:.08em; text-transform:uppercase;
+  border:1.5px solid #130e12; box-shadow:3px 4px 0 #130e12;
 }
-.offer-buy span { padding-left:3cqw; border-left:1px solid #ffc2d1a6 }
-.offer-buy svg { width:5cqw }
-#merch-offer .offer-buy:hover { background:#b80d3c }
+#merch-offer .offer-buy:hover { background:var(--wine) }
 #merch-offer .offer-browse {
-  min-height:max(44px,12cqw); margin-top:1cqw; font-size:max(13px,3.3cqw);
-  font-weight:700; text-decoration:underline; text-underline-offset:.24em;
+  min-height:44px; margin-top:4px; font-size:13px; font-weight:700;
+  text-decoration:underline; text-underline-offset:.24em;
 }
 [data-merch-filter="all"] { scroll-margin-top:100px }
-
-@media (max-height:530px) and (min-aspect-ratio: 6/5) {
-  #merch-offer { width:min(94vw,174vh,780px); width:min(94vw,174svh,780px) }
-  #merch-offer .offer-ticket { display:flex; align-items:center; border-radius:3cqw; -webkit-mask:none; mask:none }
-  #merch-offer .offer-close { width:44px; height:44px; top:1%; right:1% }
-  .offer-picture { width:52%; container-type:inline-size }
-  .offer-stub { width:48%; padding:5cqw 2.5cqw 0 }
-  .offer-stub::before { display:none }
-  #merch-offer #offer-date { font-size:max(12px,2.2cqw) }
-  #merch-offer .offer-buy { font-size:max(13px,2.25cqw); min-height:max(44px,8cqw); gap:1.4cqw }
-  .offer-buy span { padding-left:1.4cqw }
-  .offer-buy svg { width:3cqw }
-  #merch-offer .offer-browse { min-height:max(44px,7cqw); font-size:max(12px,2cqw) }
+@media (max-width:767px) and (min-height:531px), (max-width:559px) {
+  #merch-offer { width:min(390px,calc(100vw - 24px)); max-height:calc(100svh - 24px) }
+  #merch-offer .offer-close { top:10px; right:10px; color:var(--paper); background:#130e128c; border:1px solid #e4ddcb66 }
+  .offer-ticket { display:block }
+  .offer-art { width:min(100%,390px); aspect-ratio:1.4; margin:auto }
+  .offer-art::after,.offer-brand { display:none }
+  .offer-type { font-size:128px; font-size:40cqw; top:-2% }
+  .offer-shirt { width:48%; left:26%; top:38% }
+  .offer-scarf { width:41%; left:5%; top:43% }
+  .offer-cap { width:30%; left:64%; top:53% }
+  .offer-key { width:22%; left:12%; top:61% }
+  .offer-sigil { width:11%; top:36%; left:78% }
+  .offer-stub { padding:19px 20px 10px }
+  .offer-picture::before,.offer-stub::before { inset:8px }
+  #merch-offer #offer-date { font-size:10px; letter-spacing:.12em }
+  #merch-offer #offer-title { margin:6px 0 12px; font-size:clamp(22px,7.3vw,30px) }
+  #offer-title span { display:inline; font-size:inherit; letter-spacing:inherit }
+  #offer-title em { font-size:inherit }
+  .offer-set { padding:7px 11px }
+  .offer-set strong { font-size:14px }
+  .offer-set small { font-size:10px }
+  .offer-set b { font-size:24px }
+  #merch-offer .offer-note { margin:10px 0; font-size:11.5px }
+  #merch-offer .offer-buy { min-height:46px }
+  #merch-offer .offer-browse { margin-top:2px; font-size:12px }
 }
-/* Compact alternative for older Safari with dialog support but no container units. */
-@supports not (width:1cqw) {
-  #merch-offer { width:min(92vw,400px); border-radius:18px; background:#fff1e2 }
-  #merch-offer .offer-close { width:44px; height:44px; right:0; top:0 }
-  .offer-brand,.offer-tag,.offer-type,.offer-line { position:static; margin:0 auto; display:block }
-  .offer-art { padding:14px; height:auto }
-  .offer-tag { border:0; background:none; transform:none; width:auto; font:italic bold 22px Georgia,serif; margin-bottom:8px }
-  .offer-line { font-size:16px; margin:10px auto }
-  #merch-offer .offer-item { position:static; display:inline-block; width:21%; vertical-align:middle }
-  .offer-orbit,.offer-stars { display:none }
-  #merch-offer .offer-stub { padding:16px }
-  #merch-offer #offer-date { font-size:14px; margin-bottom:12px }
-  #merch-offer .offer-buy { min-height:48px; font-size:15px; gap:10px; border-radius:24px }
-  #merch-offer .offer-browse { min-height:44px; font-size:14px }
+@media (min-width:560px) and (max-height:530px) {
+  #merch-offer { width:min(94vw,710px) }
+  .offer-ticket { grid-template-columns:50% 50% }
+  .offer-art { aspect-ratio:1.1 }
+  .offer-brand,.offer-art::after { display:none }
+  .offer-type { top:0; font-size:41cqw }
+  .offer-shirt { width:60%; left:20%; top:32% }
+  .offer-cap { width:33%; left:61%; top:57% }
+  .offer-stub { padding:26px 23px 10px }
+  #merch-offer .offer-close { top:7px; right:7px }
+  #merch-offer #offer-date { font-size:9px; letter-spacing:.08em }
+  #merch-offer #offer-title { font-size:24px; margin:5px 0 8px }
+  #offer-title span { font-size:40px }
+  .offer-set { padding:6px 9px }
+  .offer-set small { font-size:10px }
+  .offer-set b { font-size:23px }
+  #merch-offer .offer-note { margin:9px 0; font-size:11px }
+  #merch-offer .offer-buy { min-height:44px }
+}
+@media (min-width:560px) and (max-width:680px) and (max-height:530px) {
+  .offer-stub { padding:28px 14px 9px }
+  #merch-offer .offer-close { top:0; right:0 }
+  #merch-offer #offer-title { margin:4px 0 9px; font-size:21px }
+  #offer-title span { display:inline; font-size:inherit }
+  .offer-set small { display:none }
+  .offer-set strong { font-size:13px }
 }
 @media (prefers-reduced-motion:no-preference) {
   #merch-offer[open] { animation:offer-pop .68s cubic-bezier(.2,.8,.32,1) both }
   #merch-offer[open]::backdrop { animation:offer-fade .36s both }
   #merch-offer[open] .offer-item { animation:offer-drop .62s var(--delay) cubic-bezier(.2,.8,.3,1.3) backwards }
-  #merch-offer[open] .offer-tag { animation:offer-stamp .4s .38s backwards }
-  #merch-offer[open] .offer-stars i { animation:offer-spark .9s .56s both 2 }
-  #merch-offer[open] .offer-stars i:nth-child(even) { animation-delay:.85s }
+  #merch-offer[open] .offer-type { animation:offer-rise .56s .13s backwards }
+  #merch-offer[open] .offer-sigil { animation:offer-spark .85s .58s both 2 }
   #merch-offer[open] .offer-buy::after {
     content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 35%,#fff6,transparent 65%);
     animation:offer-shine .95s 1s both; pointer-events:none;
@@ -154,9 +166,9 @@
   to { opacity:1; transform:none }
 }
 @keyframes offer-fade { from { opacity:0 } }
-@keyframes offer-drop { from { opacity:0; transform:translateY(12cqw) scale(.55) rotate(0) } }
-@keyframes offer-stamp { from { opacity:0; transform:scale(2) rotate(-32deg) } }
-@keyframes offer-spark { 50% { transform:rotate(90deg) scale(.38); opacity:.45 } }
+@keyframes offer-drop { from { opacity:0; transform:translateY(40px) scale(.55) rotate(0) } }
+@keyframes offer-rise { from { opacity:0; transform:translateY(18%) } }
+@keyframes offer-spark { 50% { transform:scale(.65); opacity:.45 } }
 @keyframes offer-shine { from { transform:translateX(-110%) } to { transform:translateX(110%) } }
 
 /* Keep the existing size, quantity and checkout controls in reach on phones. */
