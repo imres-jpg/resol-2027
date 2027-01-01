@@ -30,7 +30,11 @@ const RESOL_MERCH_CATALOG = {
   "RS-02": { id: "RS-02", code: "RS-02", name: "Mũ Washed Distressed", regularPrice: 199000, preorderPrice: 179000, sizes: [] },
   "RS-03": { id: "RS-03", code: "RS-03", name: "Khăn Bandana Flame & Vinyl", regularPrice: 89000, preorderPrice: 80000, sizes: [] },
   "RS-04": { id: "RS-04", code: "RS-04", name: "Móc Khóa Acrylic Trái Tim", regularPrice: 29000, preorderPrice: 26000, sizes: [] },
-  "FULL-SET": { id: "FULL-SET", code: "FULL-SET", name: "Full Set 04 Món Merch RESOL 2027", regularPrice: 616000, preorderPrice: 554000, sizes: ["S", "M", "L", "XL"] }
+  "FULL-SET": { id: "FULL-SET", code: "FULL-SET", name: "Full Set 04 Món Merch RESOL 2027", regularPrice: 589000, preorderPrice: 530100, sizes: ["S", "M", "L", "XL"] },
+  "CB-01": { id: "CB-01", code: "CB-01", name: "Áo Raglan + Mũ Washed", regularPrice: 479000, preorderPrice: 431100, sizes: ["S", "M", "L", "XL"] },
+  "CB-02": { id: "CB-02", code: "CB-02", name: "Áo Raglan + Bandana", regularPrice: 369000, preorderPrice: 332100, sizes: ["S", "M", "L", "XL"] },
+  "CB-03": { id: "CB-03", code: "CB-03", name: "Mũ Washed + Bandana + Móc khóa", regularPrice: 299000, preorderPrice: 269100, sizes: [] },
+  "CB-04": { id: "CB-04", code: "CB-04", name: "Bandana + Móc khóa", regularPrice: 110000, preorderPrice: 99000, sizes: [] }
 };
 
 const ORDERS_HEADERS = [

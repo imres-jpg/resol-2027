@@ -126,6 +126,20 @@ def run_all_tests() -> None:
             assert init_orders["stats"]["booth_checked_in"] == 0
             print("[PASS] 2. Clean 0-order init (0 orders, 0 VND, 0 checked-in) & BTC auth")
 
+
+            # Validate all five bundles against the storefront's dates and prices.
+            st, catalog = http_json(f"{base}/api/catalog")
+            assert st == 200 and len(catalog["products"]) == 9
+            products = {p["id"]: p for p in catalog["products"]}
+            for sku, price, has_shirt in [
+                ("FULL-SET", 589000, True), ("CB-01", 479000, True),
+                ("CB-02", 369000, True), ("CB-03", 299000, False), ("CB-04", 110000, False)
+            ]:
+                product = products[sku]
+                assert product["regularPrice"] == price
+                assert product["preorderPrice"] == price * 9 // 10
+                assert product["sizes"] == (["S", "M", "L", "XL"] if has_shirt else [])
+
             # 3. Shipping REJECTED + Input validation + Server-side price recalculation
             st_ship, ship_rej = http_json(
                 f"{base}/api/orders",
@@ -323,7 +337,7 @@ def run_all_tests() -> None:
                     "items": [{"id": "FULL-SET", "size": "M", "qty": 1}],
                 },
             )
-            assert st == 201 and reg_res["order"]["pricingTier"] == "REGULAR" and reg_res["order"]["grandTotal"] == 616000
+            assert st == 201 and reg_res["order"]["pricingTier"] == "REGULAR" and reg_res["order"]["grandTotal"] == 589000
             reg_code = reg_res["order"]["orderCode"]
             st, reg_paid = http_json(f"{base}/api/btc/orders/{reg_code}/confirm-payment", "POST", {"paymentRef": "FT-REG-1"}, token=admin_tok)
             assert st == 200 and reg_paid["emailStatus"] == "SENT_OUTBOX" and reg_paid["order"]["pickupQrPayload"]
@@ -357,7 +371,7 @@ def run_all_tests() -> None:
             st, final_orders = http_json(f"{base}/api/btc/orders", token=admin_tok)
             stats = final_orders["stats"]
             assert stats["total_orders"] == 2 and stats["paid_orders"] == 2
-            assert stats["paid_revenue"] == 564000 + 616000
+            assert stats["paid_revenue"] == 564000 + 589000
             assert stats["booth_checked_in"] == 1 and stats["booth_ready"] == 1
             logs = http_json(f"{base}/api/btc/logs", token=admin_tok)[1]["logs"]
             ev_types = {l["event_type"] for l in logs}

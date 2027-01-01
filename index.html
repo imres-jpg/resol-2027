@@ -674,79 +674,8 @@ body#top.merch-modal-open > header.fixed{visibility:hidden;pointer-events:none;}
   background:#130E12;
 }
 
-/* Full Combo Luminous Box (exact visual match to Image 2) */
-.merch-combo-v39{
-  position:relative;
-  background:linear-gradient(108deg, #5B284E 0%, #A95C8E 42%, #C97CAB 76%, #9E4B80 100%);
-  border:1px solid rgba(228,221,203,0.42);px;
-  box-shadow:0 22px 54px rgba(10,2,14,0.62), inset 0 1px 0 rgba(255,255,255,0.28);
-  overflow:visible;
-}
-.combo-flatlay-stage{
-  position:relative;
-  width:100%;
-  max-width:480px;
-  height:300px;
-  margin:0 auto;
-  perspective:900px;
-}
-@media (max-width:639px){
-  .combo-flatlay-stage{height:240px;max-width:340px;}
-}
-.combo-3d-piece{
-  position:absolute;
-  background:transparent;
-  border:0;
-  padding:0;
-  cursor:pointer;
-  filter:drop-shadow(0 14px 20px rgba(10,2,14,0.58));
-  transition:transform 300ms cubic-bezier(0.22,1,0.36,1), filter 300ms ease;
-  outline:none;
-}
-.combo-3d-piece img{
-  width:100%;
-  height:auto;
-  display:block;
-  object-fit:contain;
-  pointer-events:none;
-  user-select:none;
-}
-.combo-piece-label{
-  position:absolute;
-  left:50%;
-  bottom:-10px;
-  transform:translate(-50%, 6px);
-  padding:3px 10px;
-  border-radius:9999px;
-  background:#130E12;
-  color:#FAF6EE;
-  border:1px solid #E19FC7;
-  font-size:10.5px;
-  font-weight:700;
-  white-space:nowrap;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity 200ms ease, transform 200ms ease;
-  box-shadow:0 6px 14px rgba(10,2,14,0.5);
-}
-.combo-3d-rs03{top:2%;left:2%;width:47%;transform:rotate(-9deg);z-index:1;}
-.combo-3d-rs01{top:5%;left:26%;width:48%;transform:rotate(3deg);z-index:2;}
-.combo-3d-rs02{bottom:2%;right:1%;width:42%;transform:rotate(4deg);z-index:3;}
-.combo-3d-rs04{bottom:3%;left:11%;width:31%;transform:rotate(-8deg);z-index:4;}
-
-.combo-3d-piece:hover,.combo-3d-piece:focus-visible{
-  transform:translateY(-12px) scale(1.1) rotate(0deg);
-  z-index:20;
-  filter:drop-shadow(0 24px 28px rgba(10,2,14,0.82)) drop-shadow(0 0 16px rgba(250,246,238,0.45));
-}
-.combo-3d-piece:hover .combo-piece-label,
-.combo-3d-piece:focus-visible .combo-piece-label{
-  opacity:1;
-  transform:translate(-50%, 0);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .merch-3d-stage,.merch-piece-front,.merch-piece-back,.merch-piece-single,.combo-3d-piece,.merch-3d-hint,.combo-piece-label,.merch-3d-glow{
+  .merch-3d-stage,.merch-piece-front,.merch-piece-back,.merch-piece-single,.merch-3d-hint,.merch-3d-glow{
     transition:none!important;
     transform:none!important;
   }
@@ -1497,6 +1426,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 #countdown-digits [id^="cd-"] {display:block;width:100%;line-height:1.1;text-align:center;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
 </style>
 <link rel="stylesheet" href="assets/jury/thiep-motion.css">
+<link rel="stylesheet" href="assets/merch/combos.css">
 <link rel="stylesheet" href="assets/merch/offer.css?v=4"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-bright":"#552864","on-secondary-fixed-variant":"#6800b4","surface-container-low":"#271030","primary":"#fff1bb","outline-variant":"#7b497e","error":"#fb7185","error-container":"#93000a","on-tertiary-fixed-variant":"#4f4800","on-background":"#fbf6fe","background":"#2b1134","inverse-surface":"#fbf6fe","on-error":"#690005","on-surface-variant":"#ead9f2","primary-container":"#f38bce","on-secondary-container":"#ead9f2","surface-container":"#3b1a47","secondary":"#f38bce","tertiary":"#f7d979","tertiary-fixed-dim":"#d5c867","tertiary-fixed":"#fff1bb","outline":"#b98ec0","secondary-fixed":"#f0dbff","on-secondary-fixed":"#2b1031","primary-fixed":"#fff1bb","primary-fixed-dim":"#f7d979","on-tertiary-fixed":"#201c00","on-tertiary":"#2b1031","tertiary-container":"#e040fb","inverse-primary":"#a200ba","surface-container-high":"#492257","on-error-container":"#ffdad6","surface-dim":"#1e0b24","inverse-on-surface":"#362b48","on-tertiary-container":"#ffffff","on-secondary":"#2b1031","on-primary":"#2b1031","surface-container-lowest":"#1e0b24","on-primary-container":"#2b1031","surface":"#2b1134","on-primary-fixed":"#2b1031","surface-variant":"#492257","on-surface":"#fbf6fe","on-primary-fixed-variant":"#4b2055","surface-tint":"#fff1bb","surface-container-highest":"#552864","secondary-container":"#4b2055","secondary-fixed-dim":"#f38bce"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-sm":"1rem","space-md":"1rem","space-lg":"1.5rem",margin:"2rem","gutter-sm":"1rem","space-xs":"0.25rem","margin-lg":"4rem",gutter:"1.5rem","space-xl":"2.5rem","gutter-lg":"2rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Be Vietnam Pro","system-ui","sans-serif"],"headline-xl":["Fraunces","Georgia","serif"],"label-lg":["Be Vietnam Pro","system-ui","sans-serif"],"body-sm":["Be Vietnam Pro","system-ui","sans-serif"],"headline-lg-mobile":["Fraunces","Georgia","serif"],"headline-md":["Fraunces","Georgia","serif"],"body-md":["Be Vietnam Pro","system-ui","sans-serif"],"body-lg":["Be Vietnam Pro","system-ui","sans-serif"],"headline-xl-mobile":["Fraunces","Georgia","serif"],"headline-sm":["Fraunces","Georgia","serif"],"label-md":["Be Vietnam Pro","system-ui","sans-serif"],"headline-lg":["Fraunces","Georgia","serif"],"display-hero":["Fraunces","Georgia","serif"]},fontSize:{"label-sm":["11px",{lineHeight:"15px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-xl":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"800"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.06em",fontWeight:"700"}],"body-sm":["14px",{lineHeight:"22px",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-md":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-md":["15.5px",{lineHeight:"25px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-xl-mobile":["38px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"800"}],"headline-sm":["22px",{lineHeight:"30px",fontWeight:"700"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.04em",fontWeight:"600"}],"headline-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"display-hero":["60px",{lineHeight:"68px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}};</script></head><body id="top" class="bg-[#130E12] font-body-md text-[#FAF6EE] antialiased selection:bg-[#E19FC7] selection:text-[#130E12] min-h-screen flex flex-col relative" style="overflow-x:clip"><div class="global-felt-layer" aria-hidden="true"></div><a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a><header class="fixed top-0 left-0 right-0 w-full z-50"><div class="h-[76px] max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 sm:gap-6"><a href="#top" class="flex items-center gap-2 sm:gap-3 shrink-0 group"><img alt="RESOL IMRES" class="h-9 w-9 sm:h-11 sm:w-11 rounded-lg object-cover ring-1 ring-[#E4DDCB]/50 shadow-[2px_3px_0_#130E12]" src="assets/brand/resol-logo-square.webp"><div class="flex flex-col"><div class="flex items-center gap-1 sm:gap-1.5" translate="no"><span class="v41-serif text-[19px] sm:text-[24px] uppercase tracking-[0.06em] text-[#FAF6EE] font-bold leading-none">RESOL</span> <span class="text-[#E19FC7] italic text-[12px] sm:text-[13px] lowercase">by</span> <span class="v41-serif text-[19px] sm:text-[24px] uppercase tracking-[0.06em] text-[#E4DDCB] leading-none font-bold">IMRES</span></div></div></a><nav class="hidden xl:flex items-center gap-5 2xl:gap-7" id="desktop-nav" aria-label="Điều hướng chính">
   <a class="nav-link whitespace-nowrap shrink-0 uppercase" href="#top">Trang chủ</a>
   <a class="nav-link whitespace-nowrap shrink-0 uppercase" href="#merch-section">Tour Merch</a>
@@ -1634,7 +1564,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             </span>
             <span class="pr-1">
               <span class="block text-[11px] font-extrabold tracking-wide text-[#4C042D] leading-tight">Full Set 04 Món</span>
-              <span class="v41-num block text-xs font-extrabold text-[#130E12] leading-tight mt-0.5"><span id="hero-pill-price">554.000đ</span> <span id="hero-pill-tag" class="text-[10px] font-bold text-[#B46595]">(-10%)</span></span>
+              <span class="v41-num block text-xs font-extrabold text-[#130E12] leading-tight mt-0.5"><span id="hero-pill-price">530.100đ</span> <span id="hero-pill-tag" class="text-[10px] font-bold text-[#B46595]">(-10%)</span></span>
             </span>
           </button>
           <button type="button" id="hero-pill-quick-add" class="hero-spotlight-plus" aria-label="Thêm nhanh Full Set 04 Món size M vào giỏ hàng" title="Thêm nhanh Full Set (size M)"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M12 11v6M9 14h6"/></svg></button>
@@ -1799,8 +1729,8 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E4DDCB]/70">Full Set · 04 món</span>
           </div>
           <div class="my-5">
-            <span id="bento-fullset-price" class="v41-serif text-4xl font-bold text-[#FAF6EE] leading-none block">554.000đ</span>
-            <span id="bento-fullset-meta" class="v41-num text-xs font-semibold text-[#E19FC7] block mt-2">Tiết kiệm 62.000đ so với mua lẻ</span>
+            <span id="bento-fullset-price" class="v41-serif text-4xl font-bold text-[#FAF6EE] leading-none block">530.100đ</span>
+            <span id="bento-fullset-meta" class="v41-num text-xs font-semibold text-[#E19FC7] block mt-2">Tiết kiệm 23.900đ so với mua lẻ</span>
           </div>
           <div class="pt-3 border-t border-[#E4DDCB]/15 flex items-center justify-between gap-2 w-full text-[12px] font-semibold text-[#FAF6EE]">
             <span>Xem Full Set</span>
@@ -1840,10 +1770,10 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       <!-- Filter Tabs (Superscript Counts) & Cart Toolbar -->
       <div class="mt-6 pt-4 border-t border-[#E4DDCB]/20 flex flex-col md:flex-row items-center justify-between gap-3">
         <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Lọc danh mục Merch">
-          <button type="button" class="merch-tab-btn" data-merch-filter="all" aria-pressed="true">Tất cả<sup>5</sup></button>
+          <button type="button" class="merch-tab-btn" data-merch-filter="all" aria-pressed="true">Tất cả<sup>9</sup></button>
           <button type="button" class="merch-tab-btn" data-merch-filter="trang-phuc" aria-pressed="false">Trang phục<sup>2</sup></button>
           <button type="button" class="merch-tab-btn" data-merch-filter="phu-kien" aria-pressed="false">Phụ kiện<sup>2</sup></button>
-          <button type="button" class="merch-tab-btn" data-merch-filter="full-set" aria-pressed="false">Full Set<sup>1</sup></button>
+          <button type="button" class="merch-tab-btn" data-merch-filter="full-set" aria-pressed="false">Combo<sup>5</sup></button>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2">
           <button type="button" id="btn-open-size-inline" class="merch-toolbar-glass">
@@ -1869,82 +1799,37 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       </div>
     </div>
 
-    <!-- Bottom Luminous Full Combo Card -->
-    <article id="merch-fullset-banner" class="merch-combo-v39 relative z-10 mx-4 sm:mx-8 mt-4 mb-8 p-5 sm:p-8" data-category="full-set">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-        <!-- Left: Interactive 4-Piece Overlapped Flatlay Cluster -->
-        <div class="lg:col-span-6 flex flex-col items-center">
-          <div class="combo-flatlay-stage" aria-label="Bộ sưu tập 04 món Full Set tương tác 3D">
-            <button type="button" data-open-pdp="RS-03" class="combo-3d-piece combo-3d-rs03" aria-label="Xem Khăn Bandana Flame &amp; Vinyl">
-              <img src="assets/merch/bandana-square.webp" alt="Khăn Bandana Flame &amp; Vinyl" loading="lazy" width="480" height="473">
-              <span class="combo-piece-label">Bandana →</span>
-            </button>
-            <button type="button" data-open-pdp="RS-01" class="combo-3d-piece combo-3d-rs01" aria-label="Xem Áo Raglan Tay Dài">
-              <img src="assets/merch/raglan-flat-front.webp" alt="Áo Raglan Tay Dài" loading="lazy" width="480" height="407">
-              <span class="combo-piece-label">Áo Raglan →</span>
-            </button>
-            <button type="button" data-open-pdp="RS-02" class="combo-3d-piece combo-3d-rs02" aria-label="Xem Mũ Washed Distressed">
-              <img src="assets/merch/cap-washed-front.webp" alt="Mũ Washed Distressed" loading="lazy" width="420" height="392">
-              <span class="combo-piece-label">Mũ Washed →</span>
-            </button>
-            <button type="button" data-open-pdp="RS-04" class="combo-3d-piece combo-3d-rs04" aria-label="Xem Móc Khóa Acrylic Trái Tim">
-              <img src="assets/merch/keychain-mockup.webp" alt="Móc Khóa Acrylic Trái Tim" loading="lazy" width="320" height="317">
-              <span class="combo-piece-label">Móc Khóa →</span>
-            </button>
-          </div>
-          <p class="mt-3 text-[11.5px] font-semibold text-[#FAF6EE]/90 text-center">Di chuột &amp; bấm vào từng món để xem chi tiết</p>
+    <!-- Combo selector and live product card -->
+    <section id="merch-fullset-banner" aria-label="Combo Merch">
+      <div class="combo-options" role="group" aria-label="Chọn combo"></div>
+      <article class="combo-leather">
+        <div class="combo-back"><img class="combo-cover" loading="lazy" src="assets/merch/combos/pink.webp" alt=""></div>
+        <div class="combo-head">
+          <img src="assets/merch/motif-heart-logo.webp" class="combo-mark" loading="lazy" alt="RESOL">
+          <h3 id="combo-title" aria-live="polite"></h3>
         </div>
-
-        <!-- Right: Poster-Matched Full Set 04 Món Info, Price, Schedule Bar, Size & CTAs -->
-        <div class="lg:col-span-6 flex flex-col items-center lg:items-end text-center lg:text-right gap-3">
-          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#130E12] text-[#E4DDCB] text-[10.5px] font-extrabold uppercase tracking-[0.14em] shadow-[0_6px_14px_rgba(19,14,18,0.35)]">
-            FULL SET 04 MÓN
-          </span>
-
-          <div id="fullset-price" class="v41-serif text-5xl sm:text-[56px] font-bold text-[#2E0317] leading-none drop-shadow-[0_1px_0_rgba(255,255,255,0.28)]">
-            554.000đ
+        <div class="combo-stage">
+          <button type="button" class="combo-view" data-open-pdp="FULL-SET">
+            <img id="combo-pic" width="1280" height="920" loading="lazy" alt="">
+          </button>
+          <p><img src="assets/merch/combos/pass.webp" loading="lazy" alt="">Tặng vé Đêm Trao Giải &nbsp;·&nbsp; 16.01.2027</p>
+        </div>
+        <div class="combo-order">
+          <div class="combo-price" id="fullset-price"></div>
+          <div id="fullset-regular-wrap">Giá gốc &nbsp;<s id="fullset-regular"></s><b>Giảm 10%</b></div>
+          <div id="fullset-window-box"></div>
+          <div class="combo-sizing">
+            <span>Chọn size áo</span>
+            <div id="fullset-size-group" role="group" aria-label="Chọn size áo trong combo"></div>
+            <button type="button" id="btn-fullset-size-guide">Bảng size</button>
           </div>
-
-          <div id="fullset-regular-wrap" class="flex flex-wrap items-center justify-center lg:justify-end gap-2">
-            <span class="text-sm sm:text-[15px] font-semibold text-[#130E12]">
-              Giá gốc <s id="fullset-regular" class="v41-num decoration-[#130E12] decoration-2">616.000đ</s>
-            </span>
-            <span id="fullset-save-badge" class="inline-flex items-center px-2.5 py-0.5 rounded bg-[#E4DDCB] text-[#130E12] border border-[#130E12]/40 text-[11px] font-extrabold tracking-wider">
-              GIẢM 10%
-            </span>
-          </div>
-
-          <div id="fullset-window-box" class="w-full max-w-[330px] rounded-xl bg-[#E4DDCB] border-[1.5px] border-[#130E12]/70 px-4 py-2 text-[#130E12] text-xs font-extrabold leading-snug shadow-[2px_3px_0_rgba(19,14,18,0.30)]">
-            <span class="v41-num block">PRE-ORDER: 01/01 – 08/01</span>
-            <span class="v41-num block text-[#4C042D]">TỪ 09/01 VỀ GIÁ GỐC</span>
-          </div>
-
-          <div class="w-full max-w-[330px] pt-1">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11.5px] font-extrabold uppercase tracking-wider text-[#130E12]">Chọn size Áo: <strong id="fullset-size-label" class="text-[#FAF6EE]">M</strong></span>
-              <button type="button" id="btn-fullset-size-guide" class="text-[11.5px] font-bold text-[#130E12] underline underline-offset-4 hover:text-[#FAF6EE] cursor-pointer">Bảng size</button>
-            </div>
-            <div class="flex flex-wrap justify-center lg:justify-end gap-2" id="fullset-size-group" role="group" aria-label="Chọn size áo cho Full Set">
-              <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="S">S</button>
-              <button type="button" class="merch-size-btn merch-size-btn-light is-active" data-fs-size="M">M</button>
-              <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="L">L</button>
-              <button type="button" class="merch-size-btn merch-size-btn-light" data-fs-size="XL">XL</button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 pt-1.5 w-full">
-            <button type="button" id="btn-add-fullset" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#130E12] hover:bg-[#340417] text-[#FAF6EE] border-[1.5px] border-[#E4DDCB]/65 text-xs sm:text-[13px] font-extrabold uppercase tracking-wider shadow-[3px_4px_0_rgba(19,14,18,0.45)] transition-colors cursor-pointer">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
-              <span>Thêm Full Set vào giỏ</span>
-            </button>
-            <button type="button" data-open-pdp="FULL-SET" class="merch-btn-dust min-h-[44px] px-4 py-2.5 text-xs uppercase tracking-wider">
-              <span>Xem chi tiết</span>
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
-            </button>
+          <div class="combo-actions">
+            <button type="button" id="btn-add-fullset"><img src="assets/merch/combos/bag.webp" loading="lazy" alt=""><span></span></button>
+            <button type="button" class="combo-detail" data-open-pdp="FULL-SET">Xem chi tiết<img src="assets/merch/combos/lens.webp" loading="lazy" alt=""></button>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </section>
   </div>
 
   <!-- TẦNG 3 (SÁNG DUST VEIL): RECOMMENDED 50/50 SPLIT INTERACTIVE (Lumiel) -->
@@ -2030,7 +1915,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       <div class="lg:col-span-4">
         <div class="rounded-[10px] bg-[#FAF6EE] border border-[#4C042D]/20 shadow-[0_16px_36px_rgba(19,14,18,0.12)] overflow-hidden -rotate-1 hover:rotate-0 transition-transform">
           <button type="button" data-open-poster="kit" aria-label="Phóng to Spec Sheet bộ 04 món Merch RESOL 2027" class="group block w-full p-0 border-0 bg-[#E4DDCB] cursor-pointer overflow-hidden">
-            <img src="assets/merch/merch-kit-spec.webp" alt="Spec Sheet bộ 04 món Merch RESOL 2027" loading="lazy" width="1020" height="1360" class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-300">
+            <img src="assets/merch/merch-kit-spec.webp?v=20270101b" alt="Spec Sheet bộ 04 món Merch RESOL 2027" loading="lazy" width="1020" height="1360" class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-300">
           </button>
           <div class="p-3.5 border-t border-[#4C042D]/15 flex items-center justify-between gap-2">
             <div>
@@ -2065,7 +1950,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       <div class="lg:col-span-4">
         <div class="rounded-[10px] bg-[#FAF6EE] border border-[#4C042D]/20 shadow-[0_16px_36px_rgba(19,14,18,0.12)] overflow-hidden rotate-1 hover:rotate-0 transition-transform">
           <button type="button" data-open-poster="catalog" aria-label="Phóng to Catalog đầy đủ Merch RESOL 2027" class="group block w-full p-0 border-0 bg-[#E4DDCB] cursor-pointer overflow-hidden">
-            <img src="assets/merch/merch-catalog-full.webp" alt="Catalog đầy đủ bộ Merch RESOL 2027" loading="lazy" width="1088" height="1360" class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-300">
+            <img src="assets/merch/merch-catalog-full.webp?v=20270101b" alt="Catalog đầy đủ bộ Merch RESOL 2027" loading="lazy" width="1088" height="1360" class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-300">
           </button>
           <div class="p-3.5 border-t border-[#4C042D]/15 flex items-center justify-between gap-2">
             <div>
@@ -2254,7 +2139,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           <span class="v41-num text-[11px] font-bold text-[#4C042D] uppercase tracking-wider">01/01 – 08/01 · -10%</span>
         </div>
         <h4 class="v41-serif text-xl font-bold mb-1.5 leading-snug">Mở bán Tour Merch Pre-order</h4>
-        <p>Ưu đãi giảm 10% toàn bộ 04 món &amp; Full Set 554.000đ. <a href="#merch-section" class="font-bold text-[#4C042D] underline underline-offset-4 hover:text-[#B46595]">Đặt Merch →</a></p>
+        <p>Ưu đãi giảm 10% toàn bộ 04 món &amp; Full Set 530.100đ. <a href="#merch-section" class="font-bold text-[#4C042D] underline underline-offset-4 hover:text-[#B46595]">Đặt Merch →</a></p>
       </div>
 
       <div class="tl-item" data-cat="su-kien">
@@ -2738,7 +2623,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       </button>
     </div>
     <div class="rounded-2xl bg-[#E4DDCB] border-2 border-[#E4DDCB]/70 shadow-[0_24px_60px_rgba(8,2,12,0.88)] p-2 sm:p-3 overflow-hidden">
-      <img id="merch-poster-img" src="assets/merch/merch-kit-spec.webp" alt="Poster Merch RESOL 2027" class="w-full max-h-[80vh] object-contain mx-auto rounded-lg">
+      <img id="merch-poster-img" src="assets/merch/merch-kit-spec.webp?v=20270101b" alt="Poster Merch RESOL 2027" class="w-full max-h-[80vh] object-contain mx-auto rounded-lg">
     </div>
   </div>
 </div>
@@ -4386,43 +4271,39 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
             { src: "assets/merch/keychain-mockup.webp", label: "Cận cảnh" }
           ]
         },
-        {
-          id: "FULL-SET",
-          code: "FULL-SET",
-          name: "Full Set 04 Món Merch RESOL 2027",
-          tag: "Full Set 04 Món",
-          category: "full-set",
-          regularPrice: 616000,
-          preorderPrice: 554000,
-          sizes: ["S", "M", "L", "XL"],
-          sizeLabel: "Size Áo Raglan trong set",
-          shortDesc: "Trọn bộ sưu tập chính thức gồm 01 Áo Raglan Tay Dài, 01 Mũ Washed Distressed, 01 Khăn Bandana Flame & Vinyl và 01 Móc Khóa Acrylic Trái Tim.",
-          highlights: [
-            "Bao gồm đầy đủ 04 món: RS-01, RS-02, RS-03 và RS-04",
-            "Tiết kiệm ngay 62.000đ trong đợt Pre-order (01/01 – 08/01/2027)",
-            "Chọn size Áo Raglan (S / M / L / XL), các món phụ kiện freesize"
-          ],
-          thumb: "assets/merch/merch-kit-spec.webp",
-          altThumb: "",
-          gallery: [
-            { src: "assets/merch/merch-kit-spec.webp", label: "Trọn bộ" },
-            { src: "assets/merch/raglan-flat-front.webp", label: "RS-01 Áo" },
-            { src: "assets/merch/cap-washed-front.webp", label: "RS-02 Mũ" },
-            { src: "assets/merch/bandana-square.webp", label: "RS-03 Bandana" },
-            { src: "assets/merch/keychain-mockup.webp", label: "RS-04 Móc khóa" }
-          ]
-        }
       ];
 
+      const bundles = [
+        { id: "FULL-SET", name: "Full Set 04 Món Merch RESOL 2027", label: "Full Set 04 món", regularPrice: 589000, parts: [1, 2, 3, 4] },
+        { id: "CB-01", name: "Áo Raglan + Mũ Washed", label: "Áo + Mũ", regularPrice: 479000, parts: [1, 2] },
+        { id: "CB-02", name: "Áo Raglan + Bandana", label: "Áo + Khăn", regularPrice: 369000, parts: [1, 3] },
+        { id: "CB-03", name: "Mũ Washed + Bandana + Móc khóa", label: "Mũ + Khăn + Móc khóa", regularPrice: 299000, parts: [2, 3, 4] },
+        { id: "CB-04", name: "Bandana + Móc khóa", label: "Khăn + Móc khóa", regularPrice: 110000, parts: [3, 4] }
+      ].map(({id, name, label, regularPrice, parts}) => {
+        const contents = parts.map(n => MERCH_PRODUCTS.find(p => p.id === "RS-0" + n));
+        const thumb = "assets/merch/combos/" + id.toLowerCase() + ".webp";
+        const shirt = contents.find(p => p.sizes.length);
+        return {
+          id, code: id, name, label, regularPrice, preorderPrice: regularPrice * 9 / 10,
+          tag: id === "FULL-SET" ? label : "Combo " + parts.length + " món", category: "full-set",
+          sizes: shirt ? shirt.sizes : [], sizeLabel: "Size áo Raglan trong combo", thumb,
+          shortDesc: "Mỗi đơn kèm 01 vé QR dự Đêm Trao Giải RESOL 2027 ngày 16/01. Nhận Merch khi check-in tại Booth.",
+          highlights: contents.map(p => "01 " + p.name),
+          gallery: [{src: thumb, label}, ...contents.map(p => ({src: p.thumb, label: p.name}))]
+        };
+      });
+      MERCH_PRODUCTS.push(...bundles);
+
       const POSTER_MAP = {
-        kit: { title: "Spec Sheet · Bộ 04 Món Merch RESOL 2027", src: "assets/merch/merch-kit-spec.webp" },
-        stage: { title: "Lookbook Sân Khấu · RESOL 2027", src: "assets/merch/merch-stage-showcase.webp" },
-        catalog: { title: "Catalog Đầy Đủ & Bảng Giá · RESOL 2027", src: "assets/merch/merch-catalog-full.webp" }
+        kit: { title: "Spec Sheet · Bộ 04 Món Merch RESOL 2027", src: "assets/merch/merch-kit-spec.webp?v=20270101b" },
+        stage: { title: "Lookbook Sân Khấu · RESOL 2027", src: "assets/merch/merch-stage-showcase.webp?v=20270101b" },
+        catalog: { title: "Catalog Đầy Đủ & Bảng Giá · RESOL 2027", src: "assets/merch/merch-catalog-full.webp?v=20270101b" }
       };
 
       const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const fmtVND = (n) => new Intl.NumberFormat("vi-VN").format(n) + "đ";
-      const fmtK = (n) => Math.round(n / 1000) + "K";
+      const separateTotal = MERCH_PRODUCTS.filter(p => /^RS-0[1-4]$/.test(p.id))
+        .reduce((sum, p) => sum + p.preorderPrice, 0);
       const isPreorderActive = () => Date.now() <= PREORDER_END;
       const getUnitPrice = (p) => (isPreorderActive() ? p.preorderPrice : p.regularPrice);
 
@@ -4440,7 +4321,6 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
 
       let cart = loadCart();
       let activeFilter = "all";
-      let fullsetSize = "M";
       let pdpProduct = null;
       let pdpSize = "M";
       let pdpQty = 1;
@@ -4464,6 +4344,54 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         document.body.style.overflow = (lock || anyOpen) ? "hidden" : "";
       }
 
+      // Keep the floating shortcut clear of size and purchase buttons on small screens.
+      const shortcut = document.getElementById("btn-back-to-top");
+      if (shortcut && "IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          shortcut.classList.toggle("combo-in-view", entry.isIntersecting);
+        }).observe(fullsetBanner);
+      }
+      const comboSizes = new Map();
+      let selectedBundle = bundles[0];
+      const comboTabs = fullsetBanner.querySelector(".combo-options");
+      comboTabs.innerHTML = bundles.map(p =>
+        `<button type="button" data-combo="${p.id}" aria-pressed="false">${escHtml(p.label)}</button>`
+      ).join("");
+
+      function showBundle(p) {
+        selectedBundle = p;
+        comboTabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.combo === p.id)));
+        const title = p.id === "FULL-SET" ? p.label : p.name;
+        document.getElementById("combo-title").textContent = title;
+        const pic = document.getElementById("combo-pic");
+        pic.src = p.thumb;
+        pic.alt = title;
+        fullsetBanner.querySelectorAll("[data-open-pdp]").forEach(b => b.dataset.openPdp = p.id);
+        fullsetBanner.querySelector(".combo-view").setAttribute("aria-label", "Xem " + title);
+        fullsetBanner.querySelector("#btn-add-fullset span").textContent =
+          p.id === "FULL-SET" ? "Thêm Full Set vào giỏ" : "Thêm combo vào giỏ";
+        fullsetBanner.querySelector(".combo-sizing").hidden = !p.sizes.length;
+        const size = comboSizes.get(p.id) || "M";
+        document.getElementById("fullset-size-group").innerHTML = p.sizes.map(s =>
+          `<button type="button" data-fs-size="${s}" aria-pressed="${size === s}">${s}</button>`
+        ).join("");
+        updateBundlePrice();
+      }
+
+      function updateBundlePrice() {
+        const pre = isPreorderActive();
+        document.getElementById("fullset-price").textContent = fmtVND(getUnitPrice(selectedBundle));
+        document.getElementById("fullset-regular-wrap").hidden = !pre;
+        document.getElementById("fullset-regular").textContent = fmtVND(selectedBundle.regularPrice);
+        document.getElementById("fullset-window-box").innerHTML = pre
+          ? "<span>Pre-order &nbsp;01/01 – 08/01</span><span>Từ 09/01 về giá gốc</span>"
+          : "<span>Đang mở bán chính thức</span>";
+      }
+      comboTabs.addEventListener("click", e => {
+        const b = e.target.closest("[data-combo]");
+        if (b) showBundle(bundles.find(p => p.id === b.dataset.combo));
+      });
+
       // Countdown & Pre-order window updater
       const offer = document.getElementById("merch-offer");
       function dismissOffer() {
@@ -4472,18 +4400,21 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         lockScroll(false);
       }
 
+      let lastPreorder = isPreorderActive();
       function updatePreorderUI() {
         const now = Date.now();
         if (now > PREORDER_END) dismissOffer();
+        if (lastPreorder !== isPreorderActive()) {
+          lastPreorder = isPreorderActive();
+          updateBundlePrice();
+          renderGrid();
+          if (!cartDrawer.classList.contains("hidden") && cart.length) renderCart();
+          if (!pdpModal.classList.contains("hidden")) closePDP();
+        }
         const label = document.getElementById("merch-window-label");
         const digits = document.getElementById("merch-countdown-digits");
         const noticePill = document.getElementById("merch-notice-pill");
         const cartNote = document.getElementById("cart-window-note");
-        const fsSave = document.getElementById("fullset-save-badge");
-        const fsPrice = document.getElementById("fullset-price");
-        const fsReg = document.getElementById("fullset-regular");
-        const fsRegWrap = document.getElementById("fullset-regular-wrap");
-        const fsWinBox = document.getElementById("fullset-window-box");
         const fsObj = MERCH_PRODUCTS.find((p) => p.id === "FULL-SET");
 
         if (now <= PREORDER_END) {
@@ -4507,25 +4438,11 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           }
           if (noticePill) noticePill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_mall</span><span>Pre-order 01/01 – 08/01</span>';
           if (cartNote) cartNote.textContent = "Áp dụng giá Pre-order -10% (01/01 – 08/01/2027)";
-          if (fsObj) {
-            if (fsSave) fsSave.classList.remove("hidden");
-            if (fsRegWrap) fsRegWrap.classList.remove("hidden");
-            if (fsPrice) fsPrice.textContent = fmtVND(fsObj.preorderPrice);
-            if (fsReg) { fsReg.textContent = fmtVND(fsObj.regularPrice); fsReg.classList.remove("hidden"); }
-            if (fsWinBox) fsWinBox.innerHTML = '<span class="merch-num block">PRE-ORDER: 01/01 – 08/01</span><span class="merch-num block text-[#4C042D]">TỪ 09/01 VỀ GIÁ GỐC</span>';
-          }
         } else {
           if (label) label.textContent = "Giá chính thức · Mua Merch để nhận QR tham dự Đêm nhạc 16/01";
           if (digits) digits.classList.add("hidden");
           if (noticePill) noticePill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">shopping_bag</span><span>Đang mở bán chính thức</span>';
           if (cartNote) cartNote.textContent = "Giá chính thức · Nhận tại Booth & Check-in Đêm nhạc 16/01";
-          if (fsObj) {
-            if (fsSave) fsSave.classList.add("hidden");
-            if (fsRegWrap) fsRegWrap.classList.add("hidden");
-            if (fsPrice) fsPrice.textContent = fmtVND(fsObj.regularPrice);
-            if (fsReg) fsReg.classList.add("hidden");
-            if (fsWinBox) fsWinBox.innerHTML = '<span class="block text-[#4C042D]">GIÁ CHÍNH THỨC · ĐANG MỞ BÁN</span><span class="block text-[11px] font-semibold">Mua Merch nhận QR dự Đêm nhạc 16/01</span>';
-          }
         }
 
         // v41 sync: Hero Pill, Banner window, Bento cards, Recommended split
@@ -4548,7 +4465,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
           if (bentoSub) bentoSub.textContent = isPre ? "Trong 08 ngày đầu" : "Món phiên bản giới hạn";
           if (bentoNote) bentoNote.textContent = isPre ? "01/01 – 08/01/2027 · Từ 09/01 tự động về giá gốc." : "Mua Merch để nhận QR tham dự Đêm nhạc 16/01.";
           if (bentoFsPrice) bentoFsPrice.textContent = fmtVND(isPre ? fsObj.preorderPrice : fsObj.regularPrice);
-          if (bentoFsMeta) bentoFsMeta.textContent = isPre ? "Tiết kiệm 62.000đ so với mua lẻ" : "Trọn bộ giá chính thức";
+          if (bentoFsMeta) bentoFsMeta.textContent = isPre ? "Tiết kiệm " + fmtVND(separateTotal - fsObj.preorderPrice) + " so với mua lẻ" : "Trọn bộ giá chính thức";
         }
         if (typeof window.__v41RefreshRec === "function") window.__v41RefreshRec();
       }
@@ -4762,7 +4679,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         lastFocusEl = triggerEl || document.activeElement;
         pdpModal.classList.toggle("from-offer", fromOffer);
         pdpProduct = p;
-        pdpSize = p.sizes.length ? (p.id === "FULL-SET" ? fullsetSize : "M") : "";
+        pdpSize = p.sizes.length ? (comboSizes.get(p.id) || "M") : "";
         pdpQty = 1;
 
         const pre = isPreorderActive();
@@ -4927,15 +4844,13 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         }
         const fsBtn = e.target.closest("[data-fs-size]");
         if (fsBtn) {
-          fullsetSize = fsBtn.getAttribute("data-fs-size") || "M";
-          document.querySelectorAll("[data-fs-size]").forEach((b) => b.classList.toggle("is-active", b === fsBtn));
-          const lbl = document.getElementById("fullset-size-label");
-          if (lbl) lbl.textContent = fullsetSize;
+          comboSizes.set(selectedBundle.id, fsBtn.dataset.fsSize);
+          fullsetBanner.querySelectorAll("[data-fs-size]").forEach(b => b.setAttribute("aria-pressed", String(b === fsBtn)));
         }
       });
 
       document.getElementById("btn-add-fullset")?.addEventListener("click", (e) => {
-        addToCart("FULL-SET", fullsetSize, 1);
+        addToCart(selectedBundle.id, comboSizes.get(selectedBundle.id), 1);
         openCartDrawer(e.currentTarget);
       });
 
@@ -4994,6 +4909,10 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         const sb = e.target.closest("[data-pdp-size]");
         if (!sb) return;
         pdpSize = sb.getAttribute("data-pdp-size") || "M";
+        if (pdpProduct.category === "full-set") {
+          comboSizes.set(pdpProduct.id, pdpSize);
+          if (selectedBundle.id === pdpProduct.id) showBundle(selectedBundle);
+        }
         document.getElementById("pdp-size-selected").textContent = pdpSize;
         document.querySelectorAll("#pdp-size-group .merch-size-btn").forEach((b) => b.classList.toggle("is-active", b === sb));
       });
@@ -5364,7 +5283,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       // Hero Floating Spotlight Pill bindings
       document.getElementById("hero-pill-open-pdp")?.addEventListener("click", (e) => openPDP("FULL-SET", e.currentTarget));
       document.getElementById("hero-pill-quick-add")?.addEventListener("click", (e) => {
-        addToCart("FULL-SET", "M", 1);
+        addToCart("FULL-SET", comboSizes.get("FULL-SET"), 1);
         openCartDrawer(e.currentTarget);
       });
 
@@ -5390,7 +5309,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         const dotsWrap = document.getElementById("rec-dots");
 
         if (imgEl) {
-          imgEl.src = p.id === "FULL-SET" ? "assets/merch/raglan-flat-front.webp" : p.thumb;
+          imgEl.src = p.thumb;
           imgEl.alt = p.name;
         }
         if (tagEl) tagEl.textContent = p.tag || "RESOL 2027";
@@ -5452,6 +5371,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
       document.getElementById("jury-next-btn")?.addEventListener("click", () => juryTrack?.scrollBy({ left: 280, behavior: "smooth" }));
 
       // Init
+      showBundle(selectedBundle);
       updatePreorderUI();
       renderGrid();
       renderRecommended();
@@ -5464,7 +5384,7 @@ body#top :is(button,input,textarea,select) {font-family:var(--font-sans);}
         offer.querySelector(".offer-set s").textContent = fmtVND(fullSet.regularPrice);
         const setPrice = getUnitPrice(fullSet);
         offer.querySelector(".offer-set b").textContent = fmtVND(setPrice);
-        offer.querySelector(".offer-saving").textContent = "Tiết kiệm " + fmtK(fullSet.regularPrice - setPrice) + " · -10%";
+        offer.querySelector(".offer-saving").textContent = "Tiết kiệm " + fmtVND(fullSet.regularPrice - setPrice) + " · -10%";
         offer.addEventListener("cancel", e => {
           e.preventDefault();
           dismissOffer();

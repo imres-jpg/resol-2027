@@ -117,3 +117,46 @@ assert(post("btc_checkin_confirm",{qrPayload},staff).ok);
 assert(!post("btc_checkin_confirm",{qrPayload},staff).ok);
 assert.equal(sheets.Orders.rows.length,2);
 console.log("OK: simulated Apps Script setup, purchase, approval, email and duplicate check-in");
+
+// Exercise all combinations on both sides of the preorder cutoff, including fulfillment.
+const combos = [
+  ["FULL-SET", "XL", 589000],
+  ["CB-01", "S", 479000],
+  ["CB-02", "L", 369000],
+  ["CB-03", "", 299000],
+  ["CB-04", "", 110000]
+];
+for (const [date, pre] of [["2027-01-08T23:59:59+07:00", true], ["2027-01-09T00:00:00+07:00", false]]) {
+  api.Date = class extends Date { static now() { return Date.parse(date); } };
+  const items = combos.map(([id, size]) => ({id, size, qty: 1, unitPrice: 1}));
+  for (const item of items) {
+    const bad = {...item, size: item.size ? "" : "S"};
+    assert.equal(post("create_order", {...buyer, items: [bad]}).code, "INVALID_SIZE");
+  }
+  const result = post("create_order", {...buyer, items, grandTotal: 1});
+  assert(result.ok, JSON.stringify(result));
+  const {order} = result;
+  const regular = combos.reduce((total, row) => total + row[2], 0);
+  const total = pre ? regular * 9 / 10 : regular;
+  assert.equal(order.regularSubtotal, regular);
+  assert.equal(order.discountAmount, regular - total);
+  assert.equal(order.grandTotal, total);
+  assert(ResolPayment.payload(order).includes("5407" + total));
+  for (const [id, size, price] of combos) {
+    const line = order.items.find(p => p.id === id);
+    assert.equal(line.unitPrice, pre ? price * 9 / 10 : price);
+    assert.equal(line.size, size || "Freesize");
+  }
+}
+delete api.Date;
+const mock = post("create_order", {...buyer, items: [
+  {id: "CB-01", size: "M", qty: 2}, {id: "CB-01", size: "L", qty: 1}, {id: "CB-04", qty: 1}
+]});
+assert.equal(mock.order.items.length, 3);
+const bundle = post("btc_confirm_payment", {orderCode: mock.order.orderCode}, admin);
+assert(bundle.ok);
+assert.equal(mail.length, 2);
+const pass = {qrPayload: bundle.order.pickupQrPayload};
+assert(post("btc_checkin_confirm", pass, staff).ok);
+assert(!post("btc_checkin_confirm", pass, staff).ok);
+console.log("OK: 5 combos, sizes, both tiers, VietQR, email and single check-in");

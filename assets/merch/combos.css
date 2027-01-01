@@ -1,0 +1,128 @@
+/* Merch combo selector. Only the active offer uses the stitched leather artwork. */
+#merch-fullset-banner {
+  position:relative; z-index:10; margin:1rem auto 2rem; width:94%; max-width:1210px;
+  font-family:"Plus Jakarta Sans",sans-serif;
+  scroll-margin-top:90px;
+}
+#merch-fullset-banner [hidden] {display:none}
+#merch-fullset-banner button {cursor:pointer; touch-action:manipulation}
+#merch-fullset-banner button:focus-visible {outline:3px solid #fff6e4; outline-offset:3px;box-shadow:0 0 0 6px #48062f}
+.combo-options {
+  display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:0 0 18px;
+}
+.combo-options button {
+  padding:10px 17px; min-height:44px; font-size:13px; font-weight:800;
+  color:#fce3ef; border:1px solid #edb2cf73; border-radius:24px; background:#1809188c;
+}
+.combo-options button[aria-pressed=true] {color:#31071a; background:#efbbd5; border-color:#f9e6e3}
+.combo-leather {
+  isolation:isolate; position:relative; display:grid; grid-template-columns:51% 49%;
+  grid-template-areas:"stage head" "stage order"; align-content:center;
+  min-height:clamp(450px,39vw,535px); padding:3% 0 3.8%;
+  overflow:hidden; border-radius:16px; color:#300819; background:#d189ae;
+  text-align:center; text-shadow:0 1px #fff3f194; box-shadow:0 14px 26px #14030a66;
+}
+.combo-cover {position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none}
+.combo-head,.combo-order {width:79%; margin-inline:auto; transform:translateX(-4%)}
+.combo-head {grid-area:head; align-self:end}
+.combo-mark {display:block; width:32%; margin:0 auto 6px; mix-blend-mode:multiply; filter:drop-shadow(0 -1px 0 #ffecf7aa)}
+body#top #combo-title {
+  display:flex; gap:12px; align-items:center; justify-content:center; font-family:"Plus Jakarta Sans",sans-serif; text-wrap:balance;
+  font-size:clamp(13px,1.27vw,17px); font-weight:800; text-transform:uppercase; letter-spacing:.07em; line-height:1.35;
+}
+body#top #combo-title::before,body#top #combo-title::after {content:""; height:1px; background:#58153690; flex:1; box-shadow:0 1px #ffe9ea85}
+.combo-stage {grid-area:stage; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; padding:0 4% 0 8%}
+.combo-stage:after {content:""; position:absolute; right:0; top:10%; bottom:10%; width:1px; background:#58153690; box-shadow:1px 1px #ffe9ea85}
+.combo-view {width:100%; border:none; background:none; padding:0}
+#combo-pic {width:100%; height:auto; display:block; transition:transform .35s ease}
+.combo-stage p {display:flex; align-items:center; justify-content:center; gap:7px; font-weight:700; color:#fff4e5; text-shadow:0 1px 3px #320114,0 1px 1px #38021f; font-size:clamp(13px,1.31vw,17px);margin:8px 0 0}
+.combo-stage p img {width:2em}
+.combo-order {grid-area:order}
+.combo-price {font:700 clamp(52px,6.6vw,84px)/1.1 "Cormorant Garamond",Georgia,serif; letter-spacing:-.025em; font-variant-numeric:lining-nums; margin:4px auto 1px; text-shadow:0 1.5px #fce5e6a8,0 -1px #270317b0}
+#fullset-regular-wrap {display:flex; align-items:center; justify-content:center; font-size:clamp(14px,1.35vw,17px); font-weight:600}
+#fullset-regular-wrap b {margin-left:14px; padding:4px 12px; border:1px solid #31071a; border-radius:6px; background:#fff2e9e0; font-size:.8em; text-transform:uppercase; font-weight:800; letter-spacing:.05em}
+#fullset-window-box {
+  margin:16px 0; padding:12px 0; border-block:1px solid #58153690; box-shadow:0 1px #ffe9ea85,inset 0 1px #ffe9ea85;
+  display:flex; align-items:center; justify-content:space-evenly; font-size:clamp(11px,1.06vw,14px); font-weight:800; text-transform:uppercase;
+}
+#fullset-window-box span {flex:1}
+#fullset-window-box span+span {border-left:1px solid #58153690; font-weight:700}
+.combo-sizing,#fullset-size-group,.combo-actions,.combo-actions button {display:flex;align-items:center;justify-content:space-between}
+.combo-sizing {font-size:clamp(11px,1vw,13px);font-weight:800; gap:6px; margin:0 0 18px}
+.combo-sizing span {text-transform:uppercase}
+#btn-fullset-size-guide {text-decoration:underline;text-underline-offset:3px; min-height:42px; font-weight:700}
+#fullset-size-group {gap:8px}
+#fullset-size-group button,.combo-actions button {
+  color:#31071a; border-radius:9px; font-weight:800; background:linear-gradient(#fff0f355,#f2bed033);
+  border:1px solid #431126; box-shadow:0 2px 0 #3d1125b0,0 3px 5px #31071a50,inset 0 1px #fff0f3a6;
+}
+#fullset-size-group button {min-width:clamp(35px,3.5vw,46px); min-height:42px; font-size:14px}
+.combo-actions {gap:12px; margin-top:18px}
+.combo-actions button {
+  position:relative; min-height:52px; justify-content:center; gap:8px; padding:8px;
+  font-size:clamp(11px,1.12vw,15px); text-transform:uppercase; background:linear-gradient(#fff6ea,#e6cfc8)
+}
+.combo-actions button::after {content:""; position:absolute; inset:4px; border:1px dashed #ad778b99; border-radius:6px; pointer-events:none}
+.combo-actions button img {width:1.7em}
+.combo-actions .combo-detail {flex:1}
+#fullset-size-group [aria-pressed=true],#btn-add-fullset {
+  color:#fff4e6; background:linear-gradient(#4c102c,#210717); text-shadow:0 1px #210717; border-color:#370a1d;
+}
+#btn-add-fullset {flex:1.65}
+#btn-add-fullset::after {border-color:#fac9d893}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .combo-view:hover #combo-pic {transform:translateY(-4px) scale(1.025)}
+  .combo-actions button:hover,.combo-options button:hover,#fullset-size-group button:hover {filter:brightness(1.13); transform:translateY(-1px)}
+}
+@media(max-width:960px) {
+  .combo-head,.combo-order {width:88%; transform:translateX(-2%)}
+  #fullset-size-group {gap:5px}
+  .combo-options button {padding-inline:12px}
+  .combo-actions {gap:8px}
+  .combo-actions button {gap:5px}
+}
+@media(max-width:780px) {
+  #merch-fullset-banner {width:95%; max-width:445px; margin-bottom:16px}
+  .combo-options {gap:6px; margin-bottom:12px}
+  .combo-options button {font-size:12px; min-height:40px; padding:7px 11px}
+  .combo-leather {
+    display:flex; flex-direction:column; align-items:center; padding:8% 8% 7%;
+    border-radius:12px; min-height:0;
+  }
+  .combo-back {position:absolute; inset:0; z-index:-1; container-type:size}
+  .combo-cover {z-index:auto;max-width:none; top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
+  @supports not (container-type:size) { .combo-cover {display:none} }
+  .combo-leather:before {
+    content:""; position:absolute; inset:0; z-index:-2;
+    background:url("combos/pink.webp") center / 100% 100% no-repeat;
+  }
+  .combo-head,.combo-order,.combo-stage {width:100%; transform:none; padding:0}
+  .combo-mark {width:36%; margin-bottom:4px}
+  body#top #combo-title {font-size:clamp(12px,3.6vw,16px);gap:4px;letter-spacing:.035em;min-height:2.7em}
+  body#top #combo-title:after,body#top #combo-title:before,.combo-stage:after {display:none}
+  .combo-view {margin-top:0;max-width:320px}
+  .combo-stage p {font-size:clamp(11px,3.2vw,15px);margin:1px 0 10px;white-space:nowrap;gap:4px}
+  .combo-stage {border-bottom:1px solid #58153690; box-shadow:0 1px #ffe9ea85}
+  .combo-price {font-size:clamp(50px,15.5vw,70px); margin:9px 0}
+  #fullset-window-box {flex-direction:column; gap:3px; border-top:none; box-shadow:0 1px #ffe9ea85; font-size:13px; margin:5px 0 10px}
+  #fullset-window-box span+span {border:none; font-size:12px}
+  .combo-sizing {display:grid; grid-template-columns:1fr auto; text-align:left; gap:5px; font-size:12px; margin:0}
+  #fullset-size-group {grid-column:1/-1; grid-row:2; gap:10px}
+  #fullset-size-group button {flex:1; min-height:44px}
+  .combo-actions {flex-direction:column; margin-top:18px; gap:6px}
+  .combo-actions button {width:100%;font-size:13px;gap:8px}
+  .combo-actions .combo-detail {background:none; border:0; box-shadow:none;min-height:44px; font-size:12px}
+  .combo-detail::after {display:none}
+}
+
+@media(max-width:780px) {
+  #btn-back-to-top.combo-in-view {visibility:hidden}
+  #fullset-regular-wrap {white-space:nowrap}
+}
+@media(max-width:360px) {
+  #fullset-regular-wrap {font-size:12px}
+  #fullset-regular-wrap b {padding:4px 6px; margin-left:8px}
+  .combo-options button {font-size:11px; padding-inline:7px}
+  .combo-options {gap:5px}
+  .combo-actions button {font-size:12px}
+}

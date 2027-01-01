@@ -84,10 +84,69 @@ MERCH_CATALOG: dict[str, dict[str, Any]] = {
         "id": "FULL-SET",
         "code": "FULL-SET",
         "name": "Full Set 04 Món Merch RESOL 2027",
-        "regularPrice": 616000,
-        "preorderPrice": 554000,
+        "regularPrice": 589000,
+        "preorderPrice": 530100,
         "sizes": ["S", "M", "L", "XL"],
         "bundleIncludes": ["RS-01 (theo size chọn)", "RS-02 Mũ", "RS-03 Bandana", "RS-04 Móc khóa"],
+    },
+    "CB-01": {
+        "id": "CB-01",
+        "code": "CB-01",
+        "name": "Áo Raglan + Mũ Washed",
+        "regularPrice": 479000,
+        "preorderPrice": 431100,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "bundleIncludes": [
+            "RS-01",
+            "RS-02"
+        ]
+    },
+    "CB-02": {
+        "id": "CB-02",
+        "code": "CB-02",
+        "name": "Áo Raglan + Bandana",
+        "regularPrice": 369000,
+        "preorderPrice": 332100,
+        "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL"
+        ],
+        "bundleIncludes": [
+            "RS-01",
+            "RS-03"
+        ]
+    },
+    "CB-03": {
+        "id": "CB-03",
+        "code": "CB-03",
+        "name": "Mũ Washed + Bandana + Móc khóa",
+        "regularPrice": 299000,
+        "preorderPrice": 269100,
+        "sizes": [],
+        "bundleIncludes": [
+            "RS-02",
+            "RS-03",
+            "RS-04"
+        ]
+    },
+    "CB-04": {
+        "id": "CB-04",
+        "code": "CB-04",
+        "name": "Bandana + Móc khóa",
+        "regularPrice": 110000,
+        "preorderPrice": 99000,
+        "sizes": [],
+        "bundleIncludes": [
+            "RS-03",
+            "RS-04"
+        ]
     },
 }
 
