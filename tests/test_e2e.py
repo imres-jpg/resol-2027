@@ -235,6 +235,8 @@ def run_all_tests() -> None:
             html_file = tmp_outbox / f"{booth_code}.html"
             assert eml_file.is_file() and html_file.is_file()
             msg = email.message_from_bytes(eml_file.read_bytes(), policy=email.policy.default)
+            assert msg["From"].addresses[0].addr_spec == "imres@vnuis.edu.vn"
+            assert msg["Reply-To"].addresses[0].addr_spec == "imres@vnuis.edu.vn"
             assert msg["To"] == "booth.test@example.com"
             assert booth_code in msg["Subject"]
             png_parts = [p for p in msg.walk() if p.get_content_type() == "image/png"]

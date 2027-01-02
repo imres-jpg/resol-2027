@@ -42,6 +42,7 @@ except ImportError:  # pragma: no cover
 ICT = timezone(timedelta(hours=7))
 
 # Exact Pre-order window from 42/index.html
+MERCH_SENDER = "imres@vnuis.edu.vn"
 PREORDER_START_ISO = "2027-01-01T00:00:00+07:00"
 PREORDER_END_ISO = "2027-01-08T23:59:59+07:00"
 PREORDER_END_TS = datetime.fromisoformat(PREORDER_END_ISO).timestamp()
@@ -315,10 +316,10 @@ class EmailDispatcher:
         html_cid = render_html(f"cid:{cid_val}")
         html_preview = render_html(f"data:image/png;base64,{png_b64}")
 
-        from_addr = self.smtp_cfg.get("from_addr") or "no-reply@resol2027.local"
         msg = EmailMessage()
         msg["Subject"] = subject
-        msg["From"] = from_addr
+        msg["From"] = f"BTC RESOL 2027 - IMRES <{MERCH_SENDER}>"
+        msg["Reply-To"] = MERCH_SENDER
         msg["To"] = recipient
         msg.set_content(plain_body)
         msg.add_alternative(html_cid, subtype="html")
@@ -352,6 +353,9 @@ class EmailDispatcher:
                 password = str(self.smtp_cfg.get("password") or "")
                 if not host or not user or not password:
                     return ("FAILED", "", "Thiếu cấu hình SMTP (RESOL_SMTP_HOST / USER / PASS).")
+                configured_from = str(self.smtp_cfg.get("from_addr") or MERCH_SENDER).strip().lower()
+                if configured_from != MERCH_SENDER or user.lower() != MERCH_SENDER:
+                    return ("FAILED", "", f"Cần cấu hình SMTP bằng tài khoản {MERCH_SENDER}.")
                 if port == 465:
                     with smtplib.SMTP_SSL(host, port, timeout=20) as smtp:
                         smtp.login(user, password)

@@ -12,12 +12,13 @@
  *                        [{"username":"btc_admin","role":"admin","salt":"...","pinHash":"..."}]
  *                        (dùng hàm setupResolMerch() một lần trong Apps Script Editor để sinh)
  *     BANK_INFO_JSON   : (Tùy chọn) {"bankName":"...","accountNumber":"...","accountOwner":"..."}
- *     AUTO_SEND_EMAIL  : Đặt "true" để tự động gửi email chứa ảnh QR PNG qua MailApp khi admin xác nhận thanh toán.
+ *     AUTO_SEND_EMAIL  : Đặt "true" để tự động gửi email chứa ảnh QR PNG từ địa chỉ CLB khi admin xác nhận thanh toán.
  *
  * Giao thức tương thích 100% với frontend `44-checkin/index.html` và `44-checkin/btc-checkin.html`
  * thông qua tham số `action` trong POST JSON (hoặc GET ?action=health|catalog).
  */
 
+const MERCH_SENDER = "imres@vnuis.edu.vn";
 const RESOL_PREORDER_END_MS = Date.parse("2027-01-08T23:59:59+07:00");
 const RESOL_SESSION_TTL_SEC = 12 * 3600;
 const RESOL_CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -441,6 +442,22 @@ function handleResendEmail_(body, actor) {
   }
 }
 
+// Check the effective deployment identity, never a client-provided sender.
+function merchSender_() {
+  const primary = Session.getEffectiveUser().getEmail().trim().toLowerCase();
+  if (primary === MERCH_SENDER) return {primary:true, address:MERCH_SENDER};
+  const alias = GmailApp.getAliases().find(a => a.toLowerCase() === MERCH_SENDER);
+  if (!alias) throw new Error("Chưa có quyền gửi từ " + MERCH_SENDER + ". Kiểm tra địa chỉ gửi trong Gmail rồi gửi lại QR.");
+  return {primary:false, address:alias};
+}
+
+// Run manually as the deployment owner. No order changes or outgoing mail.
+function checkMerchSender() {
+  const sender = merchSender_();
+  console.log("Địa chỉ gửi Merch: " + sender.address);
+  return sender.address;
+}
+
 function sendQrEmailGas_(ss, sheet, rowIndex, r, actor, isResend) {
   const enabled = String(PropertiesService.getScriptProperties().getProperty("AUTO_SEND_EMAIL") || "").toLowerCase() === "true";
   if (!enabled) {
@@ -451,6 +468,7 @@ function sendQrEmailGas_(ss, sheet, rowIndex, r, actor, isResend) {
     return { status: r.emailStatus };
   }
   try {
+    const sender = merchSender_();
     const serialized = serializeOrder_(r, "btc");
     const pngBlob = buildQrPngBlob_(serialized.pickupQrPayload, 8).setName("RESOL2027-QR-" + r.orderCode + ".png");
     const subject = "[RESOL 2027] Xác nhận thanh toán & Mã QR Check-in Đêm nhạc + Nhận Merch (#" + r.orderCode + ")";
@@ -479,21 +497,26 @@ function sendQrEmailGas_(ss, sheet, rowIndex, r, actor, isResend) {
       "<table style='width:100%;border-collapse:collapse;font-size:13px;'>" + rowsHtml +
       "<tr><td colspan='2' style='padding:10px;font-weight:800;'>TỔNG ĐÃ XÁC NHẬN</td><td style='padding:10px;text-align:right;font-weight:800;color:#4C042D;'>" + fmtVndGas_(serialized.grandTotal) + "</td></tr></table></div></div></body></html>";
 
-    MailApp.sendEmail({
-      to: r.buyerEmail,
-      subject: subject,
-      body: plainBody,
+    const options = {
+      name: "BTC RESOL 2027 - IMRES",
+      replyTo: MERCH_SENDER,
       htmlBody: htmlBody,
       inlineImages: { resolQr: pngBlob },
       attachments: [pngBlob]
-    });
+    };
+    if (sender.primary) {
+      MailApp.sendEmail(r.buyerEmail, subject, plainBody, options);
+    } else {
+      options.from = sender.address;
+      GmailApp.sendEmail(r.buyerEmail, subject, plainBody, options);
+    }
     const ts = nowIso_();
     r.emailStatus = "SENT";
     r.emailSentAt = ts;
     r.emailError = "";
     r.updatedAt = ts;
     writeOrderRow_(sheet, rowIndex, r);
-    appendAuditLog_(ss, isResend ? "QR_EMAIL_RESENT" : "QR_EMAIL_SENT", r.orderCode, actor.username, actor.role, "SENT", { to: maskEmail_(r.buyerEmail) });
+    appendAuditLog_(ss, isResend ? "QR_EMAIL_RESENT" : "QR_EMAIL_SENT", r.orderCode, actor.username, actor.role, "SENT", { to: maskEmail_(r.buyerEmail), from: MERCH_SENDER });
     return { status: "SENT" };
   } catch (err) {
     r.emailStatus = "FAILED";

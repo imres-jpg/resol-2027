@@ -7,9 +7,17 @@ Giữ nguyên dự án đăng ký ban nhạc trong RESOL2027_AppsScript_Final.js
 3. Hàm thiết lập kiểm tra Orders và Audit_Logs, tạo khóa QR_SECRET, SESSION_SECRET, BTC_USERS_JSON, SPREADSHEET_ID và bật AUTO_SEND_EMAIL cho cấu hình mới. Chạy lại giữ nguyên khóa, tài khoản và đơn. Không ghi mật khẩu, khóa hay dữ liệu đơn vào Git.
 4. Chọn **Deploy → New deployment → Web app**. Chọn **Execute as Me**, **Who has access Anyone** để khách có thể đặt hàng. Bảng tính vẫn riêng tư. Các thao tác BTC cần phiên đăng nhập.
 5. Kiểm tra đường dẫn Web App kết thúc bằng /exec với ?action=health. Trường service phải là resol-2027-merch-checkin-gas. Gán URL /exec không kèm tham số cho appsScriptUrl trong [config.js](../config.js) và cập nhật GitHub Pages. Trang khách và trang BTC cùng dùng URL này.
-6. Kiểm tra đăng nhập BTC, trạng thái đơn, hộp thư và camera trên HTTPS trước khi mở bán. Không đánh dấu đã thu tiền khi chưa đối chiếu sao kê. Nếu email lỗi, dùng nút gửi lại sau khi kiểm tra quyền MailApp và hạn mức.
+6. Kiểm tra đăng nhập BTC, trạng thái đơn, hộp thư và camera trên HTTPS trước khi mở bán. Không đánh dấu đã thu tiền khi chưa đối chiếu sao kê. Nếu email lỗi, dùng nút gửi lại sau khi kiểm tra quyền gửi của CLB và hạn mức.
 
 Với dự án Apps Script độc lập, đặt SPREADSHEET_ID và BTC_USERS_JSON đã băm trong Script Properties trước khi chạy setupResolMerch. Chỉ lưu bản ghi gồm username, role, salt và pinHash theo định dạng createHashedBtcUserRecord. Không đưa thông tin đăng nhập vào nhật ký hoặc mã triển khai.
+
+## Email xác nhận thanh toán và vé QR
+
+- Thư xác nhận và mã QR dùng chung địa chỉ gửi và nhận phản hồi `imres@vnuis.edu.vn`, kể cả khi gửi lại. Không thay đổi dự án đăng ký ban nhạc.
+- Tài khoản thực thi Web App phải là tài khoản CLB hoặc có địa chỉ CLB đã được xác minh trong mục **Gửi thư bằng địa chỉ** của Gmail. Việc thêm địa chỉ này cấp quyền gửi với danh nghĩa CLB cho tài khoản đó. GmailApp yêu cầu quyền Gmail khi cấp phép cho mã mới.
+- Trước khi cập nhật phiên bản Web App đang dùng, chủ triển khai chạy `checkMerchSender` trong Apps Script và kiểm tra nhật ký hiển thị đúng địa chỉ. Hàm này không gửi thư và không thay đổi đơn. Giữ nguyên bảng, khóa QR và URL triển khai hiện có khi cập nhật.
+- Nếu quyền gửi bị mất, bản mới ghi trạng thái `FAILED` khi gửi thất bại và giữ nguyên thanh toán cùng mã QR. Sau khi khôi phục quyền, admin dùng **Gửi lại mail QR** trên đơn đó.
+- Máy chủ Python chạy riêng mặc định lưu bản xem trước. Chế độ SMTP dùng tài khoản CLB cho cả `RESOL_SMTP_USER` và `RESOL_SMTP_FROM`. Không đưa mật khẩu vào Git.
 
 ## Tài khoản và bảng điều hành tiếng Việt
 

@@ -3,6 +3,8 @@ const vm = require("node:vm"), fs = require("node:fs"), crypto = require("node:c
 const assert = require("node:assert/strict");
 require("../assets/js/merch-payment.js");
 const props = {}, sheets = {}, mail = [];
+const expectedSender = "imres@vnuis.edu.vn";
+let effectiveEmail = "operator@example.invalid", aliases = [expectedSender];
 let loginInfo;
 const ss = {
   getId: () => "test-sheet",
@@ -25,7 +27,12 @@ const ss = {
 const api = {
   PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k], setProperty:(k,v)=>{props[k]=v;}, setProperties:obj=>Object.assign(props,obj)})},
   SpreadsheetApp:{getActiveSpreadsheet:()=>ss, openById:()=>ss, flush(){}, getUi:()=>({alert:s=>{loginInfo=s;}})},
-  MailApp:{sendEmail:msg=>mail.push(msg)},
+  Session:{getEffectiveUser:()=>({getEmail:()=>effectiveEmail})},
+  GmailApp:{
+    getAliases:()=>aliases,
+    sendEmail:(to,subject,body,options)=>mail.push({to,subject,body,...options,method:"alias"})
+  },
+  MailApp:{sendEmail:(to,subject,body,options)=>mail.push({to,subject,body,from:effectiveEmail,...options,method:"primary"})},
   LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
   ContentService:{MimeType:{JSON:"json"},createTextOutput:raw=>({setMimeType:()=>JSON.parse(raw)})},
   Utilities:{
@@ -109,6 +116,13 @@ assert.equal(post("btc_confirm_payment",{orderCode},staff).code,"FORBIDDEN");
 const paid=post("btc_confirm_payment",{orderCode},admin);
 assert(paid.ok,JSON.stringify(paid));
 assert.equal(mail.length,1,paid.order.emailError);
+assert.equal(mail[0].from,expectedSender);
+assert.equal(mail[0].replyTo,expectedSender);
+assert.equal(mail[0].method,"alias");
+assert.equal(mail[0].to,buyer.email);
+assert.equal(mail[0].inlineImages.resolQr,mail[0].attachments[0]);
+assert(mail[0].subject.includes(orderCode));
+assert.equal(api.checkMerchSender(),expectedSender);
 assert(!ResolPayment.payload(paid.order));
 const qrPayload=paid.order.pickupQrPayload;
 assert(qrPayload.startsWith("RSLQ1."));
@@ -160,3 +174,33 @@ const pass = {qrPayload: bundle.order.pickupQrPayload};
 assert(post("btc_checkin_confirm", pass, staff).ok);
 assert(!post("btc_checkin_confirm", pass, staff).ok);
 console.log("OK: 5 combos, sizes, both tiers, VietQR, email and single check-in");
+
+// A missing club identity must never send from the operator's personal address.
+aliases = ["other@example.invalid"];
+assert.throws(()=>api.checkMerchSender(),/imres@vnuis\.edu\.vn/);
+const payment = post("create_order",buyer);
+const code = payment.order.orderCode;
+const blocked = post("btc_confirm_payment",{orderCode:code},admin);
+assert(blocked.ok);
+assert.equal(blocked.emailStatus,"FAILED");
+assert.equal(blocked.order.paymentStatus,"PAID");
+assert.match(blocked.order.emailError,/imres@vnuis\.edu\.vn/);
+assert(blocked.order.pickupQrPayload);
+const resend = () => post("btc_resend_email",{orderCode:code},admin);
+assert.equal(resend().emailStatus,"FAILED");
+assert.equal(mail.length,2);
+effectiveEmail = expectedSender;
+const retried = resend();
+assert.equal(retried.emailStatus,"SENT");
+assert.equal(retried.order.pickupQrPayload,blocked.order.pickupQrPayload);
+assert.equal(mail[2].method,"primary");
+assert.equal(mail[2].from,expectedSender);
+assert.equal(mail[2].replyTo,expectedSender);
+effectiveEmail = "operator@example.invalid";
+aliases = [expectedSender];
+assert.equal(resend().emailStatus,"SENT");
+assert.equal(mail[3].from,expectedSender);
+assert.equal(mail[3].method,"alias");
+assert.equal(mail[3].replyTo,expectedSender);
+assert.deepEqual(mail[3].attachments[0].getBytes(),mail[2].attachments[0].getBytes());
+console.log("OK: IMRES confirmation and resend, primary, alias, wrong sender blocked, same QR on retry");
