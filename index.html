@@ -610,7 +610,24 @@ body#top.merch-modal-open > header.fixed{visibility:hidden;pointer-events:none;}
   filter:drop-shadow(0 28px 34px rgba(10,2,14,0.85)) drop-shadow(0 0 18px rgba(225,159,199,0.28));
 }
 
-/* RS-01 Raglan layered pair */
+#merch-grid{scroll-margin-top:110px;}
+
+/* Keep the RS-01 spotlight proportional to the pair on narrow screens. */
+.merch-3d-rs01 .merch-3d-stage{height:auto;aspect-ratio:440/270;}
+@media(min-width:768px){
+  /* Center within the 270px row so product titles stay aligned. */
+  .merch-3d-rs01 .merch-3d-stage{margin-block:max(0px, calc((270px - 100% * 270 / 440) / 2));}
+}
+.merch-3d-item.merch-3d-rs01 .merch-3d-glow{
+  inset:-12% -8%;
+  transform:translateZ(-12px);
+  opacity:1;
+  background:radial-gradient(ellipse closest-side at 50% 49%,
+    #ffe8dadd 0%, #edb5d2d6 60%, #dd90b791 78%, transparent 100%);
+}
+.merch-3d-item.merch-3d-rs01 :is(.merch-piece-front,.merch-piece-back){
+  filter:drop-shadow(0 0 2px #ffeced8f) drop-shadow(0 9px 10px #29051c94);
+}
 .merch-3d-rs01 .merch-piece-front{left:4%;top:5%;width:55%;transform:translateZ(10px) rotate(-3deg);z-index:2;}
 .merch-3d-rs01 .merch-piece-back{right:4%;top:11%;width:51%;transform:translateZ(2px) rotate(4deg);z-index:1;}
 .merch-3d-rs01:hover .merch-piece-front,.merch-3d-rs01:focus-visible .merch-piece-front{transform:translateZ(36px) translate(-6px,-8px) rotate(-5deg);}
