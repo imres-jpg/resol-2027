@@ -567,67 +567,41 @@ body#top.merch-modal-open > header.fixed{visibility:hidden;pointer-events:none;}
   outline-offset:3px;
 }
 
+#merch-grid{scroll-margin-top:110px;}
+
+/* Shared stage lighting for all four individual products. */
 .merch-3d-stage{
   position:relative;
   width:100%;
   max-width:440px;
-  height:270px;
+  aspect-ratio:440/270;
   transform-style:preserve-3d;
   transition:transform 280ms cubic-bezier(0.22,1,0.36,1);
   transform:rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)) scale(var(--sc, 1));
   will-change:transform;
 }
-@media (max-width:639px){
-  .merch-3d-stage{height:220px;max-width:340px;}
+@media(max-width:639px){
+  .merch-3d-stage{max-width:340px;}
 }
-
 .merch-3d-glow{
   position:absolute;
-  inset:8% 10%;
-  border-radius:9999px;
-  background:radial-gradient(circle, rgba(225,159,199,0.52) 0%, rgba(180,101,149,0.18) 48%, rgba(52,4,23,0) 74%);
-  opacity:0;
-  transition:opacity 280ms ease;
+  inset:-12% -8%;
   pointer-events:none;
-  transform:translateZ(-18px);
+  transform:translateZ(-12px);
+  background:radial-gradient(ellipse closest-side at 50% 49%,
+    #ffe8dadd 0%, #edb5d2d6 60%, #dd90b791 78%, transparent 100%);
 }
-.merch-3d-item:hover .merch-3d-glow,
-.merch-3d-item:focus-visible .merch-3d-glow{opacity:0.9;}
-
 .merch-piece-front,.merch-piece-back,.merch-piece-single{
   position:absolute;
   height:auto;
   object-fit:contain;
   pointer-events:none;
   user-select:none;
-  filter:drop-shadow(0 18px 24px rgba(10,2,14,0.68));
-  transition:transform 320ms cubic-bezier(0.22,1,0.36,1), filter 320ms ease;
-}
-.merch-3d-item:hover .merch-piece-front,
-.merch-3d-item:hover .merch-piece-single,
-.merch-3d-item:focus-visible .merch-piece-front,
-.merch-3d-item:focus-visible .merch-piece-single{
-  filter:drop-shadow(0 28px 34px rgba(10,2,14,0.85)) drop-shadow(0 0 18px rgba(225,159,199,0.28));
-}
-
-#merch-grid{scroll-margin-top:110px;}
-
-/* Keep the RS-01 spotlight proportional to the pair on narrow screens. */
-.merch-3d-rs01 .merch-3d-stage{height:auto;aspect-ratio:440/270;}
-@media(min-width:768px){
-  /* Center within the 270px row so product titles stay aligned. */
-  .merch-3d-rs01 .merch-3d-stage{margin-block:max(0px, calc((270px - 100% * 270 / 440) / 2));}
-}
-.merch-3d-item.merch-3d-rs01 .merch-3d-glow{
-  inset:-12% -8%;
-  transform:translateZ(-12px);
-  opacity:1;
-  background:radial-gradient(ellipse closest-side at 50% 49%,
-    #ffe8dadd 0%, #edb5d2d6 60%, #dd90b791 78%, transparent 100%);
-}
-.merch-3d-item.merch-3d-rs01 :is(.merch-piece-front,.merch-piece-back){
   filter:drop-shadow(0 0 2px #ffeced8f) drop-shadow(0 9px 10px #29051c94);
+  transition:transform 320ms cubic-bezier(0.22,1,0.36,1);
 }
+
+/* RS-01 Raglan layered pair */
 .merch-3d-rs01 .merch-piece-front{left:4%;top:5%;width:55%;transform:translateZ(10px) rotate(-3deg);z-index:2;}
 .merch-3d-rs01 .merch-piece-back{right:4%;top:11%;width:51%;transform:translateZ(2px) rotate(4deg);z-index:1;}
 .merch-3d-rs01:hover .merch-piece-front,.merch-3d-rs01:focus-visible .merch-piece-front{transform:translateZ(36px) translate(-6px,-8px) rotate(-5deg);}
