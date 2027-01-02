@@ -1,0 +1,73 @@
+/* Keep the size dialog above the product sheet, including when launched from the offer. */
+#merch-size-modal {
+  position:fixed; inset:0; z-index:125; margin:auto; padding:0;
+  width:min(480px,calc(100% - 28px)); max-width:none; height:fit-content;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  border:none; border-radius:16px; color:var(--m-ink); background:linear-gradient(155deg,#faf6ee 0%,#f8eff0 55%,#ede6d9 100%);
+  box-shadow:0 22px 68px #0d000a80;
+}
+#merch-size-modal:not([open]) {display:none}
+#merch-size-modal::backdrop {background:rgba(19,8,16,.72); -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#merch-size-modal button,#merch-size-modal label,#merch-size-modal tbody tr {cursor:pointer;touch-action:manipulation}
+#merch-size-modal button:focus-visible,#merch-size-modal a:focus-visible {outline:3px solid #b46595;outline-offset:2px}
+#merch-size-modal .sg-card {position:relative; isolation:isolate; padding:26px 30px 28px}
+#merch-size-modal .sg-card::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url("paper-texture.webp") center/cover; opacity:.085; mix-blend-mode:multiply;
+}
+#btn-close-size {
+  position:absolute; top:10px; right:10px; width:44px; height:44px;
+  display:grid; place-items:center; border-radius:50%; color:var(--m-wine); z-index:2;
+}
+#btn-close-size:hover {background:#4c042d0f}
+#merch-size-modal table {
+  table-layout:fixed; width:100%; border-collapse:separate; border-spacing:0;
+  text-align:center; font-variant-numeric:tabular-nums lining-nums;
+}
+#merch-size-modal th:first-child {width:24%}
+#merch-size-modal tbody label {position:relative;display:grid;place-items:center;min-height:48px}
+#merch-size-modal input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+#merch-size-modal input:focus-visible+span {outline:2px solid currentColor;outline-offset:4px;border-radius:3px}
+#merch-size-modal td,#merch-size-modal th {vertical-align:middle; padding:0}
+#merch-size-modal tbody td {font-size:16px; font-weight:600}
+#merch-size-modal tbody th {font-size:16px; font-weight:800}
+#merch-size-modal tbody tr.is-selected {color:#fff6eb}
+#merch-size-modal tbody .is-selected th span::before {content:""; width:5px;height:10px;position:absolute;left:13%;top:50%; border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-60%) rotate(45deg)}
+#btn-size-ok {display:flex;justify-content:center; align-items:center; width:100%;min-height:48px; font-size:14px; font-weight:800; color:#fff6eb; background:#340417; border:1px solid #130e12; border-radius:10px; box-shadow:3px 3px 0 #130e12}
+#btn-size-ok:hover {background:#4c042d}
+@media (prefers-reduced-motion:no-preference) {
+  #merch-size-modal[open] {animation:sg-appear .24s cubic-bezier(.18,.8,.25,1)}
+  @keyframes sg-appear {from {opacity:0;transform:translateY(15px) scale(.975)} to {opacity:1;transform:none}}
+}
+#merch-size-modal .sg-head {text-align:center; margin-bottom:20px}
+#merch-size-modal .sg-head img {display:block;width:88px;margin:0 auto 7px;height:auto;mix-blend-mode:multiply}
+body#top #merch-size-title {font:700 clamp(29px,6vw,37px)/1.08 "Cormorant Garamond",Georgia,serif; color:#340417; margin:0;letter-spacing:-.025em}
+#size-for {margin:8px 0 0; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#70314f}
+#merch-size-modal .sg-card::before {content:"";position:absolute;z-index:-1;inset:0;opacity:.045;background:url("../brand/resol-logo-dark.webp") 105% 101% / 75% auto no-repeat;mix-blend-mode:multiply; pointer-events:none}
+#merch-size-modal thead th {font-size:13px;line-height:1.3; color:#4c042d; font-weight:800; padding:11px 0; background:#4c042d10}
+#merch-size-modal thead span {font-size:11px;font-weight:600}
+#merch-size-modal tr>:first-child {border-radius:7px 0 0 7px}
+#merch-size-modal tr>:last-child {border-radius:0 7px 7px 0}
+#merch-size-modal tbody tr:not(:last-child)>* {border-bottom:1px solid #4c042d20}
+#merch-size-modal tbody tr.is-selected>* {background:var(--m-wine)}
+@media(hover:hover) {#merch-size-modal tbody tr:not(.is-selected):hover>* {background:#e19fc733}}
+#size-advice {font-size:13px;line-height:1.55; margin:16px auto 18px; text-align:center;text-wrap:balance;max-width:39ch;color:#49313e}
+#size-advice a {color:#4c042d; font-weight:800; text-decoration:underline;text-underline-offset:2px}
+@media(max-width:440px) {
+  #merch-size-modal .sg-card {padding:22px 16px 18px}
+  #merch-size-modal tbody td {font-size:14px}
+  #merch-size-modal thead th {font-size:12px}
+  #merch-size-modal thead span {display:block;margin-top:1px}
+  #merch-size-modal th:first-child {width:22%}
+  #merch-size-modal tbody .is-selected th span::before {left:10%}
+  #size-advice {font-size:12px}
+}
+@media(max-height:620px) {
+  #merch-size-modal .sg-card {padding-block:16px}
+  #merch-size-modal .sg-head img {width:62px}
+  #merch-size-modal .sg-head {margin-bottom:12px}
+  #merch-size-modal tbody label {min-height:44px}
+  #size-advice {margin:10px auto}
+}
