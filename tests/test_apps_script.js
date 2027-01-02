@@ -91,8 +91,13 @@ assert(!post("btc_login",{...user,key:"0".repeat(64)}).ok);
 const active=post("btc_login",user);
 assert.equal(active.role,"admin");
 assert(post("btc_me",{},active.token).ok);
-const newStaff={...user, username:"nv_quay",role:"checkin_staff"};
+const newBtc={...user, username:"btc_view",role:"btc"};
+assert(post("btc_add_user",newBtc,active.token).ok);
+const btcLogin=post("btc_login",newBtc);
+assert.equal(btcLogin.role,"btc");
+const newStaff={...user, username:"thanh_vien",role:"checkin_staff"};
 assert(post("btc_add_user",newStaff,active.token).ok);
+assert.equal(roster.rows[6][2],"Thành viên");
 assert.equal(post("btc_login",newStaff).role,"checkin_staff");
 roster.rows[4][2]="Nhân viên quầy";
 assert(!post("btc_me",{},active.token).ok);
@@ -102,7 +107,8 @@ roster.rows[4][2]="Khóa";
 assert(!post("btc_me",{},limited.token).ok);
 assert(!post("btc_login",user).ok);
 assert(post("btc_me",{},admin).ok);
-console.log("OK: account requests, role checks, approval, lock and session revocation");
+const btcTok=btcLogin.token;
+console.log("OK: account requests, 3-tier role checks (admin/btc/checkin_staff + legacy label), approval, lock and session revocation");
 const buyer={name:"Test",phone:"0900000000",email:"test@example.invalid",fulfillment:"booth",items:[{id:"RS-02",qty:1}],note:"=1+2"};
 assert.equal(post("create_order",{...buyer,fulfillment:"ship"}).code,"SHIPPING_NOT_SUPPORTED");
 const created=post("create_order",buyer);
@@ -113,7 +119,32 @@ const pending=post("lookup_order",{orderCode,phone:buyer.phone}).order;
 assert(ResolPayment.payload(pending));
 assert(!pending.pickupQrPayload);
 assert.equal(post("btc_confirm_payment",{orderCode},staff).code,"FORBIDDEN");
+assert.equal(post("btc_confirm_payment",{orderCode},btcTok).code,"FORBIDDEN");
+assert.equal(post("btc_add_user",{...user,username:"blocked_btc",role:"checkin_staff"},btcTok).code,"FORBIDDEN");
+assert.equal(post("btc_cancel_order",{orderCode},btcTok).code,"FORBIDDEN");
+assert.equal(post("btc_cancel_order",{orderCode},staff).code,"FORBIDDEN");
 const paid=post("btc_confirm_payment",{orderCode},admin);
+assert(paid.ok,JSON.stringify(paid));
+assert.equal(post("btc_resend_email",{orderCode},btcTok).code,"FORBIDDEN");
+assert.equal(post("btc_resend_email",{orderCode},staff).code,"FORBIDDEN");
+// BTC sees revenue & order prices; Thành viên (checkin_staff) must NOT receive money fields.
+const btcMe=post("btc_me",{},btcTok);
+assert.equal(btcMe.stats.paid_revenue,paid.order.grandTotal);
+const btcOrders=post("btc_orders",{},btcTok);
+assert.equal(btcOrders.stats.paid_revenue,paid.order.grandTotal);
+assert.equal(btcOrders.orders[0].grandTotal,paid.order.grandTotal);
+assert(btcOrders.orders[0].items[0].lineTotal > 0);
+const memberMe=post("btc_me",{},staff);
+assert(!("paid_revenue" in memberMe.stats));
+const memberOrders=post("btc_orders",{},staff);
+assert(!("paid_revenue" in memberOrders.stats));
+assert(!("grandTotal" in memberOrders.orders[0]));
+assert(!("regularSubtotal" in memberOrders.orders[0]));
+assert(!("discountAmount" in memberOrders.orders[0]));
+assert(!("lineTotal" in memberOrders.orders[0].items[0]));
+assert(!("unitPrice" in memberOrders.orders[0].items[0]));
+const memberLogs=post("btc_logs",{},staff);
+assert(memberLogs.logs.every(l => !l.detail || !("grandTotal" in l.detail)));
 assert(paid.ok,JSON.stringify(paid));
 assert.equal(mail.length,1,paid.order.emailError);
 assert.equal(mail[0].from,expectedSender);
@@ -127,10 +158,43 @@ assert(!ResolPayment.payload(paid.order));
 const qrPayload=paid.order.pickupQrPayload;
 assert(qrPayload.startsWith("RSLQ1."));
 assert.equal(mail[0].attachments[0].getBytes().subarray(1,4).toString(),"PNG");
-assert(post("btc_checkin_confirm",{qrPayload},staff).ok);
+const verMember=post("btc_checkin_verify",{qrPayload},staff);
+assert(verMember.ok && !("grandTotal" in verMember.order));
+const cfmMember=post("btc_checkin_confirm",{qrPayload},staff);
+assert(cfmMember.ok && !("grandTotal" in cfmMember.order));
 assert(!post("btc_checkin_confirm",{qrPayload},staff).ok);
 assert.equal(sheets.Orders.rows.length,2);
-console.log("OK: simulated Apps Script setup, purchase, approval, email and duplicate check-in");
+// Test non-destructive migration helper syncBtcRolesSheet()
+roster.getMaxRows=()=>504;
+roster.rows[7]=["legacy_nv","BTC-LEGACY","Nhân viên quầy","2027-01-01","owner"];
+roster.getRange=(r,c,n,m)=>({
+  getValues:()=>roster.rows.slice(r-1,r-1+(n||1)).map(row=>Array.isArray(row)?row.slice(c-1,c-1+(m||1)):[""]),
+  setValues:data=>{data.forEach((d,i)=>{roster.rows[r-1+i]=roster.rows[r-1+i]||[]; roster.rows[r-1+i][c-1]=d[0];});},
+  setValue(){},setDataValidation(){},setFormula(){}
+});
+const rosterRangeOrig=roster.getRange;
+roster.getRange=arg=>{
+  if(arg==="C5:C504"){
+    return {
+      getValues:()=>roster.rows.slice(4,504).map(row=>[row&&row[2]||""]),
+      setValues:data=>{data.forEach((d,i)=>{if(roster.rows[4+i]) roster.rows[4+i][2]=d[0];});},
+      setDataValidation(){return this;}
+    };
+  }
+  return {setValue(){return this;},setDataValidation(){return this;},setFormula(){return this;}};
+};
+roster.setConditionalFormatRules=()=>{};
+const prevDV=api.SpreadsheetApp.newDataValidation;
+const prevCF=api.SpreadsheetApp.newConditionalFormatRule;
+api.SpreadsheetApp.newDataValidation=()=>({requireValueInList(){return this;},setAllowInvalid(){return this;},build(){return {};}});
+api.SpreadsheetApp.newConditionalFormatRule=()=>({whenTextEqualTo(){return this;},whenFormulaSatisfied(){return this;},setBackground(){return this;},setFontColor(){return this;},setBold(){return this;},setRanges(){return this;},build(){return {};}});
+api.syncBtcRolesSheet();
+assert.equal(roster.rows[7][2],"Thành viên");
+assert.equal(sheets.Orders.rows.length,2);
+roster.getRange=rosterRangeOrig;
+api.SpreadsheetApp.newDataValidation=prevDV;
+api.SpreadsheetApp.newConditionalFormatRule=prevCF;
+console.log("OK: simulated Apps Script setup, 3-tier RBAC, purchase, approval, email, duplicate check-in and syncBtcRolesSheet");
 
 // Exercise all combinations on both sides of the preorder cutoff, including fulfillment.
 const combos = [

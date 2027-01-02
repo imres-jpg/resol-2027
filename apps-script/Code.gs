@@ -111,10 +111,16 @@ function setupVietnameseSheets() {
   const green=["#d6f4e6","#0d593d"], amber=["#fff0cc","#784300"],red=["#ffe1e1","#902230"];
   header(roster,"TÀI KHOẢN BTC","Đối chiếu tên và mã với người yêu cầu, rồi chọn quyền ở cột C. Không nhập mật khẩu vào bảng.",
     ["Tên đăng nhập","Mã đối chiếu","Quyền truy cập","Thời gian tạo","Người tạo"],[165,190,184,170,165],504);
-  roster.getRange("A3:E3").merge().setValue("  Quản trị: duyệt tiền và tạo tài khoản   •   Nhân viên quầy: kiểm vé và giao hàng   •   Khóa: ngừng truy cập").setFontSize(10).setWrap(true);
-  roster.getRange("C5:C504").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(["Chờ duyệt","Quản trị","Nhân viên quầy","Khóa"],true).setAllowInvalid(false).build());
+  const existingRoles = roster.getRange("C5:C504").getValues();
+  let migratedRoles = 0;
+  for (let i = 0; i < existingRoles.length; i++) {
+    if (existingRoles[i][0] === "Nhân viên quầy") { existingRoles[i][0] = "Thành viên"; migratedRoles++; }
+  }
+  if (migratedRoles) roster.getRange("C5:C504").setValues(existingRoles);
+  roster.getRange("A3:E3").merge().setValue("  Quản trị: duyệt tiền & tạo tài khoản   •   BTC: xem doanh thu, kiểm vé & giao hàng   •   Thành viên: kiểm vé & giao hàng   •   Khóa: ngừng truy cập").setFontSize(10).setWrap(true);
+  roster.getRange("C5:C504").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(["Chờ duyệt","Quản trị","BTC","Thành viên","Khóa"],true).setAllowInvalid(false).build());
   roster.getRange("A5:B504").setNumberFormat("@");
-  tint(roster,"C",{"Chờ duyệt":amber,"Quản trị":green,"Nhân viên quầy":["#e4edff","#203d74"],"Khóa":red});
+  tint(roster,"C",{"Chờ duyệt":amber,"Quản trị":green,"BTC":["#e4edff","#203d74"],"Thành viên":["#ede9fe","#4c1d95"],"Khóa":red});
   props.setProperty("MERCH_ROSTER_ID",String(roster.getSheetId()));
   const orderRows=Math.max(2005,orders.getMaxRows()+4);
   const logRows=Math.max(4005,logs.getMaxRows()+4);
@@ -141,7 +147,7 @@ function setupVietnameseSheets() {
   tint(view,"F",{"Đã giao":green,"Chưa giao":amber});
   tint(view,"G",{"Đã gửi":green,"Lỗi gửi":red});
   set(journal,[date(a+"A2:A"),a+"C2:C",translate(a+"B2:B",{ORDER_CREATED:"Đặt hàng",PAYMENT_CONFIRMED:"Xác nhận thu tiền",QR_EMAIL_SENT:"Gửi vé",QR_EMAIL_RESENT:"Gửi lại vé",QR_EMAIL_FAILED:"Lỗi gửi vé",ORDER_CANCELLED:"Hủy đơn",CHECKIN_VERIFY:"Kiểm tra vé",CHECKIN_BLOCKED:"Chặn giao hàng",CHECKIN_CONFIRMED:"Vào cửa và nhận hàng"}),
-    translate(a+"F2:F",{OK:"Thành công",ELIGIBLE:"Đủ điều kiện",FAILED:"Thất bại",SENT:"Đã gửi",CHECKED_IN:"Đã giao",ALREADY_CHECKED_IN:"Đã giao trước đó",INVALID_CODE:"Sai mã",INVALID_QR:"QR không hợp lệ",UNPAID_ORDER:"Chưa thanh toán",ORDER_NOT_FOUND:"Không tìm thấy đơn",TAMPERED_QR:"Sai mã vé",ORDER_CANCELLED:"Đơn đã hủy"}),translate(a+"D2:D",{customer:"Khách hàng"}),translate(a+"E2:E",{admin:"Quản trị",checkin_staff:"Nhân viên quầy",customer:"Khách hàng"})]);
+    translate(a+"F2:F",{OK:"Thành công",ELIGIBLE:"Đủ điều kiện",FAILED:"Thất bại",SENT:"Đã gửi",CHECKED_IN:"Đã giao",ALREADY_CHECKED_IN:"Đã giao trước đó",INVALID_CODE:"Sai mã",INVALID_QR:"QR không hợp lệ",UNPAID_ORDER:"Chưa thanh toán",ORDER_NOT_FOUND:"Không tìm thấy đơn",TAMPERED_QR:"Sai mã vé",ORDER_CANCELLED:"Đơn đã hủy"}),translate(a+"D2:D",{customer:"Khách hàng"}),translate(a+"E2:E",{admin:"Quản trị",btc:"BTC",checkin_staff:"Thành viên",customer:"Khách hàng"})]);
   tint(journal,"D",{"Thành công":green,"Đã giao":green,"Đã gửi":green,"Thất bại":red,"Đã giao trước đó":red});
   SpreadsheetApp.flush();
   for(const sh of [view,journal]){
@@ -157,6 +163,39 @@ function setupVietnameseSheets() {
   Logger.log("Đã kiểm tra giao diện. Đơn: "+(orders.getLastRow()-1)+", nhật ký: "+(logs.getLastRow()-1));
 }
 
+// Non-destructive helper to update the 3-tier role list on the existing sheet.
+function syncBtcRolesSheet() {
+  const ss = getMerchSpreadsheet_();
+  const props = PropertiesService.getScriptProperties();
+  const roster = ss.getSheetByName(ROSTER);
+  if (!roster || String(roster.getSheetId()) !== props.getProperty("MERCH_ROSTER_ID")) {
+    throw new Error("Không tìm thấy đúng tab Tài khoản BTC.");
+  }
+  const roleRange = roster.getRange("C5:C504");
+  const values = roleRange.getValues();
+  let migrated = 0;
+  for (let i = 0; i < values.length; i++) {
+    if (values[i][0] === "Nhân viên quầy") {
+      values[i][0] = "Thành viên";
+      migrated++;
+    }
+  }
+  if (migrated) roleRange.setValues(values);
+  roster.getRange("A3:E3").setValue("  Quản trị: duyệt tiền & tạo tài khoản   •   BTC: xem doanh thu, kiểm vé & giao hàng   •   Thành viên: kiểm vé & giao hàng   •   Khóa: ngừng truy cập");
+  roleRange.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(["Chờ duyệt","Quản trị","BTC","Thành viên","Khóa"],true).setAllowInvalid(false).build());
+  const palette = {"Chờ duyệt":["#fff0cc","#784300"],"Quản trị":["#d6f4e6","#0d593d"],"BTC":["#e4edff","#203d74"],"Thành viên":["#ede9fe","#4c1d95"],"Khóa":["#ffe1e1","#902230"]};
+  const roleRules = Object.keys(palette).map(label => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(label)
+    .setBackground(palette[label][0]).setFontColor(palette[label][1]).setBold(true).setRanges([roster.getRange("C5:C")]).build());
+  const zebraRule = SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied("=ISEVEN(ROW())").setBackground("#faf3f6").setRanges([roster.getRange(5,1,roster.getMaxRows()-4,5)]).build();
+  roster.setConditionalFormatRules(roleRules.concat([zebraRule]));
+  const journal = ss.getSheetByName("Nhật ký");
+  if (journal && String(journal.getSheetId()) === props.getProperty("VIEW_LOGS_ID")) {
+    journal.getRange("F5").setFormula('=ARRAYFORMULA(IF(Audit_Logs!E2:E="admin";"Quản trị";IF(Audit_Logs!E2:E="btc";"BTC";IF(Audit_Logs!E2:E="checkin_staff";"Thành viên";IF(Audit_Logs!E2:E="customer";"Khách hàng";Audit_Logs!E2:E)))))');
+  }
+  SpreadsheetApp.flush();
+  Logger.log("Đã cập nhật 3 cấp quyền (Quản trị, BTC, Thành viên). Đã chuyển nhãn cũ: " + migrated);
+}
+
 function initResolMerchSpreadsheet() {
   const ss = getMerchSpreadsheet_();
   ensureSheetWithHeaders_(ss, "Orders", ORDERS_HEADERS);
@@ -166,8 +205,8 @@ function initResolMerchSpreadsheet() {
 
 /** Tiện ích nội bộ chạy 1 lần trong Apps Script Editor để băm PIN BTC trước khi lưu vào BTC_USERS_JSON. */
 function createHashedBtcUserRecord(username, plainPin, role) {
-  if (role !== "admin" && role !== "checkin_staff") {
-    throw new Error("role phải là 'admin' hoặc 'checkin_staff'");
+  if (role !== "admin" && role !== "btc" && role !== "checkin_staff") {
+    throw new Error("role phải là 'admin', 'btc' hoặc 'checkin_staff'");
   }
   const salt = randomHex_(16);
   const pinHash = sha256Hex_(salt + ":" + plainPin);
@@ -256,9 +295,15 @@ function doPost(e) {
     }
 
     if (action === "btc_add_user") return jsonResponse_(registerBtc_(body, actor));
-    if (action === "btc_me") return jsonResponse_({ ok: true, user: actor, stats: getDashboardStats_() });
-    if (action === "btc_orders") return jsonResponse_({ ok: true, stats: getDashboardStats_(), orders: listOrdersBtc_(body.status || "all", body.q || "") });
-    if (action === "btc_logs") return jsonResponse_({ ok: true, logs: listAuditLogs_(Number(body.limit || 80)) });
+    if (action === "btc_me") {
+      const rev = canViewRevenue_(actor);
+      return jsonResponse_({ ok: true, user: actor, stats: getDashboardStats_(rev) });
+    }
+    if (action === "btc_orders") {
+      const rev = canViewRevenue_(actor);
+      return jsonResponse_({ ok: true, stats: getDashboardStats_(rev), orders: listOrdersBtc_(body.status || "all", body.q || "", rev) });
+    }
+    if (action === "btc_logs") return jsonResponse_({ ok: true, logs: listAuditLogs_(Number(body.limit || 80), canViewRevenue_(actor)) });
     if (action === "btc_confirm_payment") return jsonResponse_(handleConfirmPayment_(body, actor));
     if (action === "btc_resend_email") return jsonResponse_(handleResendEmail_(body, actor));
     if (action === "btc_cancel_order") return jsonResponse_(handleCancelOrder_(body, actor));
@@ -565,7 +610,7 @@ function handleVerifyCheckin_(body, actor) {
     status: evalRes.status,
     message: evalRes.message,
     method: parsed.method,
-    order: found ? serializeOrder_(found.record, "btc") : null
+    order: found ? serializeOrder_(found.record, "btc", canViewRevenue_(actor)) : null
   };
 }
 
@@ -587,7 +632,7 @@ function handleConfirmCheckin_(body, actor) {
         ok: false,
         status: evalRes.status,
         message: evalRes.message,
-        order: found ? serializeOrder_(found.record, "btc") : null
+        order: found ? serializeOrder_(found.record, "btc", canViewRevenue_(actor)) : null
       };
     }
     const r = found.record;
@@ -605,7 +650,7 @@ function handleConfirmCheckin_(body, actor) {
       ok: true,
       status: "CHECKED_IN",
       message: "Đã xác nhận giao hàng cho đơn " + parsed.orderCode + " thành công!",
-      order: serializeOrder_(r, "btc")
+      order: serializeOrder_(r, "btc", canViewRevenue_(actor))
     };
   } finally {
     try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
@@ -671,6 +716,9 @@ function newAccountHash_(username, key) {
   const sig = Utilities.computeHmacSha256Signature("account-v1|" + username + "|" + key, requireProperty_("SESSION_SECRET"), Utilities.Charset.UTF_8);
   return Utilities.base64EncodeWebSafe(sig);
 }
+function canViewRevenue_(actor) {
+  return Boolean(actor && (actor.role === "admin" || actor.role === "btc"));
+}
 function findAccount_(username) {
   const legacy = getBtcUsers_().find(u => u.username === username);
   if (legacy) return legacy;
@@ -685,7 +733,10 @@ function findAccount_(username) {
   const matches = rows.filter(row => row[0] === username && row[1] === rec.id);
   if (matches.length !== 1) return null;
   const label = matches[0][2];
-  rec.role = label === "Quản trị" ? "admin" : label === "Nhân viên quầy" ? "checkin_staff" : "";
+  rec.role = label === "Quản trị" ? "admin"
+    : label === "BTC" ? "btc"
+    : (label === "Thành viên" || label === "Nhân viên quầy") ? "checkin_staff"
+    : "";
   return rec;
 }
 function registerBtc_(body, actor) {
@@ -708,7 +759,10 @@ function registerBtc_(body, actor) {
       if (recent >= 30) return fail("Đang có nhiều yêu cầu chờ duyệt. Hãy liên hệ quản trị viên.");
     }
     const id = "BTC-" + Utilities.getUuid().replace(/-/g,"").slice(0,12).toUpperCase();
-    const role = !actor ? "Chờ duyệt" : body.role === "admin" ? "Quản trị" : "Nhân viên quầy";
+    const role = !actor ? "Chờ duyệt"
+      : body.role === "admin" ? "Quản trị"
+      : body.role === "btc" ? "BTC"
+      : "Thành viên";
     const record = {username:name,id:id,hash:newAccountHash_(name,key)};
     sheet.getRange(next,1,1,5).setValues([[name,id,role,nowIso_().slice(0,16).replace("T"," "), actor ? actor.username : "Tự đăng ký"]]);
     SpreadsheetApp.flush();
@@ -804,7 +858,7 @@ function writeOrderRow_(sheet, rowIndex, rec) {
   sheet.getRange(rowIndex, 1, 1, ORDERS_HEADERS.length).setValues([ORDERS_HEADERS.map(function (h) { return orderCell_(rec[h]); })]);
 }
 
-function getDashboardStats_() {
+function getDashboardStats_(includeRevenue) {
   const ss = getMerchSpreadsheet_();
   const sheet = ensureSheetWithHeaders_(ss, "Orders", ORDERS_HEADERS);
   const stats = {
@@ -812,7 +866,10 @@ function getDashboardStats_() {
     paid_revenue: 0, booth_ready: 0, booth_checked_in: 0, ship_orders: 0, cancelled_orders: 0
   };
   const lastRow = sheet.getLastRow();
-  if (lastRow < 2) return stats;
+  if (lastRow < 2) {
+    if (includeRevenue === false) delete stats.paid_revenue;
+    return stats;
+  }
   const values = sheet.getRange(2, 1, lastRow - 1, ORDERS_HEADERS.length).getValues();
   for (var i = 0; i < values.length; i++) {
     const r = rowArrayToObj_(values[i], ORDERS_HEADERS);
@@ -828,10 +885,11 @@ function getDashboardStats_() {
     if (r.fulfillment === "booth" && r.checkinStatus === "CHECKED_IN") stats.booth_checked_in++;
     if (r.fulfillment === "ship") stats.ship_orders++;
   }
+  if (includeRevenue === false) delete stats.paid_revenue;
   return stats;
 }
 
-function listOrdersBtc_(statusFilter, query) {
+function listOrdersBtc_(statusFilter, query, includeRevenue) {
   const ss = getMerchSpreadsheet_();
   const sheet = ensureSheetWithHeaders_(ss, "Orders", ORDERS_HEADERS);
   const lastRow = sheet.getLastRow();
@@ -851,13 +909,13 @@ function listOrdersBtc_(statusFilter, query) {
       const hay = (r.orderCode + " " + r.buyerName + " " + r.buyerPhone + " " + r.buyerEmail).toLowerCase();
       if (hay.indexOf(q) === -1) continue;
     }
-    out.push(serializeOrder_(r, "btc"));
+    out.push(serializeOrder_(r, "btc", includeRevenue));
     if (out.length >= 200) break;
   }
   return out;
 }
 
-function listAuditLogs_(limit) {
+function listAuditLogs_(limit, includeRevenue) {
   const ss = getMerchSpreadsheet_();
   const sheet = ensureSheetWithHeaders_(ss, "Audit_Logs", LOGS_HEADERS);
   const lastRow = sheet.getLastRow();
@@ -868,6 +926,13 @@ function listAuditLogs_(limit) {
   for (var i = values.length - 1; i >= 0; i--) {
     const obj = rowArrayToObj_(values[i], LOGS_HEADERS);
     try { obj.detail = JSON.parse(obj.detailJson || "{}"); } catch (e) { obj.detail = {}; }
+    if (includeRevenue === false && obj.detail && typeof obj.detail === "object") {
+      delete obj.detail.grandTotal;
+      delete obj.detail.regularSubtotal;
+      delete obj.detail.discountAmount;
+      delete obj.detail.paid_revenue;
+      delete obj.detail.lineTotal;
+    }
     delete obj.detailJson;
     out.push(obj);
   }
@@ -879,8 +944,13 @@ function appendAuditLog_(ss, eventType, orderCode, actor, role, outcome, detail)
   sheet.appendRow([nowIso_(), eventType, orderCode || "", actor, role || "", outcome, JSON.stringify(detail || {})]);
 }
 
-function serializeOrder_(r, audience) {
+function serializeOrder_(r, audience, includeRevenue) {
   const canQr = r.orderStatus === "ACTIVE" && r.paymentStatus === "PAID" && r.fulfillment === "booth" && Boolean(r.qrNonce);
+  const showMoney = audience !== "btc" || includeRevenue !== false;
+  const rawItems = JSON.parse(r.itemsJson || "[]");
+  const items = showMoney ? rawItems : rawItems.map(function (it) {
+    return { id: it.id, code: it.code, name: it.name, size: it.size, qty: it.qty };
+  });
   const bankInfo = getBankInfo_();
   const base = {
     orderCode: r.orderCode,
@@ -889,13 +959,8 @@ function serializeOrder_(r, audience) {
     pricingTier: r.pricingTier,
     fulfillment: r.fulfillment,
     fulfillmentLabel: r.fulfillment === "booth" ? "Nhận trực tiếp tại Booth & Check-in Đêm nhạc 16/01/2027" : "Đơn ship cũ (không áp dụng check-in booth)",
-    items: JSON.parse(r.itemsJson || "[]"),
+    items: items,
     totalQty: Number(r.totalQty || 0),
-    regularSubtotal: Number(r.regularSubtotal || 0),
-    discountAmount: Number(r.discountAmount || 0),
-    shippingFee: Number(r.shippingFee || 0),
-    grandTotal: Number(r.grandTotal || 0),
-    transferSyntax: r.transferSyntax,
     orderStatus: r.orderStatus,
     paymentStatus: r.paymentStatus,
     paidAt: r.paidAt || null,
@@ -908,16 +973,23 @@ function serializeOrder_(r, audience) {
     emailSentAt: r.emailSentAt || null,
     emailError: r.emailError || "",
     emailPreviewAvailable: false,
-    bankInfo: bankInfo,
     buyerName: r.buyerName,
     shippingAddress: r.shippingAddress,
     note: r.note
   };
+  if (showMoney) {
+    base.regularSubtotal = Number(r.regularSubtotal || 0);
+    base.discountAmount = Number(r.discountAmount || 0);
+    base.shippingFee = Number(r.shippingFee || 0);
+    base.grandTotal = Number(r.grandTotal || 0);
+    base.transferSyntax = r.transferSyntax;
+    base.bankInfo = bankInfo;
+  }
   if (audience === "btc") {
     base.buyerPhone = r.buyerPhone;
     base.buyerEmail = r.buyerEmail;
     base.paidBy = r.paidBy || null;
-    base.paymentRef = r.paymentRef || "";
+    if (showMoney) base.paymentRef = r.paymentRef || "";
     base.checkinMethod = r.checkinMethod || null;
     base.checkinNote = r.checkinNote || "";
   } else {

@@ -70,6 +70,7 @@
     .brand img { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border); }
     .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
     .b-admin { background: rgba(225, 159, 199, 0.2); border: 1px solid var(--rose); color: var(--rose); }
+    .b-btc { background: rgba(56, 189, 248, 0.18); border: 1px solid #38BDF8; color: #BAE6FD; }
     .b-staff { background: rgba(167, 139, 250, 0.2); border: 1px solid var(--info); color: #DDD6FE; }
     .b-ok { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--ok); color: #A7F3D0; }
     .b-warn { background: rgba(245, 158, 11, 0.22); border: 1px solid var(--warn); color: #FDE68A; }
@@ -77,7 +78,8 @@
     .b-info { background: rgba(139, 92, 246, 0.22); border: 1px solid var(--info); color: #DDD6FE; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-grid.kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .kpi-grid, .kpi-grid.kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi { background: rgba(37, 8, 22, 0.9); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
     .kpi-label { font-size: 11px; font-weight: 700; color: rgba(228, 221, 203, 0.72); text-transform: uppercase; letter-spacing: 0.06em; }
     .kpi-val { font-size: 24px; font-weight: 800; color: var(--paper-soft); margin-top: 4px; }
@@ -135,7 +137,7 @@
         <a href="index.html#merch-section" class="btn btn-ghost btn-sm" style="text-decoration:none;">← Trang đặt Merch</a>
         <div id="user-pill" class="hidden" style="display:flex;align-items:center;gap:8px;">
           <span id="user-name-label" class="mono" style="font-size:12px;font-weight:700;"></span>
-          <span id="user-role-badge" class="badge b-staff">STAFF</span>
+          <span id="user-role-badge" class="badge b-staff">THÀNH VIÊN</span>
           <button type="button" id="btn-logout" class="btn btn-ghost btn-sm">Đăng xuất</button>
         </div>
       </div>
@@ -149,7 +151,7 @@
         <span class="badge b-admin" style="margin-bottom:10px;">Khu vực nội bộ BTC</span>
         <h1 class="serif" style="font-size:34px;margin:0 0 6px;">Đăng nhập Check-in</h1>
         <p style="font-size:13px;color:rgba(228,221,203,0.8);margin:0 0 18px;line-height:1.5;">
-          Quản trị viên xác nhận thanh toán và quản lý tài khoản. Nhân viên quầy kiểm tra vé và giao hàng.
+          Quản trị xác nhận thanh toán và quản lý tài khoản. BTC xem doanh thu, kiểm vé và giao hàng. Thành viên kiểm vé và giao hàng.
         </p>
         <form id="btc-login-form" style="display:flex;flex-direction:column;gap:12px;">
           <div>
@@ -179,7 +181,7 @@
             <input id="signup-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
           </label>
           <label id="signup-role-box" class="hidden">Quyền truy cập
-            <select id="signup-role"><option value="checkin_staff">Nhân viên quầy</option><option value="admin">Quản trị</option></select>
+            <select id="signup-role"><option value="checkin_staff">Thành viên (kiểm vé &amp; giao hàng)</option><option value="btc">BTC (xem doanh thu, kiểm vé &amp; giao hàng)</option><option value="admin">Quản trị (toàn quyền)</option></select>
           </label>
           <button id="signup-submit" class="btn btn-primary" type="submit">Gửi yêu cầu tạo tài khoản</button>
         </form>
@@ -194,12 +196,12 @@
     <section id="app-view" class="hidden">
       <div id="admin-signup"></div>
       <!-- KPI Strip -->
-      <div class="kpi-grid">
+      <div id="kpi-grid" class="kpi-grid">
         <div class="kpi"><div class="kpi-label">Tổng đơn</div><div id="kpi-total" class="kpi-val mono">0</div></div>
         <div class="kpi"><div class="kpi-label">Chờ thanh toán</div><div id="kpi-pending" class="kpi-val mono" style="color:var(--warn);">0</div></div>
         <div class="kpi"><div class="kpi-label">Booth chờ nhận</div><div id="kpi-ready" class="kpi-val accent mono">0</div></div>
         <div class="kpi"><div class="kpi-label">Đã giao tại Booth</div><div id="kpi-checked" class="kpi-val ok mono">0</div></div>
-        <div class="kpi"><div class="kpi-label">Doanh thu đã thu</div><div id="kpi-rev" class="kpi-val mono" style="font-size:20px;">0đ</div></div>
+        <div id="kpi-rev-card" class="kpi"><div class="kpi-label">Doanh thu đã thu</div><div id="kpi-rev" class="kpi-val mono" style="font-size:20px;">0đ</div></div>
       </div>
 
       <!-- Navigation Tabs -->
@@ -279,7 +281,7 @@
                 <th>Mã đơn &amp; Thời gian</th>
                 <th>Khách hàng</th>
                 <th>Món · Size · SL</th>
-                <th>Tổng &amp; Trạng thái</th>
+                <th id="th-orders-status">Tổng &amp; Trạng thái</th>
                 <th>Thao tác BTC</th>
               </tr>
             </thead>
@@ -330,6 +332,9 @@
       const cfg = window.RESOL_MERCH_CONFIG || { mode: "local", localApiBase: "http://127.0.0.1:8787/api", appsScriptUrl: "" };
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const fmtVND = (n) => new Intl.NumberFormat("vi-VN").format(Number(n || 0)) + "đ";
+      const hasRevenueAccess = (role) => role === "admin" || role === "btc";
+      const roleLabel = (role) => role === "admin" ? "Quản trị" : role === "btc" ? "BTC" : role === "checkin_staff" ? "Thành viên" : role === "customer" ? "Khách hàng" : (role || "");
+      const roleBadgeClass = (role) => role === "admin" ? "b-admin" : role === "btc" ? "b-btc" : "b-staff";
 
       let session = null;
       try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch { session = null; }
@@ -397,7 +402,7 @@
         document.getElementById("signup-role-box").classList.toggle("hidden", !canManageUsers);
         signupBtn.textContent = canManageUsers ? "Tạo tài khoản" : "Gửi yêu cầu tạo tài khoản";
         document.getElementById("signup-tip").textContent = canManageUsers ?
-          "Tài khoản được kích hoạt ngay. Chỉ cấp quyền quản trị cho người phụ trách thanh toán." :
+          "Tài khoản được kích hoạt ngay. Quản trị có toàn quyền; BTC xem doanh thu và check-in; Thành viên chỉ kiểm vé và giao hàng." :
           "Tự đặt tên và mật khẩu. Chủ bảng đối chiếu mã và cấp quyền trong trang tính “Tài khoản BTC”.";
       }
       arrangeSignup(null);
@@ -460,7 +465,10 @@
         document.getElementById("kpi-pending").textContent = String(stats.pending_payment ?? 0);
         document.getElementById("kpi-ready").textContent = String(stats.booth_ready ?? 0);
         document.getElementById("kpi-checked").textContent = String(stats.booth_checked_in ?? 0);
-        document.getElementById("kpi-rev").textContent = fmtVND(stats.paid_revenue ?? 0);
+        const showRev = Boolean(session && hasRevenueAccess(session.role) && stats.paid_revenue != null);
+        document.getElementById("kpi-rev-card").classList.toggle("hidden", !showRev);
+        document.getElementById("kpi-grid").classList.toggle("kpi-4", !showRev);
+        document.getElementById("kpi-rev").textContent = showRev ? fmtVND(stats.paid_revenue) : "";
       }
 
       async function enterApp() {
@@ -471,9 +479,11 @@
         appView.classList.remove("hidden");
         userPill.classList.remove("hidden");
         document.getElementById("user-name-label").textContent = res.data.user.username;
+        const role = res.data.user.role;
         const rb = document.getElementById("user-role-badge");
-        rb.textContent = res.data.user.role === "admin" ? "ADMIN BTC" : "STAFF BOOTH";
-        rb.className = "badge " + (res.data.user.role === "admin" ? "b-admin" : "b-staff");
+        rb.textContent = roleLabel(role).toUpperCase();
+        rb.className = "badge " + roleBadgeClass(role);
+        document.getElementById("th-orders-status").textContent = hasRevenueAccess(role) ? "Tổng & Trạng thái" : "Trạng thái";
         renderStats(res.data.stats);
         await loadOrders();
       }
@@ -678,6 +688,7 @@
               </div>`
             : "";
 
+          const showRev = Boolean(session && hasRevenueAccess(session.role) && order.grandTotal != null);
           orderHtml = `
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
               <div>
@@ -691,7 +702,7 @@
               </div>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--paper);">Danh sách món cần soạn &amp; giao (Tổng SL: ${order.totalQty} · ${fmtVND(order.grandTotal)})</div>
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--paper);">Danh sách món cần soạn &amp; giao (Tổng SL: ${order.totalQty}${showRev ? " · " + fmtVND(order.grandTotal) : ""})</div>
               ${itemsHtml}
             </div>
             ${order.shippingAddress ? `<div style="margin-top:10px;font-size:12px;color:#DDD6FE;"><strong>Địa chỉ ship:</strong> ${esc(order.shippingAddress)}</div>` : ""}
@@ -771,6 +782,7 @@
         emptyEl.classList.add("hidden");
         wrap.classList.remove("hidden");
         const isAdmin = session && session.role === "admin";
+        const canRev = Boolean(session && hasRevenueAccess(session.role));
 
         tbody.innerHTML = orders.map((o) => {
           const itemsTxt = (o.items || []).map((it) => `<div><strong>${esc(it.code)}</strong> (${esc(it.size)}) × ${it.qty}</div>`).join("");
@@ -819,7 +831,7 @@
               </td>
               <td style="font-size:12px;">${itemsTxt}</td>
               <td>
-                <div class="mono" style="font-weight:800;margin-bottom:5px;">${fmtVND(o.grandTotal)}</div>
+                ${canRev && o.grandTotal != null ? `<div class="mono" style="font-weight:800;margin-bottom:5px;">${fmtVND(o.grandTotal)}</div>` : ""}
                 <div style="display:flex;flex-wrap:wrap;gap:4px;">${stBadges.join("")}</div>
                 ${o.checkedInAt ? `<div style="font-size:11px;color:var(--ok);margin-top:4px;">Giao: ${esc(o.checkedInAt)} (${esc(o.checkedInBy)})</div>` : ""}
               </td>
@@ -893,11 +905,16 @@
 
       document.getElementById("btn-export-csv").addEventListener("click", () => {
         if (!lastOrdersCache.length) return;
-        const hdr = ["orderCode", "createdAt", "buyerName", "buyerPhone", "buyerEmail", "fulfillment", "grandTotal", "paymentStatus", "checkinStatus", "checkedInAt", "checkedInBy", "items"];
+        const canRev = Boolean(session && hasRevenueAccess(session.role));
+        const hdr = canRev
+          ? ["orderCode", "createdAt", "buyerName", "buyerPhone", "buyerEmail", "fulfillment", "grandTotal", "paymentStatus", "checkinStatus", "checkedInAt", "checkedInBy", "items"]
+          : ["orderCode", "createdAt", "buyerName", "buyerPhone", "buyerEmail", "fulfillment", "paymentStatus", "checkinStatus", "checkedInAt", "checkedInBy", "items"];
         const rows = [hdr.join(",")].concat(lastOrdersCache.map((o) => {
           const itemsStr = (o.items || []).map((i) => `${i.code}(${i.size})x${i.qty}`).join("; ");
-          return [o.orderCode, o.createdAt, o.buyerName, o.buyerPhone, o.buyerEmail, o.fulfillment, o.grandTotal, o.paymentStatus, o.checkinStatus, o.checkedInAt || "", o.checkedInBy || "", itemsStr]
-            .map((v) => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",");
+          const cols = canRev
+            ? [o.orderCode, o.createdAt, o.buyerName, o.buyerPhone, o.buyerEmail, o.fulfillment, o.grandTotal, o.paymentStatus, o.checkinStatus, o.checkedInAt || "", o.checkedInBy || "", itemsStr]
+            : [o.orderCode, o.createdAt, o.buyerName, o.buyerPhone, o.buyerEmail, o.fulfillment, o.paymentStatus, o.checkinStatus, o.checkedInAt || "", o.checkedInBy || "", itemsStr];
+          return cols.map((v) => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",");
         }));
         const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -928,7 +945,7 @@
             <td class="mono" style="font-size:11.5px;">${esc(l.created_at || l.createdAt)}</td>
             <td class="mono" style="font-weight:700;">${esc(l.event_type || l.eventType)}</td>
             <td class="mono" style="color:var(--rose);">${esc(l.order_code || l.orderCode || "—")}</td>
-            <td class="mono">${esc(l.actor)} <span style="opacity:.65;">(${esc(l.role)})</span></td>
+            <td class="mono">${esc(l.actor)} <span style="opacity:.65;">(${esc(roleLabel(l.role))})</span></td>
             <td><span class="badge ${String(l.outcome).includes("BLOCK") || String(l.outcome).includes("UNPAID") ? "b-err" : "b-ok"}">${esc(l.outcome)}</span></td>
           </tr>`).join("");
       }

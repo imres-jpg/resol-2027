@@ -67,11 +67,14 @@ def run_all_tests() -> None:
         tmp_db = tmp_path / "test_merch.db"
         tmp_outbox = tmp_path / "outbox"
         admin_pin = "TEST-ADMIN-" + secrets.token_hex(4)
+        btc_pin = "TEST-BTC-" + secrets.token_hex(4)
         staff_pin = "TEST-STAFF-" + secrets.token_hex(4)
         salt_a = secrets.token_hex(16)
+        salt_b = secrets.token_hex(16)
         salt_s = secrets.token_hex(16)
         btc_users = {
             "btc_admin": {"salt": salt_a, "pin_hash": merch_server.hash_pin(admin_pin, salt_a), "role": "admin"},
+            "btc_01": {"salt": salt_b, "pin_hash": merch_server.hash_pin(btc_pin, salt_b), "role": "btc"},
             "booth_01": {"salt": salt_s, "pin_hash": merch_server.hash_pin(staff_pin, salt_s), "role": "checkin_staff"},
         }
 
@@ -114,6 +117,10 @@ def run_all_tests() -> None:
             st, admin_auth = http_json(f"{base}/api/btc/login", "POST", {"username": "btc_admin", "pin": admin_pin})
             assert st == 200 and admin_auth["role"] == "admin"
             admin_tok = admin_auth["token"]
+
+            st, btc_auth = http_json(f"{base}/api/btc/login", "POST", {"username": "btc_01", "pin": btc_pin})
+            assert st == 200 and btc_auth["role"] == "btc"
+            btc_tok = btc_auth["token"]
 
             st, staff_auth = http_json(f"{base}/api/btc/login", "POST", {"username": "booth_01", "pin": staff_pin})
             assert st == 200 and staff_auth["role"] == "checkin_staff"
@@ -216,9 +223,11 @@ def run_all_tests() -> None:
             assert st == 409 and c_unpaid["status"] == "UNPAID_ORDER"
             print("[PASS] 4. Unpaid order blocked from QR issuance and Music Night check-in")
 
-            # 5. RBAC + Admin confirms payment -> AUTOMATIC QR generation & email dispatch (outbox)
+            # 5. RBAC (admin / btc / checkin_staff) + Admin confirms payment -> AUTOMATIC QR generation & email dispatch (outbox)
             st, forb = http_json(f"{base}/api/btc/orders/{booth_code}/confirm-payment", "POST", {"paymentRef": "FT123"}, token=staff_tok)
             assert st == 403 and forb["code"] == "FORBIDDEN"
+            st, forb_btc = http_json(f"{base}/api/btc/orders/{booth_code}/confirm-payment", "POST", {"paymentRef": "FT123"}, token=btc_tok)
+            assert st == 403 and forb_btc["code"] == "FORBIDDEN"
 
             st, paid_res = http_json(f"{base}/api/btc/orders/{booth_code}/confirm-payment", "POST", {"paymentRef": "FT-TEST-001"}, token=admin_tok)
             assert st == 200 and paid_res["ok"]
@@ -270,13 +279,33 @@ def run_all_tests() -> None:
             decoded_email_qr = decode_ticket(img_cv)
             assert decoded_email_qr == qr_payload, f"Email PNG QR mismatch: {decoded_email_qr!r} != {qr_payload!r}"
 
-            # Preview endpoint requires BTC auth
+            # Preview endpoint requires BTC auth & revenue access (admin / btc only)
             assert http_raw(f"{base}/api/btc/orders/{booth_code}/email-preview")[0] == 401
-            pst, pbody, pctype = http_raw(f"{base}/api/btc/orders/{booth_code}/email-preview", token=staff_tok)
+            assert http_raw(f"{base}/api/btc/orders/{booth_code}/email-preview", token=staff_tok)[0] == 403
+            pst, pbody, pctype = http_raw(f"{base}/api/btc/orders/{booth_code}/email-preview", token=btc_tok)
             assert pst == 200 and "text/html" in pctype and "data:image/png;base64," in pbody.decode("utf-8")
 
-            # Resend email endpoint: 403 for staff, 200 for admin
+            # Revenue visibility matrix: btc sees money; checkin_staff (Thành viên) does NOT
+            st_bme, bme = http_json(f"{base}/api/btc/me", token=btc_tok)
+            assert st_bme == 200 and bme["stats"]["paid_revenue"] == 564000
+            st_bor, bor = http_json(f"{base}/api/btc/orders", token=btc_tok)
+            assert st_bor == 200 and bor["stats"]["paid_revenue"] == 564000 and bor["orders"][0]["grandTotal"] == 564000
+
+            st_sme, sme = http_json(f"{base}/api/btc/me", token=staff_tok)
+            assert st_sme == 200 and "paid_revenue" not in sme["stats"]
+            st_sor, sor = http_json(f"{base}/api/btc/orders", token=staff_tok)
+            assert st_sor == 200 and "paid_revenue" not in sor["stats"]
+            assert "grandTotal" not in sor["orders"][0] and "regularSubtotal" not in sor["orders"][0]
+            assert "lineTotal" not in sor["orders"][0]["items"][0] and "unitPrice" not in sor["orders"][0]["items"][0]
+            assert sor["orders"][0]["emailPreviewAvailable"] is False
+            st_slog, slogs = http_json(f"{base}/api/btc/logs", token=staff_tok)
+            assert st_slog == 200 and all("grandTotal" not in l.get("detail", {}) for l in slogs["logs"])
+
+            # Resend email & cancel endpoints: 403 for staff & btc, 200 for admin
             assert http_json(f"{base}/api/btc/orders/{booth_code}/resend-email", "POST", {}, token=staff_tok)[0] == 403
+            assert http_json(f"{base}/api/btc/orders/{booth_code}/resend-email", "POST", {}, token=btc_tok)[0] == 403
+            assert http_json(f"{base}/api/btc/orders/{booth_code}/cancel", "POST", {}, token=btc_tok)[0] == 403
+            assert http_json(f"{base}/api/btc/orders/{booth_code}/cancel", "POST", {}, token=staff_tok)[0] == 403
             st_rs, res_rs = http_json(f"{base}/api/btc/orders/{booth_code}/resend-email", "POST", {}, token=admin_tok)
             assert st_rs == 200 and res_rs["emailStatus"] == "SENT_OUTBOX"
 
@@ -348,6 +377,7 @@ def run_all_tests() -> None:
             # 8. Concurrent 10-thread atomic double-check-in stress test
             st, ver_ok = http_json(f"{base}/api/btc/checkin/verify", "POST", {"qrPayload": qr_payload}, token=staff_tok)
             assert st == 200 and ver_ok["ok"] is True and ver_ok["status"] == "ELIGIBLE"
+            assert "grandTotal" not in ver_ok["order"] and "lineTotal" not in ver_ok["order"]["items"][0]
 
             with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
                 results = list(
@@ -366,6 +396,7 @@ def run_all_tests() -> None:
             dup_list = [r for r in results if r[0] == 409 and r[1].get("status") == "ALREADY_CHECKED_IN"]
             assert len(ok_list) == 1 and len(dup_list) == 9
             assert ok_list[0][1]["order"]["checkedInBy"] == "booth_01"
+            assert "grandTotal" not in ok_list[0][1]["order"]
 
             st, rescan = http_json(f"{base}/api/btc/checkin/verify", "POST", {"qrPayload": qr_payload}, token=staff_tok)
             assert st == 200 and rescan["ok"] is False and rescan["status"] == "ALREADY_CHECKED_IN" and "booth_01" in rescan["message"]

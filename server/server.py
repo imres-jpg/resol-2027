@@ -181,6 +181,10 @@ def load_dotenv(env_path: Path) -> None:
             os.environ[k] = v
 
 
+def can_view_revenue(actor: dict[str, Any] | None) -> bool:
+    return bool(actor and actor.get("role") in ("admin", "btc"))
+
+
 def hash_pin(pin: str, salt_hex: str) -> str:
     dk = hashlib.pbkdf2_hmac("sha256", pin.encode("utf-8"), bytes.fromhex(salt_hex), 120_000)
     return dk.hex()
@@ -741,7 +745,7 @@ class MerchBackend:
             conn.close()
 
     # ---- BTC Endpoints (Authenticated) ----
-    def get_dashboard_stats(self) -> dict[str, Any]:
+    def get_dashboard_stats(self, include_revenue: bool = True) -> dict[str, Any]:
         conn = self._connect()
         try:
             row = conn.execute(
@@ -759,11 +763,14 @@ class MerchBackend:
                 FROM orders
                 """
             ).fetchone()
-            return dict(row)
+            out = dict(row)
+            if not include_revenue:
+                out.pop("paid_revenue", None)
+            return out
         finally:
             conn.close()
 
-    def list_orders_btc(self, status_filter: str = "all", query: str = "") -> list[dict[str, Any]]:
+    def list_orders_btc(self, status_filter: str = "all", query: str = "", include_revenue: bool = True) -> list[dict[str, Any]]:
         conn = self._connect()
         try:
             clauses = ["1=1"]
@@ -788,11 +795,11 @@ class MerchBackend:
 
             sql = f"SELECT * FROM orders WHERE {' AND '.join(clauses)} ORDER BY id DESC LIMIT 200"
             rows = conn.execute(sql, params).fetchall()
-            return [self._serialize_order(r, audience="btc") for r in rows]
+            return [self._serialize_order(r, audience="btc", include_revenue=include_revenue) for r in rows]
         finally:
             conn.close()
 
-    def list_audit_logs(self, limit: int = 80) -> list[dict[str, Any]]:
+    def list_audit_logs(self, limit: int = 80, include_revenue: bool = True) -> list[dict[str, Any]]:
         conn = self._connect()
         try:
             rows = conn.execute(
@@ -806,6 +813,9 @@ class MerchBackend:
                     d["detail"] = json.loads(d.pop("detail_json") or "{}")
                 except Exception:
                     d["detail"] = {}
+                if not include_revenue and isinstance(d["detail"], dict):
+                    for k in ("grandTotal", "regularSubtotal", "discountAmount", "paid_revenue", "lineTotal"):
+                        d["detail"].pop(k, None)
                 out.append(d)
             return out
         finally:
@@ -1067,7 +1077,7 @@ class MerchBackend:
                     "status": status,
                     "message": msg,
                     "method": method,
-                    "order": self._serialize_order(row, audience="btc") if row else None,
+                    "order": self._serialize_order(row, audience="btc", include_revenue=can_view_revenue(actor)) if row else None,
                 },
             )
         finally:
@@ -1130,7 +1140,7 @@ class MerchBackend:
                         "ok": False,
                         "status": status,
                         "message": msg,
-                        "order": self._serialize_order(row, audience="btc") if row else None,
+                        "order": self._serialize_order(row, audience="btc", include_revenue=can_view_revenue(actor)) if row else None,
                     },
                 )
 
@@ -1161,7 +1171,7 @@ class MerchBackend:
                         "ok": False,
                         "status": "ALREADY_CHECKED_IN",
                         "message": "Đơn vừa được xử lý bởi thiết bị khác.",
-                        "order": self._serialize_order(fresh, audience="btc") if fresh else None,
+                        "order": self._serialize_order(fresh, audience="btc", include_revenue=can_view_revenue(actor)) if fresh else None,
                     },
                 )
 
@@ -1182,7 +1192,7 @@ class MerchBackend:
                     "ok": True,
                     "status": "CHECKED_IN",
                     "message": f"Đã xác nhận giao hàng cho đơn {lookup_code} thành công!",
-                    "order": self._serialize_order(updated, audience="btc"),
+                    "order": self._serialize_order(updated, audience="btc", include_revenue=can_view_revenue(actor)),
                 },
             )
         except Exception as exc:
@@ -1191,8 +1201,13 @@ class MerchBackend:
         finally:
             conn.close()
 
-    def _serialize_order(self, row: sqlite3.Row, audience: str = "buyer") -> dict[str, Any]:
-        items = json.loads(row["items_json"])
+    def _serialize_order(self, row: sqlite3.Row, audience: str = "buyer", include_revenue: bool = True) -> dict[str, Any]:
+        show_money = (audience != "btc") or include_revenue
+        raw_items = json.loads(row["items_json"])
+        items = raw_items if show_money else [
+            {k: it[k] for k in ("id", "code", "name", "size", "qty") if k in it}
+            for it in raw_items
+        ]
         can_issue_qr = (
             row["order_status"] == "ACTIVE"
             and row["payment_status"] == "PAID"
@@ -1214,11 +1229,6 @@ class MerchBackend:
             ),
             "items": items,
             "totalQty": row["total_qty"],
-            "regularSubtotal": row["regular_subtotal"],
-            "discountAmount": row["discount_amount"],
-            "shippingFee": row["shipping_fee"],
-            "grandTotal": row["grand_total"],
-            "transferSyntax": row["transfer_syntax"],
             "orderStatus": row["order_status"],
             "paymentStatus": row["payment_status"],
             "paidAt": row["paid_at"],
@@ -1231,11 +1241,18 @@ class MerchBackend:
             "emailSentAt": row["email_sent_at"] if "email_sent_at" in row.keys() else None,
             "emailError": row["email_error"] if "email_error" in row.keys() else "",
             "emailPreviewAvailable": bool(
-                ("email_preview_file" in row.keys() and row["email_preview_file"])
+                show_money
+                and ("email_preview_file" in row.keys() and row["email_preview_file"])
                 and self.email_dispatcher.outbox_dir
             ),
-            "bankInfo": self.bank_info,
         }
+        if show_money:
+            data["regularSubtotal"] = row["regular_subtotal"]
+            data["discountAmount"] = row["discount_amount"]
+            data["shippingFee"] = row["shipping_fee"]
+            data["grandTotal"] = row["grand_total"]
+            data["transferSyntax"] = row["transfer_syntax"]
+            data["bankInfo"] = self.bank_info
 
         if audience == "btc":
             data["buyerName"] = row["buyer_name"]
@@ -1244,7 +1261,8 @@ class MerchBackend:
             data["shippingAddress"] = row["shipping_address"]
             data["note"] = row["note"]
             data["paidBy"] = row["paid_by"]
-            data["paymentRef"] = row["payment_ref"]
+            if show_money:
+                data["paymentRef"] = row["payment_ref"]
             data["checkinMethod"] = row["checkin_method"]
             data["checkinNote"] = row["checkin_note"]
         else:
@@ -1343,7 +1361,7 @@ def make_handler(backend: MerchBackend, static_root: Path):
                 actor = self._require_btc()
                 if not actor:
                     return
-                return self._send_json(200, {"ok": True, "user": actor, "stats": backend.get_dashboard_stats()})
+                return self._send_json(200, {"ok": True, "user": actor, "stats": backend.get_dashboard_stats(include_revenue=can_view_revenue(actor))})
 
             if path == "/api/btc/orders":
                 actor = self._require_btc()
@@ -1352,12 +1370,13 @@ def make_handler(backend: MerchBackend, static_root: Path):
                 qs = parse_qs(parsed.query)
                 status_filter = (qs.get("status") or ["all"])[0]
                 q = (qs.get("q") or [""])[0]
+                show_rev = can_view_revenue(actor)
                 return self._send_json(
                     200,
                     {
                         "ok": True,
-                        "stats": backend.get_dashboard_stats(),
-                        "orders": backend.list_orders_btc(status_filter, q),
+                        "stats": backend.get_dashboard_stats(include_revenue=show_rev),
+                        "orders": backend.list_orders_btc(status_filter, q, include_revenue=show_rev),
                     },
                 )
 
@@ -1367,13 +1386,15 @@ def make_handler(backend: MerchBackend, static_root: Path):
                     return
                 qs = parse_qs(parsed.query)
                 limit = int((qs.get("limit") or ["80"])[0])
-                return self._send_json(200, {"ok": True, "logs": backend.list_audit_logs(limit)})
+                return self._send_json(200, {"ok": True, "logs": backend.list_audit_logs(limit, include_revenue=can_view_revenue(actor))})
 
             m_preview = re.match(r"^/api/btc/orders/([A-Z0-9-]+)/email-preview$", path)
             if m_preview:
                 actor = self._require_btc()
                 if not actor:
                     return
+                if not can_view_revenue(actor):
+                    return self._send_json(403, {"ok": False, "code": "FORBIDDEN", "message": "Tài khoản Thành viên không có quyền xem thông tin số tiền trong email."})
                 code, html_body = backend.get_email_preview_btc(m_preview.group(1))
                 raw = html_body.encode("utf-8")
                 self.send_response(code)
@@ -1497,7 +1518,7 @@ def load_or_create_local_secrets(data_dir: Path) -> dict[str, Any]:
     if raw_users:
         for entry in raw_users.split(","):
             parts = [p.strip() for p in entry.split(":")]
-            if len(parts) == 3 and parts[2] in ("admin", "checkin_staff"):
+            if len(parts) == 3 and parts[2] in ("admin", "btc", "checkin_staff"):
                 salt = secrets.token_hex(16)
                 btc_users[parts[0]] = {"salt": salt, "pin_hash": hash_pin(parts[1], salt), "role": parts[2]}
     elif saved.get("btc_users"):
