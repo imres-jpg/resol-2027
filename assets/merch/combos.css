@@ -45,8 +45,6 @@ body#top #combo-title::before,body#top #combo-title::after {content:""; height:1
   margin:16px 0; padding:12px 0; border-block:1px solid #58153690; box-shadow:0 1px #ffe9ea85,inset 0 1px #ffe9ea85;
   display:flex; align-items:center; justify-content:space-evenly; font-size:clamp(11px,1.06vw,14px); font-weight:800; text-transform:uppercase;
 }
-#fullset-window-box span {flex:1}
-#fullset-window-box span+span {border-left:1px solid #58153690; font-weight:700}
 .combo-sizing,#fullset-size-group,.combo-actions,.combo-actions button {display:flex;align-items:center;justify-content:space-between}
 .combo-sizing {font-size:clamp(11px,1vw,13px);font-weight:800; gap:6px; margin:0 0 18px}
 .combo-sizing span {text-transform:uppercase}
@@ -105,7 +103,6 @@ body#top #combo-title::before,body#top #combo-title::after {content:""; height:1
   .combo-stage {border-bottom:1px solid #58153690; box-shadow:0 1px #ffe9ea85}
   .combo-price {font-size:clamp(50px,15.5vw,70px); margin:9px 0}
   #fullset-window-box {flex-direction:column; gap:3px; border-top:none; box-shadow:0 1px #ffe9ea85; font-size:13px; margin:5px 0 10px}
-  #fullset-window-box span+span {border:none; font-size:12px}
   .combo-sizing {display:grid; grid-template-columns:1fr auto; text-align:left; gap:5px; font-size:12px; margin:0}
   #fullset-size-group {grid-column:1/-1; grid-row:2; gap:10px}
   #fullset-size-group button {flex:1; min-height:44px}
@@ -125,4 +122,26 @@ body#top #combo-title::before,body#top #combo-title::after {content:""; height:1
   .combo-options button {font-size:11px; padding-inline:7px}
   .combo-options {gap:5px}
   .combo-actions button {font-size:12px}
+}
+
+/* The entire leather card can be swiped, including its product buttons. */
+#merch-fullset-banner .combo-leather,
+#merch-fullset-banner .combo-leather button {
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none; user-select:none;
+}
+.combo-leather img {-webkit-user-drag:none; pointer-events:none}
+.combo-dots {display:flex; align-items:center; justify-content:center; margin:4px 0 1px}
+.combo-dots button {display:grid; place-items:center; width:30px; height:32px; background:none; border:none; padding:0}
+.combo-dots button::before {
+  content:""; width:7px; height:7px; border-radius:50%;
+  background:#4c042d80; box-shadow:0 1px 0 #ffecf780;
+}
+.combo-dots button[aria-pressed=true]::before {
+  width:10px; height:10px; background:#fff9ed;
+  box-shadow:0 0 0 1px #651333aa,0 0 6px #fff,0 0 12px #ffdfec;
+}
+@media(max-width:780px) {
+  .combo-dots {margin:-2px 0 3px}
+  .combo-dots button {width:33px; height:34px}
 }
