@@ -7,8 +7,11 @@ const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const chart = html.match(/<dialog id="merch-size-modal"[\s\S]*?<\/dialog>/)?.[0];
 assert(chart, "Missing Raglan guide");
 const rows = Array.from(chart.matchAll(/<tr data-size="(\w+)">([\s\S]*?)<\/tr>/g), ([,size,row]) => {
-  assert(row.includes('name="raglan-size" value="' + size + '"'));
-  return [size, ...Array.from(row.matchAll(/<td>(\d+)–(\d+)<\/td>/g), m => m[1] + "-" + m[2])];
+  const values = Array.from(row.matchAll(/<td>(\d+)–(\d+) <small>(cm|kg)<\/small><\/td>/g));
+  assert.deepEqual(values.map(m => m[3]), ["cm","kg"]);
+  const label = values.map(m => m[1] + " đến " + m[2] + " " + m[3]).join(", ");
+  assert(row.includes('data-pick-size aria-label="Chọn size ' + size + ', ' + label + '"'));
+  return [size, ...values.map(m => m[1] + "-" + m[2])];
 });
 assert.deepEqual(rows, [
   ["S", "150-165", "40-55"], ["M", "165-175", "55-75"],

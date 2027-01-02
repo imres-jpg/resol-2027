@@ -1,73 +1,100 @@
-/* Keep the size dialog above the product sheet, including when launched from the offer. */
+/* White tour spec sheet. Only product-specific launchers allow a size change. */
 #merch-size-modal {
+  --sg-ink:#130e12; --sg-muted:rgba(19,14,18,.65); --sg-line:rgba(19,14,18,.16);
+  --sg-size:64px; --sg-mark:24px; --sg-pad:12px; --sg-gap:8px; --sg-row:52px;
   position:fixed; inset:0; z-index:125; margin:auto; padding:0;
-  width:min(480px,calc(100% - 28px)); max-width:none; height:fit-content;
-  max-height:calc(100vh - 32px);
-  max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  width:min(476px,92vw); max-width:none; height:fit-content;
+  max-height:calc(100vh - 24px); max-height:calc(100svh - 24px);
   overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
-  border:none; border-radius:16px; color:var(--m-ink); background:linear-gradient(155deg,#faf6ee 0%,#f8eff0 55%,#ede6d9 100%);
-  box-shadow:0 22px 68px #0d000a80;
+  color:var(--sg-ink); background:white; border:1.5px solid; border-radius:18px;
+  box-shadow:0 24px 60px rgba(19,14,18,.48),5px 6px 0 var(--sg-ink);
+  font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;
 }
-#merch-size-modal:not([open]) {display:none}
-#merch-size-modal::backdrop {background:rgba(19,8,16,.72); -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#merch-size-modal button,#merch-size-modal label,#merch-size-modal tbody tr {cursor:pointer;touch-action:manipulation}
-#merch-size-modal button:focus-visible,#merch-size-modal a:focus-visible {outline:3px solid #b46595;outline-offset:2px}
-#merch-size-modal .sg-card {position:relative; isolation:isolate; padding:26px 30px 28px}
-#merch-size-modal .sg-card::after {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:url("paper-texture.webp") center/cover; opacity:.085; mix-blend-mode:multiply;
+#merch-size-modal:not([open]),
+#merch-size-modal:not(.sg-pick) :is([data-pick-size],#size-for),
+#merch-size-modal.sg-pick #btn-size-ok {display:none}
+#merch-size-modal::backdrop {
+  background:rgba(19,14,18,.8); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+#merch-size-modal button {cursor:pointer; touch-action:manipulation}
+#merch-size-modal :is(button,a):focus-visible {outline:2px solid #4c042d;outline-offset:2px}
+#merch-size-modal .sg-card {position:relative; isolation:isolate; overflow:hidden; padding:26px 28px 22px}
+#merch-size-modal .sg-card::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none; right:-6%; bottom:18px;
+  width:72%; aspect-ratio:1.6; background:url("../brand/resol-logo-dark.webp") center/contain no-repeat;
+  transform:rotate(-8deg); filter:grayscale(1); opacity:.06;
 }
 #btn-close-size {
-  position:absolute; top:10px; right:10px; width:44px; height:44px;
-  display:grid; place-items:center; border-radius:50%; color:var(--m-wine); z-index:2;
+  position:absolute; top:6px; right:6px; width:44px; height:44px;
+  display:grid; place-items:center; border-radius:50%; z-index:2;
 }
-#btn-close-size:hover {background:#4c042d0f}
-#merch-size-modal table {
-  table-layout:fixed; width:100%; border-collapse:separate; border-spacing:0;
-  text-align:center; font-variant-numeric:tabular-nums lining-nums;
+#btn-close-size svg {stroke-width:1.8}
+#btn-close-size:hover {background:#f3f1ec}
+#merch-size-modal .sg-head {text-align:center; margin-bottom:16px; font-size:13px; font-weight:600}
+#merch-size-modal .sg-brand {
+  display:flex; align-items:center; justify-content:center; gap:12px; text-align:left;
+  font-size:13px; font-weight:800; letter-spacing:.2em; line-height:1.15;
 }
-#merch-size-modal th:first-child {width:24%}
-#merch-size-modal tbody label {position:relative;display:grid;place-items:center;min-height:48px}
-#merch-size-modal input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
-#merch-size-modal input:focus-visible+span {outline:2px solid currentColor;outline-offset:4px;border-radius:3px}
-#merch-size-modal td,#merch-size-modal th {vertical-align:middle; padding:0}
-#merch-size-modal tbody td {font-size:16px; font-weight:600}
-#merch-size-modal tbody th {font-size:16px; font-weight:800}
-#merch-size-modal tbody tr.is-selected {color:#fff6eb}
-#merch-size-modal tbody .is-selected th span::before {content:""; width:5px;height:10px;position:absolute;left:13%;top:50%; border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-60%) rotate(45deg)}
-#btn-size-ok {display:flex;justify-content:center; align-items:center; width:100%;min-height:48px; font-size:14px; font-weight:800; color:#fff6eb; background:#340417; border:1px solid #130e12; border-radius:10px; box-shadow:3px 3px 0 #130e12}
-#btn-size-ok:hover {background:#4c042d}
-@media (prefers-reduced-motion:no-preference) {
-  #merch-size-modal[open] {animation:sg-appear .24s cubic-bezier(.18,.8,.25,1)}
-  @keyframes sg-appear {from {opacity:0;transform:translateY(15px) scale(.975)} to {opacity:1;transform:none}}
+#merch-size-modal .sg-brand img {height:32px; width:auto; filter:contrast(1.08)}
+#merch-size-modal .sg-brand div {border-left:1px solid #130e1266; padding-left:12px}
+#merch-size-modal .sg-brand span {display:block; margin-top:3px; font-size:10px; font-weight:600; letter-spacing:.28em; color:var(--sg-muted)}
+body#top #merch-size-title {
+  margin:20px auto 10px; width:max-content; font:800 22px/.95 "Plus Jakarta Sans",sans-serif;
+  letter-spacing:.04em; color:var(--sg-ink); text-align:left;
 }
-#merch-size-modal .sg-head {text-align:center; margin-bottom:20px}
-#merch-size-modal .sg-head img {display:block;width:88px;margin:0 auto 7px;height:auto;mix-blend-mode:multiply}
-body#top #merch-size-title {font:700 clamp(29px,6vw,37px)/1.08 "Cormorant Garamond",Georgia,serif; color:#340417; margin:0;letter-spacing:-.025em}
-#size-for {margin:8px 0 0; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#70314f}
-#merch-size-modal .sg-card::before {content:"";position:absolute;z-index:-1;inset:0;opacity:.045;background:url("../brand/resol-logo-dark.webp") 105% 101% / 75% auto no-repeat;mix-blend-mode:multiply; pointer-events:none}
-#merch-size-modal thead th {font-size:13px;line-height:1.3; color:#4c042d; font-weight:800; padding:11px 0; background:#4c042d10}
-#merch-size-modal thead span {font-size:11px;font-weight:600}
-#merch-size-modal tr>:first-child {border-radius:7px 0 0 7px}
-#merch-size-modal tr>:last-child {border-radius:0 7px 7px 0}
-#merch-size-modal tbody tr:not(:last-child)>* {border-bottom:1px solid #4c042d20}
-#merch-size-modal tbody tr.is-selected>* {background:var(--m-wine)}
-@media(hover:hover) {#merch-size-modal tbody tr:not(.is-selected):hover>* {background:#e19fc733}}
-#size-advice {font-size:13px;line-height:1.55; margin:16px auto 18px; text-align:center;text-wrap:balance;max-width:39ch;color:#49313e}
-#size-advice a {color:#4c042d; font-weight:800; text-decoration:underline;text-underline-offset:2px}
-@media(max-width:440px) {
-  #merch-size-modal .sg-card {padding:22px 16px 18px}
-  #merch-size-modal tbody td {font-size:14px}
-  #merch-size-modal thead th {font-size:12px}
-  #merch-size-modal thead span {display:block;margin-top:1px}
-  #merch-size-modal th:first-child {width:22%}
-  #merch-size-modal tbody .is-selected th span::before {left:10%}
-  #size-advice {font-size:12px}
+#merch-size-title span {display:block}
+#merch-size-title span + span {margin-left:1.5em}
+#merch-size-title svg {display:inline-block; width:1.12em; height:1.12em; vertical-align:-.17em; margin:0 -.08em; color:#4c042d}
+#merch-size-modal #size-for {font-size:11.5px; margin-top:4px; color:#4c042d; font-weight:700}
+#merch-size-modal :is(table,thead,tbody) {display:block; width:100%}
+#merch-size-modal tr {
+  display:grid; grid-template-columns:var(--sg-size) 1fr 1fr; gap:var(--sg-gap);
+  position:relative; align-items:center; padding:0 var(--sg-pad); border-bottom:1px solid var(--sg-line);
+}
+#merch-size-modal.sg-pick tr {grid-template-columns:var(--sg-size) 1fr 1fr var(--sg-mark)}
+#merch-size-modal :is(th,td) {text-align:center; padding:0; white-space:nowrap; font-variant-numeric:tabular-nums}
+#merch-size-modal thead th {font-size:10px; color:var(--sg-muted); font-weight:800; letter-spacing:.12em; text-transform:uppercase; line-height:32px}
+#merch-size-modal tbody tr {min-height:var(--sg-row)}
+#merch-size-modal tbody th span {display:block; width:30px; margin:auto; border-radius:7px; font-size:17px; line-height:30px; font-weight:800}
+#merch-size-modal td {font-size:15px; font-weight:600}
+#merch-size-modal small {font-size:.8em; color:var(--sg-muted)}
+#merch-size-modal [data-pick-size] {position:absolute; inset:0; z-index:1; width:100%; height:100%; border-radius:10px; background:transparent}
+#merch-size-modal.sg-pick tbody tr::after {
+  content:""; justify-self:center; width:16px; height:16px; border-radius:50%; border:1px solid #130e1266;
+}
+@media(hover:hover) {
+  #merch-size-modal.sg-pick tbody tr:not(.is-selected):hover {background:#f6f4ef; border-radius:10px}
+}
+#merch-size-modal tbody tr.is-selected {background:#f6f4ef; border-color:transparent; border-radius:10px; box-shadow:inset 0 0 0 1.5px #340417}
+#merch-size-modal .is-selected th span {background:var(--sg-ink);color:white}
+#merch-size-modal.sg-pick tbody tr.is-selected::after {
+  background:#340417 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8l3 3 5-6' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center/cover;
+}
+#merch-size-modal .sg-spec {display:flex;justify-content:space-between;align-items:center;margin:18px 0;font-size:11px;line-height:1.45;font-weight:600}
+#merch-size-modal .sg-spec p:last-child {text-align:right;font-size:10.5px;letter-spacing:.14em;font-weight:800}
+#merch-size-modal #size-advice {border-top:1px solid var(--sg-line); padding-top:14px; text-align:center; font-size:12px; font-weight:500}
+#size-advice a {display:inline-block; font-weight:800; text-decoration:underline; text-underline-offset:3px; color:#4c042d}
+#btn-size-ok {margin-top:16px; width:100%; min-height:44px; border-radius:10px; font-size:14px; font-weight:800; color:white; background:#130e12}
+@media(max-width:640px) {
+  #merch-size-modal {width:min(400px,calc(100vw - 24px));border-radius:16px;--sg-size:44px;--sg-mark:20px;--sg-pad:10px;--sg-gap:6px;--sg-row:50px}
+  #merch-size-modal .sg-card {padding:20px 16px 16px}
+  #merch-size-modal .sg-brand img {height:26px}
+  #merch-size-modal .sg-head {font-size:12px}
+  body#top #merch-size-title {font-size:19px}
+  #merch-size-modal tbody th span {font-size:16px}
+  #merch-size-modal td {font-size:14px}
+}
+@media(max-width:365px) {
+  #merch-size-modal {--sg-size:34px;--sg-mark:16px;--sg-pad:4px;--sg-gap:3px}
+  #merch-size-modal thead th {letter-spacing:.04em}
+  #merch-size-modal .sg-brand {gap:7px;font-size:11px}
 }
 @media(max-height:620px) {
-  #merch-size-modal .sg-card {padding-block:16px}
-  #merch-size-modal .sg-head img {width:62px}
-  #merch-size-modal .sg-head {margin-bottom:12px}
-  #merch-size-modal tbody label {min-height:44px}
-  #size-advice {margin:10px auto}
+  #merch-size-modal {--sg-row:44px}
+  #merch-size-modal .sg-card {padding-block:14px}
+  #merch-size-modal .sg-head {margin-bottom:6px}
+  body#top #merch-size-title {margin:10px auto 6px}
+  #merch-size-modal .sg-spec {margin:10px 0}
+  #merch-size-modal #size-advice {padding-top:8px}
+  #btn-size-ok {margin-top:10px}
 }
